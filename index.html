@@ -532,7 +532,7 @@
         <li onclick="cerrarPilares()">Salir</li>
       </ul>
     </div> 
-    <div id="barras-inicio" class="contenedor-barras-inicio">
+    <!-- <div id="barras-inicio" class="contenedor-barras-inicio">
       <div class="barra-vertical-inicio">
         <div class="horiz-13-1"></div>
         <div class="horiz-13-2"></div>
@@ -568,7 +568,7 @@
         <div class="horiz-9-4"></div>
         <div class="horiz-9-5"></div>
       </div>
-    </div>
+    </div> --> 
     <div id="pantalla-inicial">
       <div  id="desbobinadorId" class="torre">
         <div  id="cont-Verticales1">
@@ -578,7 +578,7 @@
           <button id="boton4" class="boton-c" onclick="lubricacion('boton4')">Bailarina</button>
           <button id="boton5" class="boton-c" onclick="lubricacion('boton5')">Ensarte</button>
           <button id="boton6" class="boton-c" onclick="lubricacion('boton6')">Regulación neumática</button>
-        </div>         
+        </div>  
       </div>
       <div id="uTeñidos" class="torre">  
         <div  id="cont-Verticales2">
@@ -652,7 +652,7 @@
         </div>
       </div> 
     </div>
-    <div id="barras-contenedor" class="contenedor-barras">      
+    <!-- <div id="barras-contenedor" class="contenedor-barras">      
       <div class="barra-vertical barra-vertical-6">
         <div class="horiz-6-1"></div>
         <div class="horiz-6-2"></div>
@@ -677,7 +677,7 @@
         <div class="horiz-3-2"></div>
         <div class="horiz-3-3"></div>
       </div>
-    </div>
+    </div> -->
     <div id="container01" class="ocultos" data-display="grid">
       <button id="bot-atras" class="entrada-empleado" onclick="irContenedorAnterior('contPortPlaca')"></button>
       <button id="bot-inicial" class="entrada-empleado" onclick="abrirInterfaz()">Panel Inicio</button>
@@ -847,15 +847,15 @@
     </div>
     <div id="conteneMantaut" class="mantAuto">
       <div id="conti-boton">
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('troubleshooting','troubleshoot')">SOLUCIONADOR</button>
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('canvasContainer2','def1')">DEF. TIPO 1</button>
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('contChecks','def2')">DEF. TIPO 2</button>
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('canvasContainer3','adtBut')">ADT</button>
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('contImagNeg','fua1')">FUA</button>         
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('contImagGraf','lup')">LUP</button>
-        <button class="btn-torre secuenciales" onclick="deslizaContenedor('conti-boton-kaizen','kaizen')">KAIZEN</button>
-        <button class="btn-torre" onclick="resetBotns('troubleshoot')" style="background-color: red;color: white;">Reset</button>
-        <button class="btn-torre" onclick="building()" style="background-color: red;color: white;">Show everything</button>             
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('troubleshooting','troubleshoot')">SOLUCIONADOR</button>
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('canvasContainer2','def1')">DEF. TIPO 1</button>
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('contChecks','def2')">DEF. TIPO 2</button>
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('canvasContainer3','adtBut')">ADT</button>
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('contImagNeg','fua1')">FUA</button>         
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('contImagGraf','lup')">LUP</button>
+        <button class="btn-autonomo secuenciales" onclick="deslizaContenedor('conti-boton-kaizen','kaizen')">KAIZEN</button>
+        <button class="btn-autonomo" onclick="resetBotns('troubleshoot')" style="background-color: red;color: white;">Reset</button>
+        <button class="btn-autonomo" onclick="building()" style="background-color: red;color: white;">Show everything</button>             
       </div> 
       <div id="troubleshooting" class="contenedor-pariente class-line">
         <button class="miBoton" id="archivo" onclick="listaEntrenamientosII('archivo')">Largo de impresion</button>   
@@ -977,24 +977,24 @@
     </div>
     <div id="lubricacion">
       <div class="conti-boton" id="conti-boton-desb"> 
-        <button class="butt-mautonomo-desbobina image-trainings hidden" id="btn1" onclick="LubricaDesbobinador('btn1')">REMALINER</button>
-        <button class="butt-mautonomo-desbobina image-trainings hidden" id="btn2" onclick="LubricaDesbobinador('btn2')">RODAMIENTOS</button>
-        <button class="butt-mautonomo-desbobina image-trainings hidden" id="btn3" onclick="LubricaDesbobinador('btn3')">EJES</button>
-        <button class="butt-mautonomo-desbobina image-trainings hidden" id="btn4" onclick="LubricaDesbobinador('btn4')">TROQUELADORA</button>
-        <button class="butt-mautonomo-desbobina image-trainings hidden" id="btn5" onclick="LubricaDesbobinador('btn5')">ENTREGA</button>          
+        <button class="butt-mautonomo-desbobina image-trainings btn-mautonomo hidden" id="btn1" onclick="LubricaDesbobinador('btn1')">REMALINER</button>
+        <button class="butt-mautonomo-desbobina image-trainings btn-mautonomo hidden" id="btn2" onclick="LubricaDesbobinador('btn2')">RODAMIENTOS</button>
+        <button class="butt-mautonomo-desbobina image-trainings btn-mautonomo hidden" id="btn3" onclick="LubricaDesbobinador('btn3')">EJES</button>
+        <button class="butt-mautonomo-desbobina image-trainings btn-mautonomo hidden" id="btn4" onclick="LubricaDesbobinador('btn4')">TROQUELADORA</button>
+        <button class="butt-mautonomo-desbobina image-trainings btn-mautonomo hidden" id="btn5" onclick="LubricaDesbobinador('btn5')">ENTREGA</button>          
       </div>
       <div id="frec-lubrica">  
         <div class="hijo1">
-          <button id="lub-diario" class="labl-lub" onclick="lubricaDiario('lub-diario','labl1')"></button>
           <span id="labl1" class="labl-lub" style="display: none;">Frecuencia diaria</span>
+          <button id="lub-diario" class="labl-lub" onclick="lubricaDiario('lub-diario','labl1')"></button>
         </div>
         <div class="hijo1">
-          <button id="lub-semanal" class="labl-lub" onclick="lubricaDiario('lub-semanal','labl2')"></button>
           <span id="labl2" class="labl-lub" style="display: none;">Frecuencia semanal</span>
+          <button id="lub-semanal" class="labl-lub" onclick="lubricaDiario('lub-semanal','labl2')"></button>
         </div>
         <div class="hijo1">
-          <button id="lub-mensual" class="labl-lub" onclick="lubricaDiario('lub-mensual','labl3')"></button>
           <span id="labl3" class="labl-lub" style="display: none;">Frecuencia mensual</span>
+          <button id="lub-mensual" class="labl-lub" onclick="lubricaDiario('lub-mensual','labl3')"></button>
         </div>
       </div>
     </div>
@@ -1107,9 +1107,9 @@
     <div id="marco-freno"></div>
     <div id="freno">
       <div class="conti-boton" id="conti-boton-freno">
-        <button class="butt-mautonomo-freno image-trainings" id="btn60" onclick="LubricaDesbobinador('btn60')">DESEMPEÑO</button>
-        <button class="butt-mautonomo-freno image-trainings" id="btn70" onclick="LubricaDesbobinador('btn70')">ESTRUCTURA</button>
-        <button class="butt-mautonomo-freno image-trainings" id="btn80" onclick="LubricaDesbobinador('btn80')">PARAMETROS</button>
+        <button class="butt-mautonomo-freno image-trainings btn-mautonomo" id="btn60" onclick="LubricaDesbobinador('btn60')">DESEMPEÑO</button>
+        <button class="butt-mautonomo-freno image-trainings btn-mautonomo" id="btn70" onclick="LubricaDesbobinador('btn70')">ESTRUCTURA</button>
+        <button class="butt-mautonomo-freno image-trainings btn-mautonomo" id="btn80" onclick="LubricaDesbobinador('btn80')">PARAMETROS</button>
       </div>
       <div id="cont-arriba-freno">
         <div id="freno-I">
@@ -1135,9 +1135,9 @@
     </div>
     <div id="uniteñido">
       <div class="conti-boton" id="conti-boton-teñido">
-        <button class="butt-mautonomo-teñido image-trainings" id="btn600" onclick="UnidadTeñido('btn600')">ACTUADORES</button>
-        <button class="butt-mautonomo-teñido image-trainings" id="btn700" onclick="UnidadTeñido('btn700')">NEUMATICA</button>
-        <button class="butt-mautonomo-teñido image-trainings" id="btn800" onclick="UnidadTeñido('btn800')">PARAMETROS</button>
+        <button class="butt-mautonomo-teñido image-trainings btn-mautonomo" id="btn600" onclick="UnidadTeñido('btn600')">ACTUADORES</button>
+        <button class="butt-mautonomo-teñido image-trainings btn-mautonomo" id="btn700" onclick="UnidadTeñido('btn700')">NEUMATICA</button>
+        <button class="butt-mautonomo-teñido image-trainings btn-mautonomo" id="btn800" onclick="UnidadTeñido('btn800')">PARAMETROS</button>
       </div>
       <div id="cont-arriba">
         <div id="teñido-I">
@@ -1165,9 +1165,9 @@
     <div id="marco-durezas"></div>
     <div id="rodilleria">
       <div class="conti-boton" id="conti-boton-rodilleria">
-        <button class="butt-mautonomo-rodilleria image-trainings" id="btn06" onclick="rodillosTeñido('btn06')">TIPOLOGIA</button>
-        <button class="butt-mautonomo-rodilleria image-trainings" id="btn07" onclick="rodillosTeñido('btn07')">DUREZAS</button>
-        <button class="butt-mautonomo-rodilleria image-trainings" id="btn08" onclick="rodillosTeñido('btn08')">MONTAJE</button>
+        <button class="butt-mautonomo-rodilleria image-trainings btn-mautonomo" id="btn06" onclick="rodillosTeñido('btn06')">TIPOLOGIA</button>
+        <button class="butt-mautonomo-rodilleria image-trainings btn-mautonomo" id="btn07" onclick="rodillosTeñido('btn07')">DUREZAS</button>
+        <button class="butt-mautonomo-rodilleria image-trainings btn-mautonomo" id="btn08" onclick="rodillosTeñido('btn08')">MONTAJE</button>
       </div>
       <div id="cont-arriba-rodillos">
         <div id="rodillos-I">
@@ -1399,12 +1399,12 @@
     </div>
     <div id="bateria-entintado-II">
       <div id="contenedor-7" class="contene-botones">
-        <button class="boton-f" onclick="muestraRodillo('videoElement2','images-distribuidor')">Montaje distribuidor<div class="linea-horizontal"></div></button>                
-        <button class="boton-f" onclick="muestraRodillo('videoElement3','images-entintador')">Montaje entintador delantero <div class="linea-horizontal"></div></button>  
-        <button class="boton-f" onclick="muestraRodillo('plate-smed','images-smed')">Montaje entintador medio <div class="linea-horizontal"></div></button>  
-        <button class="boton-f" onclick="muestraRodillo('videoElement5')">Montaje entintador trasero<div class="linea-horizontal"></div></button>               
-        <button class="boton-f" onclick="muestraRodillo('videoElement6')">Montaje tomador <div class="linea-horizontal"></div></button>
-        <button class="boton-f" onclick="muestraRodillo('videoElement7')">Montaje distribuidor trasero <div class="linea-horizontal"></div></button>
+        <button class="boton-f" onclick="muestraRodillo('videoElement2','images-distribuidor')">Montaje distribuidor</button>                
+        <button class="boton-f" onclick="muestraRodillo('videoElement3','images-entintador')">Montaje entintador delantero</button>  
+        <button class="boton-f" onclick="muestraRodillo('plate-smed','images-smed')">Montaje entintador medio</button>  
+        <button class="boton-f" onclick="muestraRodillo('videoElement5')">Montaje entintador trasero</button>               
+        <button class="boton-f" onclick="muestraRodillo('videoElement6')">Montaje tomador</button>
+        <button class="boton-f" onclick="muestraRodillo('videoElement7')">Montaje distribuidor trasero</button>
       </div>
       <div id="video-entintado">  
         <video class="lazy" id="videoElement1-II" autoplay loop muted playsinline>
@@ -1414,10 +1414,10 @@
     </div>
     <div id="bancada-torre-II">
       <div id="contenedor-8" class="contene-botones"> 
-        <button class="boton-g">Estacion cassets<div class="linea-horizontal"></div></button>                
-        <button class="boton-g">Puente guía <div class="linea-horizontal"></div></button>  
-        <button class="boton-g">Alojamiento del casset<div class="linea-horizontal"></div></button>  
-        <button class="boton-g">Expulsión y halado<div class="linea-horizontal"></div></button>                
+        <button class="boton-g">Estacion cassets</button>                
+        <button class="boton-g">Puente guía</button>  
+        <button class="boton-g">Alojamiento del casset</button>  
+        <button class="boton-g">Expulsión y halado</button>                
       </div>
       <div id="imgsIsopropil" class="images-training">
         <img data-src="./assets/isopropil alcoholimetro.png" class="lazy image-training image-trainings image-trainings1 image-isopropil" id="isopropil1" alt="iso">
@@ -3224,141 +3224,157 @@
     <div id="image-tres" class="img-solid">
       <img class="lazy" data-src="./assets/Cureña rotativa.png" alt="">
     </div>
-    <div id="imagenes-sheeter" class="border-around">
-      <div class="imagen-sheeter">
-        <img id="img-cuchilla-1" class="lazy imagenes-cortador" data-src="./assets/Cuchilla_imagen.jpg" alt="">
-        <img id="img-cuchilla-2" class="lazy imagenes-cortador" data-src="./assets/cuchilla_2.png" alt="">
-      </div>
-      <div class="imagen-sheeter">
-        <img id="img-cuchilla-3" class="lazy imagenes-cortador" data-src="./assets/cuchilla_3.png" alt="">
-        <img id="img-cuchilla-4" class="lazy imagenes-cortador" data-src="./assets/cuchilla_4.png" alt="">
-      </div>  
-    </div> 
-    <div id="contenedor-sheeter" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/explosionado.webm" type="video/webm"><source data-src="./assets/explosionado.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-cuchilla" class="vid-demo border-around">  
-      <video class="lazy" id="videoElement1-II" autoplay loop muted playsinline>
-        <source data-src="./assets/cuchilla video.webm" type="video/webm"><source data-src="./assets/cuchilla video.mp4" type="video/mp4">
-      </video>  
-    </div> 
-    <div id="video-cuchilla-1" class="vid-demo border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Cuhilla orificio.webm" type="video/webm"><source data-src="./assets/Cuhilla orificio.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-manta-render" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/manta movement.webm" type="video/webm"><source data-src="./assets/manta movement.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-manta-dos" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/manta cotas.webm" type="video/webm"><source data-src="./assets/manta cotas.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-la-manta" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Manta completo.webm" type="video/webm"><source data-src="./assets/Manta completo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-manta-enrolla" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/manta enrollada.webm" type="video/webm"><source data-src="./assets/manta enrollada.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-manta-capas" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Capas mantilla.webm" type="video/webm"><source data-src="./assets/Capas mantilla.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-completo" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/cadena gira.webm" type="video/webm"><source data-src="./assets/cadena gira.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-cadena-offset" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Offset-9.webm" type="video/webm"><source data-src="./assets/Offset-9.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-graduar-sheeter" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Graduacion tornillo.webm" type="video/webm"><source data-src="./assets/Graduacion tornillo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-desliza-plancha" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Desliza plancha.webm" type="video/webm"><source data-src="./assets/Desliza plancha.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="triada-videos">
-      <div id="corte-ajuste" class="ajuste-corte">
+
+    <div id="grupo-sheeter">
+
+      <div id="imagenes-sheeter" class="border-around">
+        <div class="imagen-sheeter">
+          <img id="img-cuchilla-1" class="lazy imagenes-cortador" data-src="./assets/Cuchilla_imagen.jpg" alt="">
+          <img id="img-cuchilla-2" class="lazy imagenes-cortador" data-src="./assets/cuchilla_2.png" alt="">
+        </div>
+        <div class="imagen-sheeter">
+          <img id="img-cuchilla-3" class="lazy imagenes-cortador" data-src="./assets/cuchilla_3.png" alt="">
+          <img id="img-cuchilla-4" class="lazy imagenes-cortador" data-src="./assets/cuchilla_4.png" alt="">
+        </div>  
+      </div> 
+      <div id="video-cuchilla" class="vid-demo border-around">  
+        <video class="lazy" id="videoElement1-II" autoplay loop muted playsinline>
+          <source data-src="./assets/cuchilla video.webm" type="video/webm"><source data-src="./assets/cuchilla video.mp4" type="video/mp4">
+        </video>  
+      </div> 
+      <div id="video-cuchilla-1" class="vid-demo border-around">
         <video class="lazy" autoplay loop muted playsinline>
-            <source data-src="./assets/Oscilacion.webm" type="video/webm"><source data-src="./assets/Oscilacion.mp4" type="video/mp4">
+          <source data-src="./assets/Cuhilla orificio.webm" type="video/webm"><source data-src="./assets/Cuhilla orificio.mp4" type="video/mp4">
         </video>
       </div>
-      <div id="corte-oscilacion" class="ajuste-corte">
+      <div id="contenedor-sheeter" class="border-around">
         <video class="lazy" autoplay loop muted playsinline>
-            <source data-src="./assets/Oscilacion3.webm" type="video/webm"><source data-src="./assets/Oscilacion3.mp4" type="video/mp4">
+          <source data-src="./assets/explosionado.webm" type="video/webm"><source data-src="./assets/explosionado.mp4" type="video/mp4">
         </video>
       </div>
-      <div id="ajuste-corte" class="ajuste-corte">
+      <div id="visor-tools" class="image-viewer">
+        <button class="nav left" onclick="prevImage()">&#10094;</button>
+        <div class="image-container">
+          <img id="mainImage" src="" alt="Imagen">
+        </div>
+        <button class="nav right" onclick="nextImage()">&#10095;</button>
+      </div>
+      <div id="video-graduar-sheeter" class="border-around">
         <video class="lazy" autoplay loop muted playsinline>
-          <source data-src="./assets/corte ajuste.webm" type="video/webm"><source data-src="./assets/corte ajuste.mp4" type="video/mp4">
+          <source data-src="./assets/Graduacion tornillo.webm" type="video/webm"><source data-src="./assets/Graduacion tornillo.mp4" type="video/mp4">
         </video>
       </div>
-    </div>
-    <div id="video-insolacion" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Insolar punto plancha.webm" type="video/webm"><source data-src="./assets/Insolar punto plancha.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="video-doctor-blade" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/doctor blade top.webm" type="video/webm"><source data-src="./assets/doctor blade top.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="tintero-interior" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/slow motion.webm" type="video/webm"><source data-src="./assets/slow motion.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="tintero-palanca" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/palancaso.webm" type="video/webm"><source data-src="./assets/palancaso.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="trinquete-rodillo-tintero" class="border-around">
+      <div id="triada-videos">
+        <div id="corte-ajuste" class="ajuste-corte">
+          <video class="lazy" autoplay loop muted playsinline>
+              <source data-src="./assets/Oscilacion.webm" type="video/webm"><source data-src="./assets/Oscilacion.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div id="corte-oscilacion" class="ajuste-corte">
+          <video class="lazy" autoplay loop muted playsinline>
+              <source data-src="./assets/Oscilacion3.webm" type="video/webm"><source data-src="./assets/Oscilacion3.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div id="ajuste-corte" class="ajuste-corte">
+          <video class="lazy" autoplay loop muted playsinline>
+            <source data-src="./assets/corte ajuste.webm" type="video/webm"><source data-src="./assets/corte ajuste.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div id="video-la-manta" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Manta completo.webm" type="video/webm"><source data-src="./assets/Manta completo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-manta-render" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/manta movement.webm" type="video/webm"><source data-src="./assets/manta movement.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-manta-dos" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/manta cotas.webm" type="video/webm"><source data-src="./assets/manta cotas.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-completo" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/cadena gira.webm" type="video/webm"><source data-src="./assets/cadena gira.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-cadena-offset" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Offset-9.webm" type="video/webm"><source data-src="./assets/Offset-9.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-manta-enrolla" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/manta enrollada.webm" type="video/webm"><source data-src="./assets/manta enrollada.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-manta-capas" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Capas mantilla.webm" type="video/webm"><source data-src="./assets/Capas mantilla.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-desliza-plancha" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Desliza plancha.webm" type="video/webm"><source data-src="./assets/Desliza plancha.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-insolacion" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Insolar punto plancha.webm" type="video/webm"><source data-src="./assets/Insolar punto plancha.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="video-doctor-blade" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/doctor blade top.webm" type="video/webm"><source data-src="./assets/doctor blade top.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="tintero-interior" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/slow motion.webm" type="video/webm"><source data-src="./assets/slow motion.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="tintero-palanca" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/palancaso.webm" type="video/webm"><source data-src="./assets/palancaso.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="tinta_segmento" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/Segmento tinta.webm" type="video/webm"><source data-src="./assets/Segmento tinta.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="trinquete-rodillo-tintero-v" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/planetario trinquete v1.webm" type="video/webm"><source data-src="./assets/planetario trinquete v1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="trinquete" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/trinquete.webm" type="video/webm"><source data-src="./assets/trinquete.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="trinquete-multi" class="border-around">
+        <video class="lazy" autoplay loop muted playsinline>
+          <source data-src="./assets/trinquete contra.webm" type="video/webm"><source data-src="./assets/trinquete contra.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div id="trinquete-rodillo-tintero" class="border-around">
       <video class="lazy" autoplay loop muted playsinline>
         <source data-src="./assets/Planetaria trinquete.webm" type="video/webm"><source data-src="./assets/Planetaria trinquete.mp4" type="video/mp4">
       </video>
+      </div>
+
     </div>
-    <div id="trinquete-rodillo-tintero-v" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/planetario trinquete v1.webm" type="video/webm"><source data-src="./assets/planetario trinquete v1.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="trinquete" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/trinquete.webm" type="video/webm"><source data-src="./assets/trinquete.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="trinquete-multi" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/trinquete contra.webm" type="video/webm"><source data-src="./assets/trinquete contra.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div id="tinta_segmento" class="border-around">
-      <video class="lazy" autoplay loop muted playsinline>
-        <source data-src="./assets/Segmento tinta.webm" type="video/webm"><source data-src="./assets/Segmento tinta.mp4" type="video/mp4">
-      </video>
-    </div>
+
+
     <nav id="formulario-cuenta" class="nav-industrial">
+
       <div class="nav-tabs-strip" id="navTabsStrip">
       </div>
+      
       <div class="nav-secondary">
         <div class="nav-secondary-header">
           <h3 id="navCatTitle">ÁREA</h3>
@@ -3367,20 +3383,13 @@
         </div>
       </div>
     </nav>
-    <div id="contenedor-botonera" data-display="flex">
-      <button class="btn-torre secuenciales">Torre 1</button>
+    <div id="contenedor-botonera">
+      <!-- button class="btn-torre secuenciales">Torre 1</button>
       <button class="btn-torre secuenciales">Torre 2</button>
       <button class="btn-torre secuenciales">Torre 3</button>
       <button class="btn-torre secuenciales">Torre 4</button>
-      <button class="btn-torre secuenciales">Torre 5</button>
+      <button class="btn-torre secuenciales">Torre 5</button> -->
     </div>    
-    <div id="visor-tools" class="image-viewer">
-      <button class="nav left" onclick="prevImage()">&#10094;</button>
-      <div class="image-container">
-        <img id="mainImage" src="" alt="Imagen">
-      </div>
-      <button class="nav right" onclick="nextImage()">&#10095;</button>
-    </div>
     <div id="abuelo-grafica4">
       <div id="padre-grafica4" class="hijo-graficos">
         <canvas id="MiGrafica10"></canvas> 
@@ -3814,12 +3823,13 @@
       <canvas id="treemap"></canvas>
     </div>
    <div class="padre-inputs">
+      <button id="borrarasBoton" class="borrar-boton">Reset</button>
       <button id="borrarBoton" class="borrar-boton">RRHH</button>
       <button id="borrarBoton3" class="borrar-boton">Simulador</button>
       <button id="borrarBoton2" class="borrar-boton">Almacen de datos</button>
       <button id="borrarBoton4" class="borrar-boton">Bases datos</button>
       <button id="borrarBoton5" class="borrar-boton" style="z-index: 9999;">New employee</button>
-    </div>   
+  </div>   
     <div id="padre-evento">
       <div class="contenido-alerta">
         <p class="alerta-texto" id="mensaje-alerta">Mensaje de alerta aquí...</p> 
@@ -4013,7 +4023,10 @@
       <button id="btn-ver-listado" type="button">Registro empleados</button>
       <p id="listado-total"></p>
       <div id="contenedor-tabla">
-        <input id="buscar-nombre" type="search" placeholder="Buscar por nombre..." autocomplete="off">
+        <div class="barra-kaizen">
+          <input id="buscar-nombre" type="search" placeholder="Buscar por nombre..." autocomplete="off">
+          <button id="btn-vaciar-empleados" type="button">Vaciar empleados</button>
+        </div>
         <div id="tabla-scroll">
           <table id="tabla-listado" style="display:none;">
             <thead id="listado-cabecera"></thead>
@@ -4021,13 +4034,16 @@
           </table>
           <p id="sin-resultados">No se encontraron empleados.</p>
         </div>
-      </div>
+      </div>      
     </div> 
     <div id="panel-colores"class="panel-datos">
       <button id="btn-ver-colores" type="button">Perfiles de color</button>
       <p id="colores-total"></p>
       <div id="contenedor-colores">
-        <input id="buscar-color" type="search" placeholder="Buscar por nombre..." autocomplete="off">
+        <div class="barra-kaizen">
+          <input id="buscar-color" type="search" placeholder="Buscar por nombre..." autocomplete="off">
+          <button id="btn-vaciar-colores" type="button">Vaciar colores</button>
+        </div>
         <p id="sin-resultados-colores" style="display:none;">No se encontraron colores.</p>
         <ul id="listado-colores"></ul>
       </div>
@@ -4036,15 +4052,18 @@
       <button id="btn-ver-kaizen" type="button">Registro kaizen</button>
       <p id="listado-total-kaizen"></p>
       <div id="contenedor-tabla-kaizen">
-        <input id="buscar-kaizen" type="search" placeholder="Buscar por proponente..." autocomplete="off">
+        <div class="barra-kaizen">
+          <input id="buscar-kaizen" type="search" placeholder="Buscar por proponente..." autocomplete="off">
+          <button id="btn-vaciar-kaizen" type="button">Vaciar kaizen</button>
+        </div>
         <div id="tabla-scroll-kaizen">
           <table id="tabla-listado-kaizen" style="display:none;">
             <thead id="listado-cabecera-kaizen"></thead>
             <tbody id="listado-cuerpo-kaizen"></tbody>
           </table>
           <p id="sin-resultados-kaizen">No se encontraron kaizen.</p>
-        </div>
       </div>
+    </div>
     </div>
     <div id="panel-storage" class="panel">
       <h2>Almacenamiento local</h2>
@@ -4059,6 +4078,34 @@
         </table>
       </div>
     </div> 
+
+   <!-- ************************************************************************************************************************************************** -->
+
+
+    <!-- <div class="interfaz-movil">
+
+      <div class="menu-movil">
+        <div class="iconos">
+          <div class="item">🏠</div>
+          <div class="item">💰</div>
+          <div class="item">💳</div>
+          <div class="item">👆</div>
+          <div class="item">⚙️</div>
+        </div>
+
+        <div class="opciones">
+          <div class="item">Inicio</div>
+          <div class="item">Productos</div>
+          <div class="item">Transacciones</div>
+          <div class="item">Solicitud de productos</div>
+          <div class="item">Ajustes</div>
+        </div>
+
+        
+      </div>
+
+    </div> -->
+
     <div id="overlay-cortina" class="overlay"></div>
     <div id="overlay-general" class="overlay"></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>

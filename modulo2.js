@@ -903,20 +903,20 @@ function rodillosKaizen(idButton,vidElem) {
             document.getElementById('conti-boton-kaizen').style.display='flex'
           }
         }
-      for (let i = 0; i < buttsTerceros.length; i++) {
-        let boton = buttsTerceros[i]
-        setTimeout(function(currentBoton) { 
-          return function() {
-            currentBoton.style.display = 'block'
-            setTimeout(function() {
-              currentBoton.style.transform = 'scale(4)'
+        /* for (let i = 0; i < buttsTerceros.length; i++) {
+          let boton = buttsTerceros[i]
+          setTimeout(function(currentBoton) { 
+            return function() {
+              currentBoton.style.display = 'block'
               setTimeout(function() {
-                currentBoton.style.transform = 'scale(1)'
+                currentBoton.style.transform = 'scale(4)'
+                setTimeout(function() {
+                  currentBoton.style.transform = 'scale(1)'
+                }, 200)
               }, 200)
-            }, 200)
-          };
-        }(boton), i * 100) // Multiplicar por i para aplicar el intervalo adecuado
-      }       
+            };
+          }(boton), i * 100) // Multiplicar por i para aplicar el intervalo adecuado
+        } */       
     break;
     case 'btn13':
       elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','planos-kaizen','conteneMantaut','conti-boton-kaizen','conti-boton-planos']  
@@ -2208,14 +2208,14 @@ canvasElements4.forEach(input => {
     toggleFullScreen(input)
   })
 })
-let colorClickLinks = document.querySelectorAll('.colorClick')
+/* let colorClickLinks = document.querySelectorAll('.colorClick')
   colorClickLinks.forEach(function (link) {
     link.addEventListener('click', function (event) {
       event.preventDefault()
       link.classList.add('orange-text')
       imagenesPasoApaso(link.getAttribute('data-imagen'))
     })
-})
+}) */
 function moveScroll(container) {
   // Mover el scroll 100px hacia abajo
   container.scrollTop += 100;

@@ -2,23 +2,22 @@ document.addEventListener('keydown', function(event) {
   if (event.ctrlKey && event.shiftKey) { 
     switch (event.key) {  
       case 'Ñ':
-      setTimeout(() => {
-        mostrarPorClaveLocalStore('empleadosRegistrados')
-        /* mostrarPorClaveLocalStore('kaizenRegistrados') */
-      }, 200);
+        setTimeout(() => {
+
+        }, 200);
       break
       case 'Z':
-    setTimeout(() => {
-      mostrarNombresDeObjetos()
-      debugger
-    }, 111);
-      break;  
+        setTimeout(() => {
+          renderBotonera()
+        },500)
+      break
       case 'H':
-        vaciarPorClaveLocalStore('empleadosRegistrados', tipo = 'array')
-      break;
+        /* document.querySelector("#contenedor-botonera").style.display='flex' */
+        
+      break   
       case 'X':
       eliminarClaveLocalStorage('empleadosRegistrados')
-      break;                
+      break                
     }
   }
 }); 
@@ -4550,23 +4549,24 @@ botonesPerfilColor.forEach(boton => {
   });
 });
 const intervalosColor = new Map();
-function alternarColor(el1, el2,espera) {
-  detenerTodosLosColores(); // ← CLAVE
+function alternarColor(el1, el2, espera) {
+  detenerTodosLosColores();
   [el1, el2].forEach(el => {
     if (!el) return;
-    el.style.backgroundColor = 'rgb(0, 255, 0)';
+    el.style.backgroundColor = '#1e90ff';
     const intervalo = setInterval(() => {
       el.style.backgroundColor =
-        el.style.backgroundColor === 'rgb(0, 255, 0)'
+        el.style.backgroundColor === 'rgb(30, 144, 255)'
           ? 'transparent'
-          : 'rgb(0, 255, 0)';
-    }, 100);
+          : '#1e90ff';
+    }, 200);
     intervalosColor.set(el, intervalo);
   });
   setTimeout(() => {
     detenerAlternarColor(el1, el2);
   }, espera);
 }
+
 function detenerAlternarColor(...elementos) {
   elementos.forEach(el => {
     if (!intervalosColor.has(el)) return;
@@ -4631,9 +4631,6 @@ buttsJobs.forEach(boton => {
     calculadora.classList.remove('subir'); 
     switch(boton.id) {
       case 'clientes':
-        setTimeout(() => {
-          debugger
-        }, 777);
         if (!esDesktop) buscadorLista.setAttribute('inputmode', 'none');
         if(lineaClientes.style.display==='block') lineaClientes.style.display='none'
         listaClientes.removeAttribute('style');     
@@ -6155,32 +6152,19 @@ function animarSecuenciaPerfiles() {
   }
   cambiarColor(); // Inicia la secuencia
 }
+
+const COLOR_RESPALDO = 'linear-gradient(180deg, #14233a, #0f1a2b)'
+
 function colorearRespaldos() {
-  const respaldos = document.querySelectorAll('.btn-respaldo');
   const frentes   = botonesPerfilColor;
-  if (!respaldos.length) return;
-  // 1. Quitar color de fondo en ambos grupos
-  respaldos.forEach(el => {
-    el.style.backgroundColor = '';
-    el.style.height = '3vh';
-  });
   frentes.forEach(el => {
-    el.style.backgroundColor = '';
+    el.style.backgroundColor = 'yellow';
+    el.style.color=''
   });
-  // 2. Tras 100 ms aplicar verde a ambos grupos con intervalo de 0.1 s
   let i = 0;
-  setTimeout(() => {
-    const intervalo = setInterval(() => {
-      if (i < respaldos.length) {
-        respaldos[i].style.backgroundColor = 'rgb(0,255,0)';
-      }
-      i++;
-      if (i >= Math.max(respaldos.length, frentes.length)) {
-        clearInterval(intervalo);
-      }
-    }, 100);
-  }, 100);
 }
+
+
 // arrastre PADRES mezcladores
 function initDrag(elemento) {
   let isDragging = false;
@@ -6856,10 +6840,13 @@ function animarBotonesTorre() {
   const total = botones.length;
   botones.forEach((btn, index) => {
     setTimeout(() => {
-      btn.style.transition = 'transform 0.15s ease, background-color 0.15s ease';
-      btn.style.transform = 'scale(0.7)';
-      btn.style.backgroundColor = '#1e3aff';
-      btn.style.color = 'white';
+      btn.style.background = 'linear-gradient(180deg, #1f6585, #134862)';
+      btn.style.border = '1px solid rgba(100, 190, 215, 0.4)';
+      btn.style.color = '#e6f4fa';
+      btn.style.textShadow = '0 1px 2px rgba(0, 0, 0, 0.3)';
+      btn.style.boxShadow = '0 0 10px rgba(40, 170, 200, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+      btn.style.overflow = 'hidden';
+      btn.style.transition = 'background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease';
       setTimeout(() => {
         btn.style.transform = btn.classList.contains('activo')
           ? 'skewX(-8deg) scaleY(0.97) scale(1.2)'
@@ -6880,4 +6867,19 @@ function animarBotonesTorre() {
       }
     }, index * 20);
   });
+}
+
+function colapsarPanelesBasesDatos() {
+  document.querySelectorAll('.panel-datos').forEach(panel => {
+    panel.classList.remove('expandido');
+    const boton = panel.querySelector('button');
+    if (boton) boton.dataset.abierto = 'false';
+  });
+  // Ocultar contenedores con tabla/lista y los totales
+  document.querySelectorAll(
+    '#contenedor-tabla, #contenedor-tabla-kaizen, #contenedor-colores, ' +
+    '#listado-total, #listado-total-kaizen, #colores-total'
+  ).forEach(el => el.style.display = 'none');
+
+  mostrarTodosPaneles();
 }

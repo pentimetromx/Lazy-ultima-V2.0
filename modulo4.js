@@ -20,7 +20,7 @@ function mostrarTodos() {
 // El orden de items DEBE coincidir con el orden en configIndex[]
 const NAV_CATEGORIES = [
   {
-    key: 'sheeter', label: 'Sheeter', icon: '⚙',
+    key: 'sheeter', label: 'Sheeter', icon: ICONOGRAFIA.sierra,
     items: [
       'Perfil cuchillas sheeter',
       'Montaje cuchilla sheeter',
@@ -29,7 +29,7 @@ const NAV_CATEGORIES = [
     ]
   },
   {
-    key: 'manta', label: 'Manta', icon: '🔲',
+    key: 'manta', label: 'Manta', icon: ICONOGRAFIA.plancha,
     items: [
       'Manta en offset', 'Manta en cilindro', 'Cotas manta',
       'Offset 360', 'Offset estatico', 'Manta general', 'Manta al detalle',
@@ -42,13 +42,13 @@ const NAV_CATEGORIES = [
     ]
   },
   {
-    key: 'tintero', label: 'Tintero', icon: '▣',
+    key: 'tintero', label: 'Tintero', icon: ICONOGRAFIA.tinta,
     items: [
       'Tintero interno', 'Tintero palancas', 'Segmento tinta',
     ]
   },
   {
-    key: 'trinquete', label: 'Trinquete', icon: '⚡',
+    key: 'trinquete', label: 'Trinquete', icon: ICONOGRAFIA.trinquete,
     items: [
       'Trinquete rodillo isometrico', 'Trinquete solo',
       'Trinquete multi orquilla', 'Trinquete normal',
@@ -62,8 +62,7 @@ let navActiveItem = null; // índice global en configIndex
 const navTabsStrip      = document.getElementById('navTabsStrip');
 const navCatTitle       = document.getElementById('navCatTitle');
 const navSecondaryItems = document.getElementById('navSecondaryItems');
-// Construye el índice global: item → índice en configIndex
-// (igual que el orden de los .etq-frm originales)
+
 function buildGlobalIndex() {
   const idx = [];
   NAV_CATEGORIES.forEach(cat => cat.items.forEach(item => idx.push(item)));
@@ -75,59 +74,6 @@ function getGlobalIndex(catIdx, itemIdx) {
   for (let i = 0; i < catIdx; i++) count += NAV_CATEGORIES[i].items.length;
   return count + itemIdx;
 }
-// ── RENDERS ──
-function renderTabs() {
-  navTabsStrip.innerHTML = '';
-  NAV_CATEGORIES.forEach((cat, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'nav-tab-btn' + (i === navActiveCat ? ' activo' : '');
-    btn.innerHTML = `
-      <span class="nav-tab-icon">${cat.icon}</span>
-      <span class="nav-tab-label">${cat.label}</span>`;
-    btn.addEventListener('click', () => {
-      navActiveCat = i;
-      renderTabs();
-      renderSidebar();
-    });
-    navTabsStrip.appendChild(btn);
-  });
-}
-function renderSidebar() {
-  const cat = NAV_CATEGORIES[navActiveCat];
-  navCatTitle.textContent = cat.label.toUpperCase();
-  navSecondaryItems.innerHTML = '';
-  cat.items.forEach((itemName, localIdx) => {
-    const globalIdx = getGlobalIndex(navActiveCat, localIdx);
-    const btn = document.createElement('button');
-    btn.className = 'etq-frm' + (navActiveItem === globalIdx ? ' activo' : '');
-    btn.textContent = itemName;
-    // ← aquí disparamos exactamente la misma lógica que tenías
-    btn.addEventListener('click', () => {
-      navActiveItem = globalIdx;
-      renderSidebar(); // refresca estado activo
-      const cfg = configIndex[globalIdx];
-      if (!cfg) return;
-      ocultarTodos([cfg.id]);
-      document.querySelector('#formulario-cuenta').style.display = 'flex';
-      document.querySelector('#buscador').style.display = 'flex';
-      document.querySelector('#search-form').style.display = 'flex';
-      document.querySelector('#contenedor-botonera').style.display = 'flex';
-      container1.style.display = 'grid';
-      linkIni1.style.display = 'block';
-      linkIni2.style.display = 'block';
-      const contenedor = document.querySelector(`#${cfg.id}`);
-      if (contenedor) {
-        contenedor.style.display = contenedor.tagName === 'DIV' ? 'grid' : 'block';
-        reproducirVideoSiExiste(contenedor);
-      }
-      if (typeof cfg.extra === 'function') cfg.extra();
-    });
-    navSecondaryItems.appendChild(btn);
-  });
-}
-// ── INICIALIZAR ──
-renderTabs();
-renderSidebar();
 document.querySelectorAll('.alternador').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.alternador').forEach(b => {
@@ -144,20 +90,7 @@ document.querySelectorAll('.btn-torre').forEach(btn => {
     btn.classList.add('activo');
   });
 });
-const btnAreasNav = document.querySelector("#contenedor-botonera > button:nth-child(1)");
-btnAreasNav.addEventListener('click', () => {
-  const nav = document.getElementById('formulario-cuenta');
-  const estaVisible = nav.style.display === 'flex';
-  var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
-  for (var i = 0; i < allContenedores.length; i++) { 
-    var elemento = document.getElementById(allContenedores[i]);
-    if (elemento) {
-      elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
-    }
-  }
-  container1.style.display = 'grid';
-  nav.style.display = estaVisible ? 'none' : 'flex';
-});
+
 function alternarImagenes() {
   const imgUno = document.getElementById("image-uno");
   const imgDos = document.getElementById("image-tres");
@@ -301,7 +234,7 @@ const imagenes = alojamiento.querySelectorAll("img");
 imagenes.forEach((img, index) => {
   img.addEventListener("click", () => {
     if (index === 0 || index === 1) {
-      ocultarTodos(['video-cuchilla','buscador','search-form','links-inicialesI','links-iniciales','container01'])
+      ocultarTodos(['video-cuchilla','buscador','search-form','links-inicialesI','links-iniciales','container01','grupo-sheeter'])
       document.querySelector('#formulario-cuenta').style.display = 'flex'
       const contenedor = document.querySelector('#video-cuchilla')  
       const video = contenedor.querySelector('video')
@@ -316,7 +249,7 @@ imagenes.forEach((img, index) => {
       }
     }
     if (index === 2 || index === 3) {
-      ocultarTodos(['video-cuchilla-1','buscador','search-form','links-inicialesI','links-iniciales','container01'])
+      ocultarTodos(['video-cuchilla-1','buscador','search-form','links-inicialesI','links-iniciales','container01','grupo-sheeter'])
       document.querySelector('#formulario-cuenta').style.display = 'flex'
       const contenedor = document.querySelector('#video-cuchilla-1')  
       const video = contenedor.querySelector('video')
@@ -345,7 +278,7 @@ videoSheeter.forEach(video => {
     document.querySelectorAll('.imagenes-cortador').forEach(img => {
       img.classList.remove('imagen-expandida');
     });
-    ocultarTodos(['buscador','search-form','links-inicialesI','links-iniciales','container01'])
+    ocultarTodos(['buscador','search-form','links-inicialesI','links-iniciales','container01','grupo-sheeter'])
     document.querySelector('#formulario-cuenta').style.display = 'flex'           
     document.querySelector('#imagenes-sheeter').style.display = 'grid'
     document.querySelector('#img-cuchilla-1').style.display = 'flex'
@@ -459,9 +392,14 @@ function mostrarElementos(visibles = [], tipoDisplayDefecto = "flex") {
     document.querySelectorAll('#container01 > button')
     .forEach(btn => btn.style.backgroundColor = '');
     if (visibles.includes(id)) {
+      if (id === 'barras-entintado') {
+        elem.classList.add('activo');
+        return;
+      }
       const dataDisplay = elem.getAttribute("data-display");
-      elem.style.display = dataDisplay || tipoDisplayDefecto; 
+      elem.style.display = dataDisplay || tipoDisplayDefecto;
     } else {
+      elem.classList.remove('activo');
       elem.style.display = "none";
     }
   }); 
@@ -3281,6 +3219,7 @@ hijosMaster.forEach((li, index) => {
         }
         container1.style.display='grid'
       }
+      colapsarPanelesBasesDatos()
     }
     if (index === 2) {
       activarPantallaCompleta()
@@ -4045,7 +3984,6 @@ if(!esDesktop && fichasTecnicas.style.display==='grid'){
     calculadora.classList.add('.move-calculadora-up-kaizen');
   }, 150);
 }
-
 }
 const clamp = (val, min, max) =>
   Math.min(max, Math.max(min, val));
@@ -4378,6 +4316,7 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
   btn.addEventListener('click', () => {
     btn.removeAttribute('style');
     if (index === 0) { // BUSCAR
+      buscadorAbierto=true
       setTimeout(() => {
         document.querySelector("#kaizen-buscador").style.display = 'grid'
         contenedorPropuesta.innerHTML = '';
@@ -4404,6 +4343,7 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
       agregarKaizen();
     }
     if (index === 3) { // SALIR
+      buscadorAbierto=false
       fichaGrid.reset();
       desaparecerElemento("fichas-tecnicas")
       bloqueador.style.display = 'none'
@@ -4411,6 +4351,8 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
       imgsKaizen.classList.remove('ocultar-padre');
     }
     if (index === 4) { // ADMINISTRADOR
+      buscadorAbierto=true
+      console.log(buscadorAbierto)
       fichasTecnicas.classList.remove('activo')
       setTimeout(() => {
         fichasTecnicas.classList.add('activo')
@@ -4418,7 +4360,32 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
       }, 500);
     }
   });
-});const idsSelect = [
+});
+function vaciarEmpleados() {
+  if (!confirm('¿Eliminar TODOS los empleados registrados?')) return;
+  // usa [] si en tu app es un arreglo, o {} si es un objeto
+  const crudo = JSON.parse(localStorage.getItem('empleadosRegistrados') || '{}');
+  localStorage.setItem('empleadosRegistrados', JSON.stringify(Array.isArray(crudo) ? [] : {}));
+  document.querySelector('#listado-cuerpo').replaceChildren();
+  document.querySelector('#listado-total').textContent = 'Total: 0 empleados';
+}
+function vaciarKaizen() {
+  if (!confirm('¿Eliminar TODOS los kaizen registrados?')) return;
+  localStorage.setItem('kaizenRegistrados', JSON.stringify({}));
+  // refrescar lo que se ve en pantalla
+  document.querySelector('#listado-cuerpo-kaizen').replaceChildren();
+  document.querySelector('#listado-total-kaizen').textContent = 'Total: 0 kaizen';
+}
+function vaciarColores() {
+  if (!confirm('¿Eliminar TODOS los perfiles de color?')) return;
+  localStorage.setItem('coloresRegistrados', JSON.stringify({}));
+  document.querySelector('#listado-colores').replaceChildren();
+  document.querySelector('#colores-total').textContent = 'Total: 0 perfiles de color';
+}
+document.querySelector('#btn-vaciar-kaizen').addEventListener('click', vaciarKaizen);
+document.querySelector('#btn-vaciar-empleados').addEventListener('click', vaciarEmpleados);
+document.querySelector('#btn-vaciar-colores').addEventListener('click', vaciarColores);
+const idsSelect = [
   'propositores',
   'empleado',
   'participante1',
@@ -4429,6 +4396,7 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
   'lider'
 ];
 documentoKaizen.addEventListener('focusin', () => {
+  console.log(esDesktop);
   if(!esDesktop){
     setTimeout(() => {
       documentoKaizen.setAttribute('inputmode', 'none')
@@ -4446,7 +4414,6 @@ documentoKaizen.addEventListener('focusin', () => {
     }, 150);
   }
 });
-
 //empleados pára mostrar en los select
 function setSelectValue(id, value) {
   const select = document.getElementById(id);
@@ -4502,8 +4469,11 @@ botonesFicha.forEach(btn => {
 // ==============================
 //RENDERIZAR KAIZEN DESDE BUSCADOR
 function cargarFichaTecnica(kaizen) {
+  console.log('kaizen:', kaizen);
+  console.log('documento:', kaizen.documento);  
   const ficha = document.getElementById('fichas-tecnicas');
   ficha.style.display = 'grid';
+  document.getElementById('documento-kaizen').value = kaizen.documento || '';
   document.getElementById('mejora').value = kaizen.propuesta || '';
   document.getElementById('fecha').value = kaizen.fecha || '';
   document.getElementById('autogestionado').value = kaizen.autogestionado || '';
@@ -4514,6 +4484,7 @@ function cargarFichaTecnica(kaizen) {
   if (selectImagenKaizen) {
     selectImagenKaizen.value = kaizen.imagen || '';
   }
+  /* setSelectValue('documento-kaizen', kaizen.documento); */
   setSelectValue('lider', kaizen.lider);
   setSelectValue('empleado', kaizen.empleado);
   setSelectValue('participante1', kaizen.participante1);
@@ -4595,7 +4566,13 @@ idsSelect.forEach(id => {
       break;
   }
 });
-document.querySelector('.btn-volver').addEventListener('click',()=>{
+btnVolverKaizen.addEventListener('click',()=>{
+  buscadorAbierto=false
+  if (intervalosColor.has(btnVolverKaizen)) {
+    // está parpadeando: solo detener y salir
+    detenerAlternarColor(btnVolverKaizen);
+    return;
+  }
   desaparecerElemento('kaizen-buscador');
 })
 /******************************************************************************************************************************************* */
@@ -5114,6 +5091,7 @@ document.querySelector('#borrarBoton2').addEventListener('click', () => {
       activarPantallaCompleta()
       ingresoEmpleadoMA('ingresoMA')
 });
+
 documentoEmplEliminar.addEventListener('touchstart', (e) => {
   e.preventDefault();
   calculadoraSimulador = true;
@@ -5286,7 +5264,7 @@ document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',(
   setTimeout(() => {
     document.querySelectorAll('.secuenciales').forEach(btn => {
     btn.classList.remove('activo');
-});
+  });
   }, 300);
 })
 let panelAbierto = false;
@@ -5337,8 +5315,14 @@ document.querySelector("#contenedor-global .but-job").addEventListener('click', 
   panelAbierto = true;
 });
 cortinaKaizen.addEventListener('click',()=>{
-  if(fichasTecnicas.style.zIndex === '2110')return
-  saltarAlerta('Ejecutar como administrador','fichasTecnicas')
+  /* if(fichasTecnicas.style.zIndex === '2110')return */
+  if(!buscadorAbierto){
+    console.log(buscadorAbierto)
+    saltarAlerta('Ejecutar como administrador','fichasTecnicas')
+  }else{
+    console.log(buscadorAbierto)
+    alternarColor(btnVolverKaizen, null, 2000)
+  }
 })
 function moverVisor() {
   const padreVisor = document.getElementById('padre-porta-visor');
@@ -5581,6 +5565,11 @@ interfazToggle.addEventListener('click', () => {
   boton.dataset.abierto = String(abrir);
   boton.textContent = abrir ? 'Cerrar empleados registrados' : 'Registro empleados';
   panel.classList.toggle('expandido', abrir);
+  if (abrir) {
+    ocultarOtrosPaneles('#panel-listado');
+  } else {
+    mostrarTodosPaneles();
+  }
   buscador.value = '';
   if (!esDesktop && buscador) buscador.setAttribute('inputmode', 'none');
   buscador.addEventListener('focusin', () => {
@@ -5616,9 +5605,11 @@ document.querySelector('#btn-ver-colores').addEventListener('click', () => {
     boton.dataset.abierto = 'false';
     boton.textContent = 'Perfiles de color';
     panel.classList.remove('expandido');
+    mostrarTodosPaneles();
     return;
   }
   panel.classList.add('expandido');
+  ocultarOtrosPaneles('#panel-colores');  
   // Si está contraído, lee los datos y despliega
   let colores = {};
   try {
@@ -5661,9 +5652,8 @@ document.querySelector('#btn-ver-colores').addEventListener('click', () => {
   });   
 });
 // REGISTRO KAIZEN
-
 document.querySelector('#btn-ver-kaizen').addEventListener('click', () => {
-  const panel      = document.querySelector('#panel-kaizen');            // CAMBIO 1: nueva constante
+  const panel      = document.querySelector('#panel-kaizen'); 
   const boton      = document.querySelector('#btn-ver-kaizen');
   const contenedor = document.querySelector('#contenedor-tabla-kaizen');
   const total      = document.querySelector('#listado-total-kaizen');
@@ -5675,9 +5665,10 @@ document.querySelector('#btn-ver-kaizen').addEventListener('click', () => {
   if (boton.dataset.abierto === 'true') {
     contenedor.style.display = 'none';
     total.style.display = 'none';
-    panel.classList.remove('expandido');                                 // CAMBIO 2: se contrae
+    panel.classList.remove('expandido');
     boton.dataset.abierto = 'false';
     boton.textContent = 'Registro kaizen';
+    mostrarTodosPaneles();    
     return;
   }
   // Si está contraído, lee los datos y despliega
@@ -5710,7 +5701,7 @@ document.querySelector('#btn-ver-kaizen').addEventListener('click', () => {
   const filaCabecera = document.createElement('tr');
   columnas.forEach(col => {
     const th = document.createElement('th');
-    th.textContent = col.titulo;                 // CAMBIO: antes era col
+    th.textContent = col.titulo;
     filaCabecera.appendChild(th);
   });
   cabecera.replaceChildren(filaCabecera);
@@ -5732,7 +5723,8 @@ document.querySelector('#btn-ver-kaizen').addEventListener('click', () => {
   total.style.display = 'block';
   tabla.style.display = 'table';
   contenedor.style.display = 'block';
-  panel.classList.add('expandido');                                      // CAMBIO 3: se amplía
+  panel.classList.add('expandido');
+  ocultarOtrosPaneles('#panel-kaizen');  
   boton.dataset.abierto = 'true';
   boton.textContent = 'Cerrar kaizen registrados';
   if (!esDesktop && buscador) buscador.setAttribute('inputmode', 'none');
@@ -5743,6 +5735,15 @@ document.querySelector('#btn-ver-kaizen').addEventListener('click', () => {
     if (!esDesktop) hideKeyboard();
   });   
 });
+const PANELES = ['#panel-listado', '#panel-kaizen', '#panel-colores'];
+function ocultarOtrosPaneles(actual) {animando
+  PANELES.forEach(sel => {
+    document.querySelector(sel).classList.toggle('panel-oculto', sel !== actual);
+  });
+}
+function mostrarTodosPaneles() {
+  PANELES.forEach(sel => document.querySelector(sel).classList.remove('panel-oculto'));
+}
 function activarBuscador({ inputId, cabeceraId, cuerpoId, sinResultId, columna = 'nombre' }) {
   const buscador  = document.getElementById(inputId);
   const cabecera  = document.getElementById(cabeceraId);
@@ -5941,7 +5942,6 @@ buscadorDetalles.addEventListener('focusin', () => {
     ubicaCalculadoraSegunContexto();
   }
 });
-
 // IIFE Para empleados  
 (() => {
   const buscador  = document.getElementById('buscar-nombre');
@@ -5987,7 +5987,7 @@ buscadorDetalles.addEventListener('focusin', () => {
   buscador.addEventListener('input', filtrarColores);
   new MutationObserver(filtrarColores).observe(lista, { childList: true });
 })();
-// IIFE Para clientes
+// IIFE Para clientesimagenes-sheeter
 (() => {
   const sinResult = listaColores?.querySelector('.sin-resultados-lista');
   if (!listaColores || !buscadorLista || !sinResult) return;
@@ -6121,19 +6121,229 @@ crearOpcionesNumericas('numDoc4-ma');
 crearOpcionesNumericas('numDoc7-ma');
 crearOpcionesNumericas('numDoc6-ma');
 crearOpcionesNumericas('numDoc8-ma');
-
 document.querySelector("#borrarBoton3").addEventListener('click', (e)=>{
   activarPantallaCompleta()
-/*   document.querySelector('#calculadora').style.display='none'
-  restablecerClick(['.butt-perfiles']);
-  // solo se ejecuta si el click fue directamente en el li padre
-  if (e.target.id !== "borrarBoton3") return;
-  iniciarAnimaciones();
-  if (!idsArray.includes('simulador')) {
-    idsArray.push('simulador');
-    console.log(idsArray);
-  } */
-
-  aparecerElemento("fichas-tecnicas", "grid") 
-
+   var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
+  for (var i = 0; i < allContenedores.length; i++) { 
+    var elemento = document.getElementById(allContenedores[i]);
+    if (elemento) {
+      elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
+    }
+  }
+  container1.style.display = 'grid'; 
+  setTimeout(() => {
+    animarBotonesTorre()    
+  }, 200);
+  setTimeout(() => {
+    document.querySelectorAll('.secuenciales').forEach(btn => {
+    btn.classList.remove('activo');
+  });
+  }, 300);
+  setTimeout(() => {
+    const nav = document.getElementById('formulario-cuenta');
+    const estaVisible = nav.style.display === 'flex';
+    var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
+    for (var i = 0; i < allContenedores.length; i++) { 
+      var elemento = document.getElementById(allContenedores[i]);
+      if (elemento) {
+        elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
+      }
+    }
+    container1.style.display = 'grid';
+    nav.style.display = estaVisible ? 'none' : 'flex';  
+  },1000);
 })
+  document.querySelector('#borrarasBoton').addEventListener('click', ()=>{
+    activarPantallaCompleta()
+    var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','container01']  
+    for (var i = 0; i < allContenedores.length; i++) {
+      var elemento = document.getElementById(allContenedores[i])  
+      if (elemento) {
+        elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none'
+      }
+    }
+    container1.style.display = 'grid'
+  })
+/* ************************************************************************************************************************* */
+document.addEventListener('DOMContentLoaded', () => {
+  let corrediza = false;      // true mientras se está moviendo
+  let aLaDerecha = false;     // true cuando quedó detenido a la derecha
+
+  const menu = document.querySelector('#formulario-cuenta');
+  const el = document.getElementById('grupo-sheeter');
+
+  if (!menu || !el) {
+    console.error('menu:', menu, 'el:', el);
+    return;
+  }
+
+  const IZQUIERDA = 5;
+  const DERECHA = 20.6;
+
+  function mover(destino, paso = 1.5) {
+    if (corrediza) return;
+    corrediza = true;
+
+    let left = (parseFloat(getComputedStyle(el).left) / window.innerWidth) * 100;
+    if (isNaN(left)) left = IZQUIERDA;
+    const direccion = destino > left ? 1 : -1;
+
+    function animar() {
+      left += paso * direccion;
+      if ((direccion === 1 && left >= destino) || (direccion === -1 && left <= destino)) {
+        left = destino;
+      }
+      el.style.left = left + 'vw';
+
+      if (left !== destino) {
+        requestAnimationFrame(animar);
+      } else {
+        aLaDerecha = (destino === DERECHA);   // la posición se registra al terminar
+        corrediza = false;
+      }
+    }
+
+    requestAnimationFrame(animar);
+  }
+
+  // salir del menú: el elemento va a la derecha
+  menu.addEventListener('mouseleave', (e) => {
+  const rect = menu.getBoundingClientRect();
+    if (e.clientX <= rect.left) {
+      if (!aLaDerecha) mover(IZQUIERDA);
+    }
+  });
+
+  // entrar al menú: el elemento va a la izquierda
+  menu.addEventListener('mouseenter', () => {
+    if (!aLaDerecha) mover(DERECHA);
+  });
+
+  // entrar al elemento móvil, ya detenido a la derecha: regresa a la izquierda
+  el.addEventListener('mouseenter', () => {
+        console.log(aLaDerecha , corrediza);
+
+    if (aLaDerecha && !corrediza) mover(IZQUIERDA);
+  });
+
+  function renderSidebar() {
+    const cat = NAV_CATEGORIES[navActiveCat];
+    navCatTitle.textContent = cat.label.toUpperCase();
+    navSecondaryItems.innerHTML = '';
+    cat.items.forEach((itemName, localIdx) => {
+      const globalIdx = getGlobalIndex(navActiveCat, localIdx);
+      const btn = document.createElement('button');
+      btn.className = 'etq-frm' + (navActiveItem === globalIdx ? ' activo' : '');
+      btn.textContent = itemName;
+      // ← aquí disparamos exactamente la misma lógica que tenías
+      btn.addEventListener('click', () => {
+        navActiveItem = globalIdx;
+        renderSidebar(); // refresca estado activo
+        const cfg = configIndex[globalIdx];
+        if (!cfg) return;
+        ocultarTodos([cfg.id]);
+        document.querySelector('#formulario-cuenta').style.display = 'flex';
+        document.querySelector('#buscador').style.display = 'flex';
+        document.querySelector('#search-form').style.display = 'flex';
+        document.querySelector('#contenedor-botonera').style.display = 'flex';
+        document.querySelector('#grupo-sheeter').style.display = 'flex';
+        container1.style.display = 'grid';
+        linkIni1.style.display = 'block';
+        linkIni2.style.display = 'block';
+        const contenedor = document.querySelector(`#${cfg.id}`);
+        if (contenedor) {
+          contenedor.style.display = contenedor.tagName === 'DIV' ? 'grid' : 'block';
+          reproducirVideoSiExiste(contenedor);
+        }
+        if (typeof cfg.extra === 'function') cfg.extra();
+
+
+        document.querySelectorAll('#imagenes-sheeter img').forEach(img => {
+          if (getComputedStyle(img).display === 'none') {
+            img.style.display = 'block';
+          }
+        });
+        setTimeout(() => {
+          mover(IZQUIERDA);
+        },200)
+      });
+      navSecondaryItems.appendChild(btn);
+    });
+  }  
+
+  function renderTabs() {
+    navTabsStrip.innerHTML = '';
+    NAV_CATEGORIES.forEach((cat, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-tab-btn' + (i === navActiveCat ? ' activo' : '');
+      btn.innerHTML = `
+        <span class="nav-tab-icon">${cat.icon}</span>
+        <span class="nav-tab-label">${cat.label}</span>`;
+      btn.addEventListener('click', () => {
+        navActiveCat = i;
+        navTabsStrip.querySelectorAll('.nav-tab-btn').forEach((b, j) => {
+          b.classList.toggle('activo', j === i);   // solo cambia la clase
+        });
+        renderSidebar();
+      });
+      navTabsStrip.appendChild(btn);
+      setTimeout(() => btn.classList.add('visible'), i * 100);
+    });
+  }
+
+  const ICONOS = {
+    torre: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M21 3v18"/><path d="M3 3v18"/></svg>',
+  };  
+
+  const TORRES = [
+    { label: 'Torre 1', icon: ICONOS.torre },
+    { label: 'Torre 2', icon: ICONOS.torre },
+    { label: 'Torre 3', icon: ICONOS.torre },
+    { label: 'Torre 4', icon: ICONOS.torre },
+    { label: 'Torre 5', icon: ICONOS.torre },
+  ];
+
+  function renderBotonera() {
+    const cont = document.getElementById('contenedor-botonera');
+    cont.innerHTML = '';
+
+    TORRES.forEach((t, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-tab-btn secuenciales';
+      btn.innerHTML = `
+        <span class="nav-tab-icon">${t.icon}</span>
+        <span class="nav-tab-label">${t.label}</span>`;
+
+      btn.addEventListener('click', () => {
+        cont.querySelectorAll('.nav-tab-btn').forEach((b, j) => {
+          b.classList.toggle('activo', j === i);
+        });
+
+        if (i === 0) {
+          const nav = document.getElementById('formulario-cuenta');
+          const estaVisible = nav.style.display === 'flex';
+          const elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera','grupo-sheeter'];
+
+          for (let k = 0; k < allContenedores.length; k++) {
+            const elemento = document.getElementById(allContenedores[k]);
+            if (elemento) {
+              elemento.style.display = elementosExcluidos.includes(allContenedores[k]) ? 'flex' : 'none';
+            }
+          }
+
+          container1.style.display = 'grid';
+          nav.style.display = estaVisible ? 'none' : 'flex';
+          renderTabs();
+        }
+      });
+
+      cont.appendChild(btn);
+      setTimeout(() => btn.classList.add('visible'), i * 100);
+    });
+  }
+  renderBotonera();
+  renderSidebar();
+
+});
+
+

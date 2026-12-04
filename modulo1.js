@@ -21,8 +21,6 @@ function cierraContenedores(elementId, buttonID) {
       [...pantallaInicial.children].forEach((child, i) => {
         child.style.display = i === visibleIndex ? 'flex' : 'none';
         child.style.position = i === visibleIndex ? 'relative' : '';
-        document.querySelector('#barras-inicio').style.display='none' 
-        document.querySelector('#barras-contenedor').style.display='none'                   
       }); 
     }
     if (buttonID) {
@@ -139,6 +137,7 @@ function muestraRodillo (vidElem, imgCont){
     const contenedor = document.getElementById(imgCont)
     const pict1 = contenedor.getElementsByTagName('img')
     contenedor.style.display = 'flex'
+    contImgsEntintador.style.display = 'none'
     for (var i = 0; i < images.length; i ++) {
       var pic = images[i]
       pic.style.display = 'block'
@@ -231,25 +230,38 @@ function muestraHumedad(){
   pict[i].style.display = 'block'
   }
 }
+
 async function applyImageEffects(selector) {
   const imageElements = document.querySelectorAll(selector);
   if (imageElements.length === 0) {
     console.warn('No images found for selector:', selector);
     return;
   }
-  // 🔧 Resetear posición inicial como en el CSS antes de animar
+
+  // 1. Reset instantáneo, sin transición
   imageElements.forEach((img, index) => {
-    img.style.display = 'block';             // Aseguras visibilidad
-    img.style.zIndex = imageElements.length - index; // Superposición ordenada
-    img.style.transform = 'translateY(0)';   // Posición inicial como en CSS
-    img.style.transition = 'transform 0.7s'; // Define transición suave
+    img.style.transition = 'none';
+    img.style.display = 'block';
+    img.style.zIndex = imageElements.length - index;
+    img.style.transform = 'translateY(0)';
   });
-  // 🔄 Animar desplazamiento vertical escalonado
+
+  // 2. Forzar al navegador a aplicar el reset antes de continuar
+  void imageElements[0].offsetHeight;
+
+  // 3. Activar la transición
+  imageElements.forEach(img => {
+    img.style.transition = 'transform 0.7s';
+  });
+
+  // 4. Animar en cascada
   for (let i = 1; i < imageElements.length; i++) {
     await delay(100);
     imageElements[i].style.transform = `translateY(${i * 110}%)`;
   }
 }
+
+
 // Helper para delay
 function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -758,6 +770,11 @@ function cambiaColorBotones(){
     document.getElementById('btt7'),
     document.getElementById('btt8')
   ];
+  botones.forEach((boton, index) => {
+    setTimeout(() => {
+      boton.style.backgroundColor = 'transparent';
+    }, 35 * index + 7);
+  });
   setTimeout(() => {
     botones.forEach((boton, index) => {
       setTimeout(() => {
@@ -765,12 +782,6 @@ function cambiaColorBotones(){
       }, 70 * index + 7);
     });    
   }, 500);
-  botones.forEach((boton, index) => {
-    setTimeout(() => {
-      boton.style.backgroundColor = 'rgba(33,33,33,0.5)';
-      boton.style.color = '#F2F6F7'
-    }, 35 * index + 7);
-  });
 }
 function resetBotns() {  
   activarPantallaCompleta()
@@ -3203,7 +3214,7 @@ function imagenesPasoApaso(id) {
   // Ejecutar acción específica del paso
   paso.accion();
   // Resaltar botón activo
-  Array.from(botones).forEach(b => b.style.color = (b.id === id) ? '#28a745' : '');
+  Array.from(botones).forEach(b => b.style.color = (b.id === id) ? 'rgb(34, 184, 207)' : '');
 }
 function lubricacion(buttId) {
   alternarButtsDesbobinador(buttId);
@@ -3291,13 +3302,14 @@ function alternarBotones(grupoIds, idActivo) {
   grupoIds.forEach(id => {
     const boton = document.getElementById(id);
     if (!boton) return;
-    if (id === idActivo) {
-      boton.style.background = '#28A745';
-      boton.style.boxShadow = 'inset 5px 15px 5px rgba(0, 0, 0, 0.8)';
-      boton.style.color = 'white';
-    } else {
-      boton.removeAttribute('style');
-      boton.style.display = 'block';
+  if (id === idActivo) {
+    boton.style.background = '#22b8cf';
+    boton.style.boxShadow = 'inset 10px 0 0 #2c3e57'
+    boton.style.color = '#0F172A';
+    boton.style.transform = 'scale(1.05) translateY(-2px)';
+  }else{
+    boton.removeAttribute('style');
+    boton.style.display = 'block';
     }
   });
 }
@@ -3305,51 +3317,21 @@ function LubricaDesbobinador(idButt) {
   var arrayIdButtsLub = ['btn1', 'btn2', 'btn3', 'btn4', 'btn5', 'btn60', 'btn70', 'btn80']
   var arrayIdButtsLubII = ['btn60', 'btn70', 'btn80']
   var arrayLabels = ['labl1', 'labl2', 'labl3']
-  var arrayLabels = ['labl1', 'labl2', 'labl3']
   var contFreno = document.getElementById('freno')
-  var arrayIdButtsCheck = ['lub-diario', 'lub-semanal', 'lub-mensual']                   
+  var arrayIdButtsCheck = ['lub-diario', 'lub-semanal', 'lub-mensual']   
+
   for (var i = 0; i < arrayIdButtsCheck.length; i++) {
     var button = arrayIdButtsCheck[i]
     if (button) {
-      document.getElementById(button).style.backgroundColor = 'rgb(138, 149, 151)'
+      document.getElementById(button).style.backgroundColor = ''
     } 
   }
-    arrayLabels.forEach(label => {
+  arrayLabels.forEach(label => {
     if (label) {
-      document.getElementById(label).style.color = 'rgb(0, 255, 0)'
+      document.getElementById(label).style.color = '#22b8cf'
     }
   }) 
-  for (var i = 0; i < arrayIdButtsLub.length; i++) {                                                     
-    var button = arrayIdButtsLub[i]                                                                                         
-    if (button === idButt) {
-      document.getElementById(button).style.backgroundColor = 'rgb(0, 255, 0)'
-      document.getElementById(button).style.color = 'black'  
-    } else {
-      document.getElementById(button).style.backgroundColor= '#333333'
-      document.getElementById(button).style.color = 'white'
-    }
-  }
-  for (var i = 0; i < arrayIdButtsLubII.length; i++) {                                                            
-    var button = arrayIdButtsLubII[i]                                                                                         
-    if (button === idButt) {
-      document.getElementById(button).style.backgroundColor = 'rgba(217, 255, 0, 1)'
-      document.getElementById(button).style.color = 'black'
-    } else {
-      document.getElementById(button).style.backgroundColor= '#333333'
-      document.getElementById(button).style.color = 'white'
-    }
-  }
-  let coleccionLubrica = document.querySelectorAll('.butt-mautonomo-desbobina');
-  coleccionLubrica.forEach(element => {
-    if (idButt === element.id) {
-      // Aplicar estilos al botón seleccionado
-      element.style.backgroundColor = 'rgba(0,255,0,1)';
-    } else {
-      // Restablecer estilos en los demás botones
-      element.style = ""; 
-      element.style.display = "block"; 
-    }
-  }); 
+
   switch (idButt) {
     case 'btn1':
       var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','pantalla-inicial','desbobinadorId','lubricacion','conti-boton-desb']  
@@ -3360,7 +3342,7 @@ function LubricaDesbobinador(idButt) {
         }
       }
       container1.style.display='grid'
-      document.querySelector('#frec-lubrica').style.display='grid'
+      document.querySelector('#frec-lubrica').style.display='flex'
       alternarButtsFreno(idButt)
       showLablsLubricacion()
       break;
@@ -4129,24 +4111,16 @@ function showLablsLubricacion() {
 }
 function lubricaDiario(butId,labelId){
   var arrayIdButtsLub = ['lub-diario', 'lub-semanal', 'lub-mensual']
-  var arrayLabels = ['labl1', 'labl2', 'labl3']
   for (var i = 0; i < arrayIdButtsLub.length; i++) {
     var button = arrayIdButtsLub[i]
     if (button === butId) {
-      document.getElementById(button).style.backgroundColor = 'rgb(0,255,0)'
+      document.getElementById(button).style.backgroundColor = '#2c3e57'
     } else {
-      document.getElementById(button).style.backgroundColor= 'rgb(138, 149, 151)'
+      document.getElementById(button).style.backgroundColor= '#22b8cf'
     }
   }
-  arrayLabels.forEach(label => {
-    if (label === labelId) {
-      document.getElementById(label).style.color = 'rgb(0, 255, 0)'
-    }else{
-      document.getElementById(label).style.color = 'rgb(255, 255, 0)'
-    }
-  }) 
-  var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial']  
-  var elementosGrid =['lubricantes','abuelo-lubrica','padre-lubricante','frec-lubrica']
+  var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial','frec-lubrica']  
+  var elementosGrid =['lubricantes','abuelo-lubrica','padre-lubricante']
   for (var i = 0; i < allContenedores.length; i++) { 
     var elemento = document.getElementById(allContenedores[i])  
     if (elemento) {
@@ -4161,16 +4135,14 @@ function lubricaDiario(butId,labelId){
         if (elemento) {
           elemento.style.display ='grid'
         }
+
       }
+      document.getElementById('frec-lubrica').style.display ='flex'  
       manejarTransicion('child-move', 'lubricantes', 'marco-lubricantes',1200);
       if(screenWidth < 500){
         botonVolver.style.display='flex'
         botonVolver.style.top='64%'
       }
-    break;
-    case 'lub-semanal':
-    break;
-    case 'lub-mensual':
     break;
     default:
   }

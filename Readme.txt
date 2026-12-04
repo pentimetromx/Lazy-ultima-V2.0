@@ -185,7 +185,7 @@ git pull origin main
     });
   });
 
-====== INPUTS CANTIDAD DE DIGITOS INDEFINIDA (Modulo1.js)===============================
+====== INPUTS CANTIDAD DE DIGITOS INFINITA (Modulo1.js)===============================
 
 agregar la clase "input-especial" al input en el HTML : 
 
@@ -210,7 +210,6 @@ agregar la clase "input-especial" al input en el HTML :
   });
 
 - EN INTERFAZ DE KAIZENS LA CALCULADORA SE ESTA COMPORTANDO COMO : 	esHeidelberg
-
 
 
 
