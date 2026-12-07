@@ -1487,7 +1487,6 @@ function showButtonsTeoriaConRetraso() {
     if (i < botones.length) {
       let boton = botones[i];
       boton.style.display = 'inline-block';
-      boton.style.marginTop = '10px';
       setTimeout(function() {
           mostrarBotonConRetraso(i + 1);
       }, 100);
@@ -1504,7 +1503,6 @@ function showButtonsDensitoConRetraso() {
     if (i < botones.length) {
       let boton = botones[i];
       boton.style.display = 'inline-block';
-      boton.style.marginTop = '10px';
       setTimeout(function() {
           mostrarBotonConRetraso(i + 1);
       }, 100);

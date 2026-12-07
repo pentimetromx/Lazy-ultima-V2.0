@@ -4908,8 +4908,8 @@ const accionesCancelar = {
   } 
 };
 function saltarAlerta(texto, padre) {
-  const modal = document.querySelector('#padre-evento');
-  const mensaje = document.querySelector('#mensaje-alerta');
+  const modal = document.querySelector('#alerta-fondo');
+  const mensaje = document.querySelector('#alerta-texto');
   const aceptar = document.querySelector('#aceptar-evento');
   const cancelar = document.querySelector('#denegar-evento'); 
   const el = document.querySelector("#padre-evento > div");
@@ -5067,6 +5067,7 @@ function saltarAlerta(texto, padre) {
     cerrar();
   };
   cancelar.onclick = cerrar;
+  mostrarAlerta('El codigo debe ser de 4 digitos');
 }
 function limpiarFormulario() {
   const inputs = [
@@ -5250,22 +5251,23 @@ inputsMA.forEach(el => {
 });
 document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',()=>{
   activarPantallaCompleta()
-   var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
-  for (var i = 0; i < allContenedores.length; i++) { 
-    var elemento = document.getElementById(allContenedores[i]);
-    if (elemento) {
-      elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
+  /* document.querySelector('#contenedor-botonera').style.display='none' */
+    var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI']; 
+    for (var i = 0; i < allContenedores.length; i++) { 
+      var elemento = document.getElementById(allContenedores[i]);
+      if (elemento) {
+        elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
+      }
     }
-  }
-  container1.style.display = 'grid'; 
-  setTimeout(() => {
-    animarBotonesTorre()    
-  }, 200);
-  setTimeout(() => {
-    document.querySelectorAll('.secuenciales').forEach(btn => {
-    btn.classList.remove('activo');
-  });
-  }, 300);
+    container1.style.display = 'grid'; 
+    setTimeout(() => {
+      animarBotonesTorre()    
+    }, 200);
+    setTimeout(() => {
+      document.querySelectorAll('.secuenciales').forEach(btn => {
+      btn.classList.remove('activo');
+    });
+    }, 300);    
 })
 let panelAbierto = false;
 document.querySelector("#contenedor-global .but-job").addEventListener('click', () => {
@@ -6121,6 +6123,30 @@ crearOpcionesNumericas('numDoc4-ma');
 crearOpcionesNumericas('numDoc7-ma');
 crearOpcionesNumericas('numDoc6-ma');
 crearOpcionesNumericas('numDoc8-ma');
+
+const alertaFondo = document.getElementById('alerta-fondo');
+const alertaTexto = document.getElementById('mensaje-alerta');
+
+function mostrarAlerta(mensaje) {
+  /* alertaTexto.textContent = mensaje; */
+  alertaFondo.classList.add('visible');       // baja desde arriba hasta el centro
+}
+
+function cerrarAlerta() {
+  alertaFondo.classList.remove('visible');    // vuelve a salir por arriba
+}
+
+document.getElementById('aceptar-evento').addEventListener('click', cerrarAlerta)
+
+// uso
+/* mostrarAlerta('El codigo debe ser de 4 digitos'); */
+
+/* document.getElementById('btn-llamar').addEventListener('click', () => {
+  mostrarAlerta('El codigo debe ser de 4 digitos');
+}); */
+
+/* ************************************************************************************************************************* */
+
 document.querySelector("#borrarBoton3").addEventListener('click', (e)=>{
   activarPantallaCompleta()
    var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
@@ -6153,18 +6179,17 @@ document.querySelector("#borrarBoton3").addEventListener('click', (e)=>{
     nav.style.display = estaVisible ? 'none' : 'flex';  
   },1000);
 })
-  document.querySelector('#borrarasBoton').addEventListener('click', ()=>{
-    activarPantallaCompleta()
-    var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','container01']  
-    for (var i = 0; i < allContenedores.length; i++) {
-      var elemento = document.getElementById(allContenedores[i])  
-      if (elemento) {
-        elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none'
-      }
+document.querySelector('#borrarasBoton').addEventListener('click', ()=>{
+  activarPantallaCompleta()
+  var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','container01']  
+  for (var i = 0; i < allContenedores.length; i++) {
+    var elemento = document.getElementById(allContenedores[i])  
+    if (elemento) {
+      elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none'
     }
-    container1.style.display = 'grid'
-  })
-/* ************************************************************************************************************************* */
+  }
+  container1.style.display = 'grid'
+})
 document.addEventListener('DOMContentLoaded', () => {
   let corrediza = false;      // true mientras se está moviendo
   let aLaDerecha = false;     // true cuando quedó detenido a la derecha
@@ -6200,6 +6225,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         aLaDerecha = (destino === DERECHA);   // la posición se registra al terminar
         corrediza = false;
+        console.log('aLaDerecha  :', aLaDerecha)
+        console.log('corrediza  :', corrediza)
       }
     }
 
@@ -6221,8 +6248,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // entrar al elemento móvil, ya detenido a la derecha: regresa a la izquierda
   el.addEventListener('mouseenter', () => {
-        console.log(aLaDerecha , corrediza);
-
+    console.log(aLaDerecha , corrediza);
     if (aLaDerecha && !corrediza) mover(IZQUIERDA);
   });
 
@@ -6256,8 +6282,6 @@ document.addEventListener('DOMContentLoaded', () => {
           reproducirVideoSiExiste(contenedor);
         }
         if (typeof cfg.extra === 'function') cfg.extra();
-
-
         document.querySelectorAll('#imagenes-sheeter img').forEach(img => {
           if (getComputedStyle(img).display === 'none') {
             img.style.display = 'block';
@@ -6280,6 +6304,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="nav-tab-icon">${cat.icon}</span>
         <span class="nav-tab-label">${cat.label}</span>`;
       btn.addEventListener('click', () => {
+        console.log('aLaDerecha : ', aLaDerecha)
+        console.log('corrediza : ', corrediza)
         navActiveCat = i;
         navTabsStrip.querySelectorAll('.nav-tab-btn').forEach((b, j) => {
           b.classList.toggle('activo', j === i);   // solo cambia la clase
@@ -6343,7 +6369,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   renderBotonera();
   renderSidebar();
-
 });
 
 
+  

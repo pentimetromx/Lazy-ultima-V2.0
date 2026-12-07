@@ -1563,6 +1563,7 @@
           <source data-src="./assets/color.webm" type="video/webm"><source data-src="./assets/color.mp4" type="video/mp4">
         </video><br><br><br>
       </div>
+
       <div id="conte-botDensito">
         <button class="butt-prepre-d deploy-butt" id="bot-densi-1" onclick="mantAutonomo('troubleshooting')">MONTAJES</button>
         <button class="butt-prepre-d deploy-butt" id="bot-densi-2" onclick="mantAutonomo('def-tipo1')">ANGULACION</button>
@@ -1571,6 +1572,7 @@
         <button class="butt-prepre-d deploy-butt" id="bot-densi-5" onclick="mantAutonomo('fua')">DOBLADOR</button>           
         <button class="butt-prepre-d deploy-butt" id="bot-densi-6" onclick="mantAutonomo('lup')">CALIBRES</button>
       </div>
+      
       <div id="imgs-densito">
         <video class="lazy vidTeoria video-training" id="vidCicodeliaII" autoplay loop muted playsinline >
           <source data-src="./assets/cicodelia.webm" type="video/webm"><source data-src="./assets/cicodelia.mp4" type="video/mp4">
@@ -3830,13 +3832,26 @@
       <button id="borrarBoton4" class="borrar-boton">Bases datos</button>
       <button id="borrarBoton5" class="borrar-boton" style="z-index: 9999;">New employee</button>
   </div>   
-    <div id="padre-evento">
+
+    <!-- <div id="padre-evento">
       <div class="contenido-alerta">
-        <p class="alerta-texto" id="mensaje-alerta">Mensaje de alerta aquí...</p> 
+        <p id="mensaje-alerta" class="alerta-texto">Mensaje de alerta aquí...</p> 
         <button id="aceptar-evento" class="aceptar-evento">Aceptar</button>
         <button  id="denegar-evento" class="aceptar-evento">Cancelar</button>
       </div>
+    </div> -->
+
+    <div id="alerta-fondo">
+      <div id="alerta" class="contenido-alerta role="alertdialog">
+        <p id="alerta-texto"></p>
+        <div class="alerta-pie">
+          <button id="aceptar-evento" class="aceptar-evento">Aceptar</button>
+          <button  id="denegar-evento" class="aceptar-evento">Cancelar</button>
+        </div>
+      </div>
     </div>
+
+
     <div id="keyboard-wrapper">
       <div id="virtual-keyboard"></div>
       <button id="close-keyboard-btn">Cerrar teclado</button>

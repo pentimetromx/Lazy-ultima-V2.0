@@ -1039,16 +1039,20 @@ width:447px ;
   object-fit: fill;
   border-radius:15px;
 }
-#conte-botDensito,
-#conte-botDensitoII{  
+#conte-botDensito, #conte-botDensitoII {
   position: absolute;
   display: flex;
   flex-direction: column;
   left: 77vw;
-  top:0;
-  height:55vh;
-  width:15vw;
+  top: 0;
+  width: 15vw;
+  height: 66%;
   display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  flex-direction: column;
+  min-height: 0;
 }
 .btn-mautonomo {
   position: relative;
@@ -1070,21 +1074,21 @@ width:447px ;
   box-shadow: inset 6px 0 0 #22b8cf;
 }.butt-prepre-d,
 .butt-prepre {
+  display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: left;
-  color: #e0e0e0;
+  align-items: center;
+  color: #a8cfe0;
   font-size: 1vw;
-  height: 3vw;
+  height: 100%;
   width: 100%;
-  border-radius: 0 9px 9px 0;
-  background: linear-gradient(180deg, #14233a, #0f1a2b);   /* antes: gris translúcido */
-  border: 1px solid rgba(30, 144, 255, 0.35);
+  background: #1f3546;
+  border: none;
   position: relative;
-  margin-bottom: 17px;
   cursor: pointer;
-  padding-left: 27px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 7px 22px;
+  transition: background 0.2s;
+  gap: 7px;
 }
 .butt-prepre-d:hover,
 .butt-prepre:hover {
@@ -7730,18 +7734,20 @@ background-color: #3FEF9C;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  border: none;
   outline: none;
   box-shadow: none;
   width: 20%;
   height: 30%;
-  background: #2f6fe0;
-  color: #f6f8ff;
   cursor: pointer;
-  margin-bottom: 1%;
-  font-size: 0.9vw;
-  border-radius: 4px;
+  font-size: 1rem;
   transition: transform .25s ease, background-color .25s ease;
+  padding: 9px 20px;
+  color: #fff;
+  font-size: 1rem;
+  background: linear-gradient(180deg, #2f6fe0, #1347b8);
+  border: 1px solid #0f3a9a;
+  border-radius: 4px;
+  cursor: pointer;
 }
 #padre-evento.reseteo .contenido-alerta #aceptar-evento:hover {
   background-color: red;
@@ -7755,7 +7761,7 @@ background-color: #3FEF9C;
   font-weight:600;
 }
 .aceptar-evento:hover {
-  transform: scale(1.1);
+  transform: scale(0.9);
 }
 #alerta-ok {
   padding: 0.4vh 1vw;

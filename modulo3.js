@@ -7,16 +7,15 @@ document.addEventListener('keydown', function(event) {
         }, 200);
       break
       case 'Z':
-        setTimeout(() => {
+        /* setTimeout(() => {
           renderBotonera()
-        },500)
+        },500) */
       break
       case 'H':
-        /* document.querySelector("#contenedor-botonera").style.display='flex' */
-        
+
       break   
       case 'X':
-      eliminarClaveLocalStorage('empleadosRegistrados')
+      /* eliminarClaveLocalStorage('empleadosRegistrados') */
       break                
     }
   }
@@ -6837,6 +6836,9 @@ function borrrrrrrrrrrarrrrrrrrrrrrrrrrrrrr(){
 }
 function animarBotonesTorre() {
   const botones = document.querySelectorAll('.secuenciales');
+  
+  document.querySelector('#contenedor-botonera').style.display='flex'
+
   const total = botones.length;
   botones.forEach((btn, index) => {
     setTimeout(() => {

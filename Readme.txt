@@ -194,25 +194,6 @@ agregar la clase "input-especial" al input en el HTML :
 
 
 
-- VERIFICAR TODAS LAS POSICIONES DESDE DONDE SE LLAMA ALA CALCULADORA
-
-- HACER LO MISMO CON EL TECLADO (ESTOY POR AHORA CON LA POSICION DEL TECLADO EN EL MEZCLADOR DE COLORES)
-
-- MEJORAR ESTA LOGICA AL OCULTAR ELEMENTOS
-
-  buscadorLista.addEventListener('blur', () => {
-    if (!listaColores.matches(':hover')) {
-      buscadorLista.value = '';
-      listaColores.style.display='none'
-      filtrar();
-      hideKeyboard(9)
-    }
-  });
-
-- EN INTERFAZ DE KAIZENS LA CALCULADORA SE ESTA COMPORTANDO COMO : 	esHeidelberg
 
 
-
-
-
-
+ESTOY TRABAJANDO CON LA ALERTA QUE SE USA GENERALMENTE , HAY PROBLEMAS CON EL BOTON CANCELAR 
