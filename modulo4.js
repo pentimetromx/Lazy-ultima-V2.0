@@ -2386,6 +2386,7 @@ function   cargarEmpleadoMA() {
 document.querySelector('#lbl-ingreso-ma').addEventListener('click', infoEmpleadoPorSector('mantAutonomo'));
 document.querySelector('#lbl-ingreso').addEventListener('click', infoEmpleadoPorSector('recursoHumano'));
 function infoEmpleadoPorSector(infoSector) {
+
   return function () {
     switch (infoSector) {
       case 'mantAutonomo': {
@@ -4177,6 +4178,7 @@ document.querySelector('#registro-baja').addEventListener('click', () => {
   const existeVacio = [...inputsIngresoEmpl].some(input => input.value.trim() === '');
   if (existeVacio) {
     saltarAlerta('Existen campos sin diligenciar', 'nuevoEmpleado');
+    resaltar('#panel-empleado input');
     return;
   }  
   const datos = new FormData(formularioNuevoIngreso);
@@ -4362,7 +4364,6 @@ document.querySelectorAll('.controller-fichas button').forEach((btn, index) => {
   });
 });
 function vaciarEmpleados() {
-  if (!confirm('¿Eliminar TODOS los empleados registrados?')) return;
   // usa [] si en tu app es un arreglo, o {} si es un objeto
   const crudo = JSON.parse(localStorage.getItem('empleadosRegistrados') || '{}');
   localStorage.setItem('empleadosRegistrados', JSON.stringify(Array.isArray(crudo) ? [] : {}));
@@ -4383,7 +4384,9 @@ function vaciarColores() {
   document.querySelector('#colores-total').textContent = 'Total: 0 perfiles de color';
 }
 document.querySelector('#btn-vaciar-kaizen').addEventListener('click', vaciarKaizen);
-document.querySelector('#btn-vaciar-empleados').addEventListener('click', vaciarEmpleados);
+document.querySelector('#btn-vaciar-empleados').addEventListener('click', () => {
+  saltarAlerta('Esta accion eliminara TODOS los registros', 'eliminaEmpleado');
+});
 document.querySelector('#btn-vaciar-colores').addEventListener('click', vaciarColores);
 const idsSelect = [
   'propositores',
@@ -4873,14 +4876,18 @@ const accionesAceptar = {
   docuMaster: () => {
     document.querySelector('#carta-exterior > .ident-empleado > input').focus()   
   }, 
+  eliminaEmpleado: () => {
+    vaciarEmpleados()
+  },
   perfilDeColor: () => {
     buscaNombre.value = '';
     buscaNombre.focus();
-  },  
+  }, 
 };
+
 const accionesCancelar = {
   reseteo: () => {
-    alertasPerfiles.forEach(alertaPerfiles => {
+    /* alertasPerfiles.forEach(alertaPerfiles => {
       alertaPerfiles.style.opacity = '0';
       setTimeout(() => {
         alertaPerfiles.style.display = 'block'; 
@@ -4894,8 +4901,9 @@ const accionesCancelar = {
           });
         }
       }, 1000);
-    });
+    }); */
     restablecerClick(['.butt-perfiles'])
+    cerrarAlerta()
   },
   recursosConfirmar: () => {
     cargarEmpleadoMA();
@@ -4905,18 +4913,45 @@ const accionesCancelar = {
   },
   fichasTecnicas: () => {
     detenerAlternarColor(btnAdministrador)
-  } 
+  },
+  eliminaEmpleado: () =>{
+    cerrarAlerta()
+  }
 };
+
+const desplazamientoAlerta = {
+  default: '50vh',
+  perfilesColor: '50vh',
+  reseteo: '40vh',
+  nuevoEmpleado: '60vh',
+  recursoDocumento: '66vh',
+  recursoNuevo: '30vh',
+  vacioRgb: '57vh',
+  vacioCmyk: '60vh',
+  colorNuevo: '57vh'
+};
+
+const SIN_CANCELAR = new Set([
+  'lineas', 'enter', 'perfilador', 'perfilExiste', 'perfilAgregado',
+  'recursosActualizar', 'recursoFaltante', 'autonomoIngreso', 'recursoDocumento',
+  'sinID', 'recursoNn', 'recursoNuevo', 'recursoImagen', 'recursoExistente',
+  'moverRrhh', 'mantenimientoID', 'lanzaGrafos', 'detieneArea', 'sinDocumento',
+  'actualizado', 'salirCalcula', 'vacioCmyk', 'vacioRgb', 'nuevoEmpleado',
+  'exitoRegistro', 'fichaTecnica', 'listadoClientes', 'baja', 'eliminarEmpl',
+  'docuMaster', 'perfilDeColor', 'fichasTecnicas', 'perfilesColor','colorNuevo'
+]);
+
 function saltarAlerta(texto, padre) {
   const modal = document.querySelector('#alerta-fondo');
   const mensaje = document.querySelector('#alerta-texto');
   const aceptar = document.querySelector('#aceptar-evento');
-  const cancelar = document.querySelector('#denegar-evento'); 
-  const el = document.querySelector("#padre-evento > div");
-  if (el) el.removeAttribute('style');  
+  const cancelar = document.querySelector('#denegar-evento');
+  const el = document.querySelector('#padre-evento > div');
+
+  if (el) el.removeAttribute('style');
   mostrarElemento('#padre-evento');
   mostrarElemento('.contenido-alerta');
-  modal.classList.remove('reseteo');
+
   cancelar.style.display = '';
   aceptar.style.color = '';
   cancelar.style.color = '';
@@ -4925,150 +4960,49 @@ function saltarAlerta(texto, padre) {
   aceptar.onmouseleave =
   cancelar.onmouseenter =
   cancelar.onmouseleave = null;
+
   mensaje.textContent = texto;
   modal.style.display = 'flex';
   alertaGlobal = padre;
-  aceptar.style.color = '';
-  cancelar.style.color = '';
-  cancelar.style.display = '';
-  modal.style.backgroundColor=''
-  aceptar.onmouseenter = null;
-  aceptar.onmouseleave = null;
-  cancelar.onmouseenter = null;
-  cancelar.onmouseleave = null;
+  const desplazamiento = desplazamientoAlerta[padre] ?? desplazamientoAlerta.default;
   aceptar.focus();
-  if (alertaGlobal === 'lineas') {
-    cancelar.style.display = 'none';
-  }
-  if (alertaGlobal === 'reseteo') {
-    modal.classList.add('reseteo');
-  } else {
-    modal.classList.remove('reseteo');
-  }
-  if (alertaGlobal === 'enter') {
-    cancelar.style.display='none'
-  }  
-  if (alertaGlobal === 'perfilador') {
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'perfilExiste') {
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'perfilAgregado') { 
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'recursosActualizar') {  
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'recursoFaltante') {        
-    cancelar.style.display='none'
-  }   
-  if (alertaGlobal === 'autonomoIngreso') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'recursoDocumento') {   
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'sinID') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'recursoNn') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'recursoNuevo') {        
-    cancelar.style.display='none'
-  }   
-  if (alertaGlobal === 'recursoImagen') {    
-    cancelar.style.display='none'
-  }  
-  if (alertaGlobal === 'recursoExistente') {     
-    cancelar.style.display='none'
-  }    
-  if (alertaGlobal === 'recursoNuevo') {   
-    cancelar.style.display='none'
-  }  
-  if (alertaGlobal === 'moverRrhh') {   
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'mantenimientoID') {   
-    cancelar.style.display='none'
-  }  
-  if (alertaGlobal === 'lanzaGrafos') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'detieneArea') {   
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'sinDocumento') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'actualizado') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'salirCalcula') {   
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'vacioCmyk') {   
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'nuevoEmpleado') {     
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'exitoRegistro') {        
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'fichaTecnica') {        
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'listadoClientes') {        
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'baja') {        
-    cancelar.style.display='none'
-  }
-  if (alertaGlobal === 'eliminarEmpl') {        
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'eliminarEmpl') {        
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'docuMaster') {        
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'perfilDeColor') {        
-    cancelar.style.display='none'
-  }  
+
+  modal.classList.toggle('reseteo', alertaGlobal === 'reseteo');
+
+  if (SIN_CANCELAR.has(alertaGlobal)) cancelar.style.display = 'none';
+
   if (alertaGlobal === 'fichasTecnicas') {
-    alternarColor(btnAdministrador, '',10000);    
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'vacioRgb') {  
-    cancelar.style.display='none'
-  } 
-  if (alertaGlobal === 'perfilesColor') {  
-    cancelar.style.display='none'
-    document.querySelector("#padre-evento > div").style.left='32%'
-    document.querySelector("#padre-evento > div").style.marginTop= '0%';
-  }     
+    alternarColor(btnAdministrador, '', 10000);
+  }
+
+  if (alertaGlobal === 'perfilesColor') {
+    const caja = document.querySelector('#padre-evento > div');
+    caja.style.left = '32%';
+    caja.style.marginTop = '0%';
+  }
+
   const cerrar = () => {
     accionesCancelar[padre]?.();
     aceptar.onclick = null;
     cancelar.onclick = null;
-    ocultarElemento('.contenido-alerta');          
+    ocultarElemento('.contenido-alerta');
     ocultarElemento('#padre-evento');
   };
+
   aceptar.onclick = () => {
     const resultado = accionesAceptar[padre]?.();
     if (resultado?.siguienteAlerta) {
-      // NO cerrar, solo reconfigurar el modal
+      // no cierra, solo reconfigura el modal
       saltarAlerta(resultado.siguienteAlerta.texto, resultado.siguienteAlerta.tipo);
       return;
     }
     cerrar();
   };
   cancelar.onclick = cerrar;
-  mostrarAlerta('El codigo debe ser de 4 digitos');
+
+  mostrarAlerta('', desplazamiento);
 }
+
 function limpiarFormulario() {
   const inputs = [
     'numDoc', 'numDoc1', 'numDoc2', 
@@ -5251,23 +5185,23 @@ inputsMA.forEach(el => {
 });
 document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',()=>{
   activarPantallaCompleta()
-  /* document.querySelector('#contenedor-botonera').style.display='none' */
-    var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI']; 
-    for (var i = 0; i < allContenedores.length; i++) { 
-      var elemento = document.getElementById(allContenedores[i]);
-      if (elemento) {
-        elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
-      }
+  var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI']; 
+  for (var i = 0; i < allContenedores.length; i++) { 
+    var elemento = document.getElementById(allContenedores[i]);
+    if (elemento) {
+      elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none';
     }
-    container1.style.display = 'grid'; 
-    setTimeout(() => {
-      animarBotonesTorre()    
-    }, 200);
-    setTimeout(() => {
-      document.querySelectorAll('.secuenciales').forEach(btn => {
-      btn.classList.remove('activo');
-    });
-    }, 300);    
+  }
+  container1.style.display = 'grid'; 
+  setTimeout(() => {
+    animarBotonesTorre()    
+  }, 200);
+  setTimeout(() => {
+    document.querySelectorAll('.secuenciales').forEach(btn => {
+    btn.classList.remove('activo');
+  });
+  }, 300);
+  botoneraFlotante.classList.remove('posicion-alta')    
 })
 let panelAbierto = false;
 document.querySelector("#contenedor-global .but-job").addEventListener('click', () => {
@@ -5285,9 +5219,6 @@ document.querySelector("#contenedor-global .but-job").addEventListener('click', 
     panelAbierto = false;
     return;
   }  
-  /* document.querySelectorAll('.span-semana').forEach(semana => {
-    semana.style.backgroundColor = '';
-  }); */
   const abueloGrafica = document.querySelector('#abuelo-grafica4');
   Array.from(abueloGrafica.querySelectorAll('*')).forEach(hijo => {
     hijo.style.display = '';
@@ -6127,23 +6058,73 @@ crearOpcionesNumericas('numDoc8-ma');
 const alertaFondo = document.getElementById('alerta-fondo');
 const alertaTexto = document.getElementById('mensaje-alerta');
 
-function mostrarAlerta(mensaje) {
-  /* alertaTexto.textContent = mensaje; */
-  alertaFondo.classList.add('visible');       // baja desde arriba hasta el centro
+function mostrarAlerta(mensaje, desplazamiento = '50vh') {
+  if (mensaje) alertaTexto.textContent = mensaje;
+  document.getElementById('alerta').style.setProperty('--desp', desplazamiento);
+  alertaFondo.classList.add('visible');
 }
-
 function cerrarAlerta() {
   alertaFondo.classList.remove('visible');    // vuelve a salir por arriba
 }
-
 document.getElementById('aceptar-evento').addEventListener('click', cerrarAlerta)
 
-// uso
-/* mostrarAlerta('El codigo debe ser de 4 digitos'); */
+let parpadeoId = null;
+let finId = null;
+let elementos = [];
+function resaltar(selector, {
+  color = '#ffffff',
+  intervalo = 150,
+  duracion = 1000,
+  filtro = el => el.value.trim() === ''
+} = {}) {
+  if (parpadeoId) return;
 
-/* document.getElementById('btn-llamar').addEventListener('click', () => {
-  mostrarAlerta('El codigo debe ser de 4 digitos');
-}); */
+  elementos = [...document.querySelectorAll(selector)].filter(filtro);
+  elementos.forEach(el => {
+    el.dataset.colorOriginal = el.style.backgroundColor;
+    el.style.transition = 'none';
+  });
+
+  let encendido = false;
+  parpadeoId = setInterval(() => {
+    encendido = !encendido;
+    elementos.forEach(el => {
+      el.style.backgroundColor = encendido ? color : el.dataset.colorOriginal;
+    });
+  }, intervalo);
+
+  finId = setTimeout(restablecer, duracion);
+}
+function restablecer() {
+  clearInterval(parpadeoId);
+  clearTimeout(finId);
+  parpadeoId = null;
+
+  elementos.forEach(el => {
+    el.style.backgroundColor = el.dataset.colorOriginal;
+    delete el.dataset.colorOriginal;
+  });
+  elementos = [];
+}
+
+const alerta = document.querySelector('#alerta');
+const texto = document.querySelector('#alerta-texto');
+
+alerta.addEventListener('mouseenter', () => {
+  if(alertaGlobal === 'reseteo'){
+    texto.style.color = 'red';
+    texto.style.fontWeight = 'bold';
+    texto.style.fontSize = '1.1rem';
+    alerta.style.width='48vw' 
+  }
+});
+
+alerta.addEventListener('mouseleave', () => {
+  texto.style.color = '';
+  texto.style.fontWeight = '';
+  texto.style.fontSize = '';
+  alerta.style.width=''  
+});
 
 /* ************************************************************************************************************************* */
 
@@ -6346,6 +6327,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (i === 0) {
+          desactivarClicsPorUnTiempo(1000);
           const nav = document.getElementById('formulario-cuenta');
           const estaVisible = nav.style.display === 'flex';
           const elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera','grupo-sheeter'];
@@ -6356,10 +6338,14 @@ document.addEventListener('DOMContentLoaded', () => {
               elemento.style.display = elementosExcluidos.includes(allContenedores[k]) ? 'flex' : 'none';
             }
           }
-
           container1.style.display = 'grid';
           nav.style.display = estaVisible ? 'none' : 'flex';
           renderTabs();
+
+
+          botoneraFlotante.style.display = 'flex';
+          void botoneraFlotante.offsetWidth;                  // fuerza al navegador a aplicar la posición inicial
+          botoneraFlotante.classList.add('posicion-alta');    // ahora sí se desplaza          
         }
       });
 

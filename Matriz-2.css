@@ -3572,8 +3572,7 @@ width: 70%;
 #span-cliente{
   margin-top: 5%;
 }
-#ventanaPerfil,
-#ventanaEmergente {
+#ventanaPerfil{
   position: fixed;
   top: 0;
   left: 0;
@@ -3585,11 +3584,7 @@ width: 70%;
   z-index: 1000;
 }
 #ventanaPerfil.oculta,
-#ventanaEmergente.oculta {
-  display: none;
-}
-.contenidoPerfil,
-.contenidoEmergente {
+.contenidoPerfil{
   position: absolute;
   left: 38.9%;
   top: 30%;
@@ -3603,14 +3598,12 @@ width: 70%;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55),
             inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.contenidoPerfil p,
-.contenidoEmergente p {
+.contenidoPerfil p{
   margin-bottom: 1rem;
   font-size: 0.9em;
   color: #e8e8e8;
 }
-.contenidoPerfil button,
-.contenidoEmergente button {
+.contenidoPerfil button{
   padding: 0.5rem 1rem;
   font-size: 0.8em;
   color: white;
@@ -3625,8 +3618,7 @@ width: 70%;
   color: #fff;
   border: 1px solid #3fe0c5;  
 }
-.contenidoPerfil button:hover,
-.contenidoEmergente button:hover {
+.contenidoPerfil button:hover{
   background: linear-gradient(180deg, #4a76e8, #3860c4)
 }
 #menu-contextual {
@@ -4518,11 +4510,18 @@ top: 44%;
 #contenedor-botonera {
   position: absolute;
   z-index: 1800;
-  left: 78vw !important;
-  top: 7vh !important;
+  left: 5vw;
+  top: 11vh;
   height: auto;
   display: none;
+  transition: left 0.6s ease, top 0.6s ease;
 }
+
+#contenedor-botonera.posicion-alta {
+  transform: translate(87vw, 0vh);
+  transition: transform 0.6s ease;
+}
+
 #contenedor-botonera > .nav-tab-btn > .nav-tab-icon {
   position: relative;
   display: flex;
@@ -11303,13 +11302,11 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
 .menu:hover .opciones {
   pointer-events: auto;
 }
-
 #alerta-fondo {
   position: fixed;
   margin-top: -20vh;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid #2f6fe0;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -11322,48 +11319,45 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
 #alerta {
   position: absolute;
   left: 50%;
-  top: 0;                                         /* anclado al borde superior */
+  top: 0;
   width: min(90vw, 520px);
+  height: 19vh;
   background: #fff;
   border-radius: 8px;
   overflow: hidden;
+  cursor: pointer;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, calc(-100% - 60px)); /* oculto arriba, con margen para la sombra */
+  transform: translate(-50%, calc(-100% - 60px));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #alerta-fondo.visible #alerta {
-  transform: translate(-50%, calc(50vh - 50%));   /* centro exacto de la pantalla */
+  transform: translate(-50%, calc(var(--desp, 50vh) - 50%));
 }
-
 #alerta-texto {
   margin: 0;
-  padding: 28px 24px;
+  padding: 18px 24px;
   color: #555;
   font-size: 1.1rem;
 }
-
 .alerta-pie {
   display: flex;
-  width: 100%;
   flex-direction: row;
   justify-content: flex-end;
-  background: #f3f3f3;
-  margin-right: 3%;
   gap: 15px;
+  width: 100%;
+  height: 50%;
+  padding: 0 20px;
+  background: rgba(233, 233, 233, 0.5);
 }
-
 .alerta-pie button {
-  position: relative;
   flex: 0 0 auto;
-  width: auto;
-  height: 60%;
+  align-self: center;
   min-width: 90px;
-  margin-top: 18px;
-}
-#btn-llamar{
-  position: absolute;
-  top: 55vh;
-  left: 60vw;
-  z-index: 9999;
+  height: 30px;
+  margin: 0;
+  display: flex;
+  justify-content: center;   /* eje horizontal */
+  align-items: center;       /* eje vertical */
+  padding: 0 20px;           /* sin padding vertical: la altura la fija height */
 }

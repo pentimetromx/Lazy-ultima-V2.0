@@ -77,6 +77,8 @@ const verButtsInterfazII = document.getElementById('butts_interfaz_2')
 const padreNuevaInterfaz = document.querySelector('#padre-rrhh-marco')
 const botonesPerfilColor = document.querySelectorAll('.butt-perfiles')
 const buscadorLista = document.getElementById('buscar-color-lista');
+const botoneraFlotante = document.getElementById('contenedor-botonera');
+
 let padreImgsDistribuidor = document.getElementById("contene-images")  
 let contImgsEntintador = document.getElementById("images-entintador")
 let positionDisplayIII = document.getElementById('positionDisplay_3')
@@ -1339,7 +1341,8 @@ function ElementosMaII(elementId){
     document.body.style.zoom = "100%"    
   }, 10);
   setTimeout(() => {
-    animarBotonesTorre()  
+    animarBotonesTorre()
+    botoneraFlotante.style.display='none'
   }, 200);  
   arrayIdButtsMA .forEach(function (elto) {
     let elemento = document.getElementById(elto)    
@@ -1359,18 +1362,6 @@ function ElementosMaII(elementId){
     idsArray.push(elementId);
     console.log(idsArray);
   } 
-}
-function desactivarClick(classElements) {
-  if (!Array.isArray(classElements)) {
-    console.error('El parámetro debe ser un array de selectores.'); 
-    return;
-  }
-  classElements.forEach(selector => {
-    const botones = document.querySelectorAll(selector);
-    botones.forEach(boton => {
-      boton.style.pointerEvents = 'none'; // Bloquea clic
-    });
-  });
 }
 function restablecerClick(classElements) {
   if (!Array.isArray(classElements)) {
@@ -1444,7 +1435,7 @@ function restablecerPosiciones(claseElto) {
     });
   });
 }
-function aparecerColor(contenedor) {
+/* function aparecerColor(contenedor) {
   let padre = document.querySelector(contenedor);
   // Restaurar la visibilidad antes de iniciar la animación
   padre.style.display = "grid";
@@ -1454,14 +1445,14 @@ function aparecerColor(contenedor) {
   setTimeout(() => {
     padre.style.opacity = "1";
   }, 10);
-}
+} */
 function eliminarEstilos(coleccionEltos) {
   let elementos = document.querySelectorAll(coleccionEltos);
     elementos.forEach(elemento => {
     elemento.removeAttribute("style");
   });
 }
-function showButtonsMAconRetraso() {
+/* function showButtonsMAconRetraso() {
   let botones = document.querySelectorAll('.butt-mautonomo');
   botones.forEach(boton => {
     boton.style.display = 'none';
@@ -1477,7 +1468,7 @@ function showButtonsMAconRetraso() {
     }
   }
   mostrarBotonConRetraso(0);
-}
+} */
 function showButtonsTeoriaConRetraso() {
   let botones = document.querySelectorAll('.butt-prepre');
   for (let i = 0; i < botones.length; i++) {
@@ -1528,12 +1519,12 @@ function reproducirVideo(videoId) {
     }, { once: true });
   }
 }
-function mostrarOcultarContenedores(exclusiones) {
+/* function mostrarOcultarContenedores(exclusiones) {
   allContenedores.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = exclusiones.includes(id) ? 'flex' : 'none';
   });
-}
+} */
 function ejecutarVideo(idVideo, tiempoOcultar = null) {
   videoElements.forEach(video => {
     if (video.id === idVideo) {

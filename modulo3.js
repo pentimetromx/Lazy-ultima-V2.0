@@ -7,9 +7,7 @@ document.addEventListener('keydown', function(event) {
         }, 200);
       break
       case 'Z':
-        /* setTimeout(() => {
-          renderBotonera()
-        },500) */
+        cerrarAlerta()
       break
       case 'H':
 
@@ -4103,75 +4101,7 @@ function guardarCambiosGeneralesEnAlmacen() {
     console.error('Error al guardar almacenObjetos en localStorage:', error);  
   }
 }
-// Función para mostrar la ventana emergente
-function mostrarVentanaEmergente(mensaje) {
-  const ventanaEmergente = document.getElementById('ventanaEmergente');
-  const mensajeEmergente = document.getElementById('mensajeEmergente');
-  mensajeEmergente.textContent = mensaje;
-  ventanaEmergente.classList.remove('oculta');
-}
-document.getElementById('cerrarEmergente').addEventListener('click', () => {
-  const mensajeEmergente = document.getElementById('mensajeEmergente');
-  conteJobTrack.classList.remove('move-job-track')
-  if (mensajeEmergente.textContent === 'Perfil creado y almacenado') {
-    document.getElementById('ventanaEmergente').classList.add('oculta');
-    document.querySelector('#unit-job-track').style.display = 'flex';
-    // Verificar si alguno de los dos contenedores tiene display "grid"
-    let cmykVisible = window.getComputedStyle(mezcladorColor).display === 'grid';
-    let rgbVisible = window.getComputedStyle(mezcladorColorRGB).display === 'grid';
-    buscaNombre.focus()
-    listaColores.removeAttribute('style')
-    if (!cmykVisible && !rgbVisible) { 
-      conteJobTrack.classList.add('move-job-track'); 
-    }
-    inputPerfil.value = '';
-    document.querySelectorAll('.datos-base').forEach((elemento) => {
-      elemento.textContent = '';
-    });
-    desactivarClick(['.butt-perfiles']);
-    restablecerClick(['.cont-vacio']);
-    setTimeout(() => {
-      ocultarElemento('#formulario-perfiles');
-    }, 200);
-    setTimeout(() => {
-      mostrarElemento('.files-job');
-      inputPerfil.focus();
-      inputPerfil.value = '';
-    }, 700);
-  }
-  if (mensajeEmergente.textContent === 'Por favor, ingrese un nombre válido') {
-    document.getElementById('ventanaEmergente').classList.add('oculta');
-    inputPerfil.focus();
-    inputPerfil.value = '';
-    detenerParpadeo() 
-    if (esDesktop) {
-      buscaNombre.focus()
-    }    
-  }
-  if (mensajeEmergente.textContent === 'Cargue la base de datos antes de generar el perfil de color') {
-    document.getElementById('ventanaEmergente').classList.add('oculta');
-    if (esDesktop) {
-      creaNombre.focus()
-    }
-    detenerParpadeo() 
-    buscaNombre.value = ''
-    creaNombre.value = ''
-    botonesPerfilColor.forEach(elemento => {   
-      elemento.style.display = 'block';   
-    });
-    limpiarColoresDeFondo()
-    desactivarClick(['.butt-perfiles', '.estilo-1']);  
-    mostrarNombresDeObjetos(); 
-    setTimeout(() => {
-      if (listaClientes && listaClientes.children.length === 0) {
-        mostrarVentanaMensaje('El almacenamiento y la base de datos estan vacíos')
-      }
-    }, 50);      
-  }
-  if (mensajeEmergente.textContent === 'Ya existe un perfil con este nombre') {
-    document.getElementById('ventanaEmergente').classList.add('oculta');
-  }    
-});
+
 function crearBotonResta(color, linea1, linea2, linea3) {
   const contenedorPrincipal = document.getElementById('columna-30');
   const botonesResta = [];
@@ -5271,6 +5201,9 @@ listaClientes.addEventListener('mouseleave', () => {
   }, 100);
 });
 const jobs = document.querySelectorAll('.jobs');
+const almacenColoresJSON = localStorage.getItem('coloresRegistrados')
+const colores = JSON.parse(almacenColoresJSON) || [];
+
 function mostrarNombresDeObjetos() {
   flagAplicacion = true;
   if(interfazColor.style.display==='flex'){
@@ -5285,12 +5218,12 @@ function mostrarNombresDeObjetos() {
   if(getComputedStyle(conteJobTrack).display === 'flex'){
     listaColores.classList.add('posicion-simulador')
   }
-  const almacenJSON = localStorage.getItem('coloresRegistrados');
-  if (!almacenJSON) {
+  const almacenColoresJSON = localStorage.getItem('coloresRegistrados');
+  if (!almacenColoresJSON) {
     console.log("No se encontraron objetos almacenados en localStorage.");
     return;
   }
-  const almacenRecuperado = JSON.parse(almacenJSON);
+  const almacenRecuperado = JSON.parse(almacenColoresJSON);
   const almacenCapitalizado = {};
   Object.keys(almacenRecuperado).forEach(nombreObjeto => {
     const nombreCapitalizado = capitalizarTexto(nombreObjeto);
@@ -5803,7 +5736,7 @@ function mostrarElemento(selectores) {
     elemento.style.opacity = '0'; // Inicia en 0 para el efecto de aparición
   });
   let opacidad = 0;
-  const duracion = 500; // 0.5 segundos
+  const duracion = 1500; // 0.5 segundos
   const intervalo = 50;
   const incremento = intervalo / duracion;
   const animacion = setInterval(() => {
@@ -6479,66 +6412,71 @@ function crearPerfilColor() { // crear nuevo desde botón blanc
   const tercerImputCMYK  = document.querySelector('#input-y');
   const cuartoImputCMYK  = document.querySelector('#input-k');
   const quintoImputCMYK  = document.querySelector('#input-a');
+
   // Capturar nombre del perfil
   let inputNombre = document.getElementById('nombre-Perfil').value.trim();
   if (!inputNombre) {
     parpadearElemento('nombre-Perfil');
-    saltarAlerta('Por favor, ingrese un nombre válido','vacioRgb')
+    saltarAlerta('Por favor, ingrese un nombre válido', 'vacioRgb');
     return;
   }
+
   // Determinar prefijo según contenedor visible
+  const esRGB  = mezcladorColorRGB && mezcladorColorRGB.style.display === 'grid';
+  const esCMYK = mezcladorColor && mezcladorColor.style.display === 'grid';
+
   let prefijo = '';
-  if (mezcladorColorRGB && mezcladorColorRGB.style.display === 'grid') {
-    prefijo = 'RGB - ';
-  } else if (mezcladorColor && mezcladorColor.style.display === 'grid') {
-    prefijo = 'CMYK - ';
-  }
+  if (esRGB) prefijo = 'RGB - ';
+  else if (esCMYK) prefijo = 'CMYK - ';
+
   // Evitar duplicar prefijo
   if (prefijo && !inputNombre.startsWith(prefijo)) {
     inputNombre = prefijo + inputNombre;
   }
+
   // Capitalizar al final
   inputNombre = capitalizarTexto(inputNombre);
+
+  // Sincronizar con el estado actual de localStorage antes de validar
+  almacenObjetos = JSON.parse(localStorage.getItem('coloresRegistrados')) || {};
+
   // Validar si el perfil ya existe
   if (almacenObjetos[inputNombre]) {
-    /* mostrarVentanaEmergente('Ya existe un perfil con este nombre'); */
-    saltarAlerta('Ya existe un perfil con este nombre', 'perfilDeColor')
+    saltarAlerta('Ya existe un perfil con este nombre', 'perfilDeColor');
     return;
   }
-  // Crear nueva instancia
+
+  // Crear nueva instancia y almacenarla
   const nuevoObjeto = new objetoColores();
-  // Almacenar en el almacén global
   almacenObjetos[inputNombre] = nuevoObjeto;
   objetoGlobal = inputNombre;
-  if (!almacenObjetos[objetoGlobal]) {
-    console.error('Error: No se pudo encontrar el perfil en almacenObjetos.');
-    return;
-  }
+
   // Asignar valores según el contenedor activo
-  if (mezcladorColorRGB && mezcladorColorRGB.style.display === 'grid') {
-    almacenObjetos[objetoGlobal].RGBA.R = parseInt(primerImputRGB.value, 10) || 0;
-    almacenObjetos[objetoGlobal].RGBA.G = parseInt(segundoImputRGB.value, 10) || 0;
-    almacenObjetos[objetoGlobal].RGBA.B = parseInt(tercerImputRGB.value, 10) || 0;
-    almacenObjetos[objetoGlobal].RGBA.A = parseInt(cuartoImputRGB.value, 10) || 0;
+  if (esRGB) {
+    nuevoObjeto.RGBA.R = parseInt(primerImputRGB.value, 10) || 0;
+    nuevoObjeto.RGBA.G = parseInt(segundoImputRGB.value, 10) || 0;
+    nuevoObjeto.RGBA.B = parseInt(tercerImputRGB.value, 10) || 0;
+    nuevoObjeto.RGBA.A = parseInt(cuartoImputRGB.value, 10) || 0;
   }
-  if (mezcladorColor && mezcladorColor.style.display === 'grid') {
-    almacenObjetos[objetoGlobal].CMYK.C = parseInt(primerImputCMYK.value, 10) || 0;
-    almacenObjetos[objetoGlobal].CMYK.M = parseInt(segundoImputCMYK.value, 10) || 0;
-    almacenObjetos[objetoGlobal].CMYK.Y = parseInt(tercerImputCMYK.value, 10) || 0;
-    almacenObjetos[objetoGlobal].CMYK.K = parseInt(cuartoImputCMYK.value, 10) || 0;
-    almacenObjetos[objetoGlobal].CMYK.A = parseInt(quintoImputCMYK.value, 10) || 0;
+  if (esCMYK) {
+    nuevoObjeto.CMYK.C = parseInt(primerImputCMYK.value, 10) || 0;
+    nuevoObjeto.CMYK.M = parseInt(segundoImputCMYK.value, 10) || 0;
+    nuevoObjeto.CMYK.Y = parseInt(tercerImputCMYK.value, 10) || 0;
+    nuevoObjeto.CMYK.K = parseInt(cuartoImputCMYK.value, 10) || 0;
+    nuevoObjeto.CMYK.A = parseInt(quintoImputCMYK.value, 10) || 0;
   }
-  // Ordenar almacenObjetos alfabéticamente
-  const almacenObjetosOrdenado = Object.keys(almacenObjetos).sort().reduce((obj, key) => {obj[key] = almacenObjetos[key];return obj;}, {});
-  // Persistir en localStorage
-  localStorage.setItem('coloresRegistrados',JSON.stringify(almacenObjetosOrdenado) );
-  // Feedback visual
-  mostrarVentanaEmergente('Perfil creado y almacenado');
-  // Limpiar input
+  // Ordenar alfabéticamente
+  const almacenObjetosOrdenado = Object.keys(almacenObjetos).sort().reduce((obj, key) => {
+    obj[key] = almacenObjetos[key];
+    return obj;
+  }, {});
+  localStorage.setItem('coloresRegistrados', JSON.stringify(almacenObjetosOrdenado));
+  saltarAlerta('Perfil creado y almacenado', 'colorNuevo');
   document.getElementById('nombre-Perfil').value = '';
   // Refrescar estado
   traerAlmacenObjetos();
 }
+
 function colorRenderizado(){
   if(mezcladorColorRGB.style.display = 'grid'){
     mezcladorColor.style.display = 'none'
@@ -6559,8 +6497,6 @@ function renderizaMezclaRGB() {
   // Verificar si almacenObjetos está definido
   if (!almacenObjetos[objetoGlobal] || !almacenObjetos[objetoGlobal].CMYK) {
     console.warn("Error: objetoGlogal o objetoGlogal.RGBA no está definido.");
-    document.getElementById("ventanaEmergente").classList.remove("oculta");
-    document.getElementById("mensajeEmergente").textContent = "Cargue la base de datos antes de generar el perfil de color";
   return;
   }
   console.log('almacenObjetos.objetoGlobal', almacenObjetos[objetoGlobal])
@@ -6583,8 +6519,6 @@ function renderizaMezclaCMYK() {
   // Verificar si almacenObjetos está definido
   if (!almacenObjetos[objetoGlobal] || !almacenObjetos[objetoGlobal].CMYK) {
     console.warn("Error: objetoGlogal o objetoGlogal.CMYK no está definido.");
-    document.getElementById("ventanaEmergente").classList.remove("oculta");
-    document.getElementById("mensajeEmergente").textContent = "Cargue la base de datos antes de generar el perfil de color";
   return;
   }
   console.log('almacenObjetos.objetoGlobal', almacenObjetos.objetoGlobal)
@@ -6686,15 +6620,19 @@ document.querySelector('#boton-cmyk').addEventListener('mousedown',()=>{
 document.querySelector('#save-tecnology').addEventListener('click', ()=>{
   crearPerfilColor()
 })
+const leerColores = () => JSON.parse(localStorage.getItem('coloresRegistrados')) || [];
 creaNombre.addEventListener('click', () => {
- document.querySelector('#nombre-Perfil').value = ''
-  creaNombre.value = ''
-  botonesPerfilColor.forEach(elemento => {   
-    elemento.style.display = 'block';   
+  document.querySelector('#nombre-Perfil').value = '';
+  creaNombre.value = '';
+  botonesPerfilColor.forEach(elemento => {
+    elemento.style.display = 'block';
   });
-  limpiarColoresDeFondo()
-  desactivarClick(['.butt-perfiles', '.estilo-1']); 
-  mostrarNombresDeObjetos();
+  limpiarColoresDeFondo();
+  desactivarClick(['.butt-perfiles', '.estilo-1']);
+
+  if (Object.keys(leerColores()).length !== 0) {
+    mostrarNombresDeObjetos();
+  }
 });
 creaNombre.addEventListener('mouseleave', () => {
   setTimeout(() => {
