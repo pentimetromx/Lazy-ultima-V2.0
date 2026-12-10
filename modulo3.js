@@ -3985,7 +3985,6 @@ document.getElementById('btn-crea-perfil').addEventListener('click', () => {
   let inputNombre = inputPerfil.value.trim();
   if (inputNombre === '') {
     saltarAlerta('Por favor, ingrese un nombre válido', 'perfilador');
-    document.querySelector("#padre-evento > div").style.left='35%'
     return;
   }
   // Capitalizar la primera letra de cada palabra

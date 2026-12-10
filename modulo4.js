@@ -4925,10 +4925,12 @@ const desplazamientoAlerta = {
   reseteo: '40vh',
   nuevoEmpleado: '60vh',
   recursoDocumento: '66vh',
-  recursoNuevo: '30vh',
+  recursoNuevo: '65vh',
   vacioRgb: '57vh',
   vacioCmyk: '60vh',
-  colorNuevo: '57vh'
+  colorNuevo: '57vh',
+  moverRrhh: '65vh',
+  lanzaGrafos: '60vh',
 };
 
 const SIN_CANCELAR = new Set([

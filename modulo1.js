@@ -1425,8 +1425,7 @@ function iniciarAnimaciones(){
   })
   setTimeout(() => {
     aparecerElemento("interfaz-perfiles", "flex")
-    animarHorizontalEye() 
-    document.querySelector('#padre-evento').style.display='none'
+    animarHorizontalEye()
   }, 200);
   setTimeout(() => {
     animarHumanEye()

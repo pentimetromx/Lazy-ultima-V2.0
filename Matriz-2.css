@@ -1393,28 +1393,6 @@ img[src=""] {
 #job-files > #ir-consola{
   margin-left: 39.3%;
 }
-#abandonar-perfiles {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  border-radius: 8px;
-  font-size: 1vw;
-  height: 12%;
-  width: 25%;
-  left: 46%;
-  top: 66%;
-  background: linear-gradient(180deg, #1f6585, #134862);
-  border: 1px solid rgba(100, 190, 215, 0.4);
-  color: #e6f4fa;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  box-shadow:
-    0 0 10px rgba(40, 170, 200, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  overflow: hidden;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
 #abandonar-perfiles:active {
   transform: translateY(1px);
 }
@@ -3251,21 +3229,6 @@ width: 70%;
   width: 50%;
   height: 77%;  
 }
-#formulario-perfiles > *:nth-child(4) button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 75%;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 1vw;
-  background: linear-gradient(180deg, #4a76e8, #3b66d9);
-  border-color: #6f8fd8;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(59, 102, 217, 0.45),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
 #formulario-perfiles > *:nth-child(5){
   position: relative;
   display: grid;
@@ -3273,22 +3236,31 @@ width: 70%;
   width: 100%;
   height: 100%;
 }
-#formulario-perfiles > *:nth-child(5) button{
+#abandonar-perfiles,
+#formulario-perfiles > *:nth-child(4) button,
+#formulario-perfiles > *:nth-child(5) button {
   position: relative;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 9px;
+  font-size: 0.8rem;
+
+  background: linear-gradient(180deg, #1f6585, #134862);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(100, 190, 215, 0.4);
+  box-shadow: 0 0 10px rgba(40, 170, 200, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #e6f4fa;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#formulario-perfiles > *:nth-child(4) button {
+  width: 75%;
+}
+#formulario-perfiles > *:nth-child(5) button {
   place-self: center;
   width: 20%;
   height: 70%;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, #4a76e8, #3b66d9);
-  border-color: #6f8fd8;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(59, 102, 217, 0.45),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);  
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 1vw;
 }
 #formulario-perfiles > *:nth-child(4) button:hover,
 #formulario-perfiles > *:nth-child(5) button:hover{
@@ -3296,6 +3268,32 @@ width: 70%;
   box-shadow: 0 0 16px rgba(63, 224, 197, 0.45),
             inset 0 1px 0 rgba(255, 255, 255, 0.25);
   border-color: #3fe0c5;
+}
+.btn-corporativo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  background: linear-gradient(180deg, #1f6585, #134862);
+  border: 1px solid rgba(100, 190, 215, 0.4);
+  color: #e6f4fa;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 10px rgba(40, 170, 200, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  transition: background 0.2s ease, transform 0.15s ease,
+              box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#abandonar-perfiles {
+  position: absolute;      /* anula el relative de la clase */
+  height: 12%;
+  width: 25%;
+  left: 46%;
+  top: 66%;
+  border-radius: 8px;      /* anula el 9px de la clase */
 }
 #formulario-perfiles span,
 .formulario span{
@@ -3319,7 +3317,7 @@ width: 70%;
   pointer-events: none;
 }
 .mover-izquierda{
-  transform: translateX(76vw);
+  transform: translateX(70.5vw);
 }
 #listaNombresContainer{
   position: absolute;
@@ -3442,7 +3440,6 @@ width: 70%;
 }
 .controller-fichas button::after,
 .btn-volver::after,
-#abandonar-perfiles::after,
 .boton-d::after,
 .boton-b::after,
 #alerta-siete > :nth-child(3)::after {
