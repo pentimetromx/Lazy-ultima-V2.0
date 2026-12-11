@@ -1902,39 +1902,33 @@ const inputsColorGeneral = document.querySelectorAll('.panel-color > input');
 const soloNumeros = (value) => value.replace(/\D/g, '');
 // NUEVO: detecta si el dispositivo es táctil
 const esTactil = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+let abriendoCalc = false;
+// Tocar la calculadora no le quita el foco al input
+calculadora.addEventListener('mousedown', (e) => e.preventDefault());
 inputsColorGeneral.forEach(input => {
   // NUEVO: en táctiles evita que se abra el teclado nativo
   if (esTactil) {
     input.setAttribute('readonly', true);
   }
-  // NUEVO: al intentar enfocar en táctil, fuerza blur y abre tu calculadora
-  input.addEventListener('focus', (e) => {
-    if (esTactil) {
-      e.target.blur(); // evita teclado nativo
-      if (!esDesktop) ubicaCalculadoraSegunContexto();
-    }
-  });
-  input.addEventListener('click', (e) => {
-    const target = e.target;
-    target.value = soloNumeros(target.value);
-    if (!esDesktop) {
+  const manejarInput = (e) => {
+    e.target.value = soloNumeros(e.target.value);
+    const arriba = calculadora.classList.contains('move-calculadora-up');
+    const abajo = calculadora.classList.contains('move-calculadora-down');
+
+    if (!esDesktop && !abriendoCalc && (!arriba || abajo)) {
+      abriendoCalc = true;
       ubicaCalculadoraSegunContexto();
-      calculadora.zindex=220
+      setTimeout(() => abriendoCalc = false, 200);
     }
-  });
-  input.addEventListener('input', (e) => {
-    const target = e.target;
-    target.value = soloNumeros(target.value);
-    if (!esDesktop) {
-      ubicaCalculadoraSegunContexto();
-    }
-  });
+  };
+  input.addEventListener('focus', manejarInput);
+  input.addEventListener('click', manejarInput);
+  input.addEventListener('input', manejarInput);  
   input.addEventListener('blur', (e) => {
-    const next = document.activeElement;
-    // Si el foco quedó dentro de la calculadora no ocultar
-    if (next && next.closest('#calculadora')) return;
-    const target = e.target;
-    target.value = soloNumeros(target.value);
+    const next = e.relatedTarget;
+    // Si el foco pasa a otro input de color o a la calculadora, no ocultar
+    if (next && (next.matches('.panel-color > input') || next.closest('#calculadora'))) return;
+    e.target.value = soloNumeros(e.target.value);
     if (!esDesktop) {
       hideCalculator();
     }
@@ -3642,7 +3636,7 @@ function avanzarFoco() {
     const siguienteInput = document.getElementById(ordenInputsRGB[indiceFoco]);
     if (!siguienteInput) return; // ← protección obligatoria
     siguienteInput.focus();
-    siguienteInput.value=0
+    /* siguienteInput.value=0 */
     parpadearElemento(siguienteInput.id,150,2500);
   } 
   if (formularioNuevoIngreso.style.display === 'block') {
@@ -3968,23 +3962,23 @@ function ubicaCalculadoraSegunContexto(){
       calculadora.classList.add('move-calculadora-up-ingreso');
     }, 100);
   }  
-if(!esDesktop && fichasTecnicas.style.display==='grid'){
-  document.querySelector("#simulador").style.display='flex'
-  document.querySelector("#simulador").zIndex= 9999
-  calculadora.classList.remove('.move-calculadora-up-kaizen')
-  calculadora.style.left='15vw'
-  calculadora.style.top='127vh'   // igual que almacenKaizen
-  calculadora.style.height='45vh'
-  calculadora.style.width='49vw'
-  calculadora.style.zIndex = 9999;  // por encima del panel (2110)
-  setTimeout(() => {
+  if(!esDesktop && fichasTecnicas.style.display==='grid'){
     document.querySelector("#simulador").style.display='flex'
-    calculadora.style.display='grid'
-  }, 50);
-  setTimeout(() => {
-    calculadora.classList.add('.move-calculadora-up-kaizen');
-  }, 150);
-}
+    document.querySelector("#simulador").zIndex= 9999
+    calculadora.classList.remove('.move-calculadora-up-kaizen')
+    calculadora.style.left='15vw'
+    calculadora.style.top='127vh'   // igual que almacenKaizen
+    calculadora.style.height='45vh'
+    calculadora.style.width='49vw'
+    calculadora.style.zIndex = 9999;  // por encima del panel (2110)
+    setTimeout(() => {
+      document.querySelector("#simulador").style.display='flex'
+      calculadora.style.display='grid'
+    }, 50);
+    setTimeout(() => {
+      calculadora.classList.add('.move-calculadora-up-kaizen');
+    }, 150);
+  }
 }
 const clamp = (val, min, max) =>
   Math.min(max, Math.max(min, val));
@@ -5175,15 +5169,15 @@ docEmpleado.addEventListener('click', () => {
   }
 });
 inputsMA.forEach(el => {
-  el.addEventListener('focus', () => {
+  el.addEventListener('click', () => {
     if (!esDesktop) ubicaCalculadoraSegunContexto();
   });
-  el.addEventListener('blur', () => {
+  /* el.addEventListener('blur', () => {
     if (!esDesktop) {
       calculadora.classList.remove('move-calculadora-up-ingreso', 'move-calculadora-down');
       hideCalculator();
     }
-  });  
+  }); */  
 });
 document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',()=>{
   activarPantallaCompleta()

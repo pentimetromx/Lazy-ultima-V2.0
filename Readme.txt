@@ -198,4 +198,4 @@ agregar la clase "input-especial" al input en el HTML :
 
 ESTOY TRABAJANDO CON LA ALERTA QUE SE USA GENERALMENTE , HAY PROBLEMAS CON EL BOTON CANCELAR 
 
-LOGRE MEDIOARREGLAR LO DE LA CONTENEDORBOTONERA CON LA CLASE .secuenciales
+estoy mejorando lo del boton salir de calculadora y el manejo en los focos del ENTER

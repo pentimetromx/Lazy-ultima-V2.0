@@ -7,7 +7,7 @@ document.addEventListener('keydown', function(event) {
         }, 200);
       break
       case 'Z':
-        cerrarAlerta()
+        debugger
       break
       case 'H':
 
@@ -4525,6 +4525,8 @@ btnSalir.addEventListener('click', ()=>{
     saltarAlerta('Click en ENTRAR para ingesar la informacion','salirCalcula')
     parpadearElemento('entrar-cantidad', 150, 2500);
   }else{
+    calculadora.classList.remove('move-calculadora-up-ingreso')
+    calculadora.classList.remove('move-calculadora-up')
     calculadora.classList.add('move-calculadora')
     actualizarEstiloThirdJob()
   }
@@ -4906,11 +4908,13 @@ document.querySelector('#abandonar-perfiles').addEventListener('click', () => {
 
 // ENTER DE LA CALCULADORA
 btnEntrar.addEventListener('click', () => {  
+  console.log('CALCULADORA SIMULADOR : ', calculadoraSimulador)
   detenerParpadeo()
   let padreRGB = document.getElementById('padre-rgb')
   if (padreRGB.style.display==='grid' || mezcladorColor.style.display==='grid') {
     calculadoraSimulador = true
   }
+  // SOLO PARA SIMULADOR HEIDELBERG
   if(!calculadoraSimulador){
     desactivarClick(['.butt-perfiles','.digit', '.estilo-1','digito']);
     detenerAlternarColor()
@@ -4919,11 +4923,7 @@ btnEntrar.addEventListener('click', () => {
     if (todosVacios) {
       saltarAlerta('Ingrese tiraje para este producto','enter')
     }else{
-      /* document.querySelectorAll('.butt-perfiles, .btn-respaldo').forEach(elemento => {  
-        elemento.style.display = 'none';
-        document.querySelector('#abandonar-perfiles').style.display = 'none'
-      });  */
-        document.querySelector('#abandonar-perfiles').style.display = 'none'
+      document.querySelector('#abandonar-perfiles').style.display = 'none'
       coleccionNumeros.length = 0;        
       document.querySelectorAll('#resultado-calculadora .number').forEach(elemento => elemento.textContent = '');
       calculadora.classList.add('move-calculadora')
@@ -4942,6 +4942,7 @@ btnEntrar.addEventListener('click', () => {
     if(!esDesktop)avanzarFoco();
   }
 });
+
 function estilizarThirdJob() {
   const displays = document.querySelectorAll('.cantidad-display');
   // Si todos están vacíos, no hace nada
@@ -6398,7 +6399,7 @@ function detenerParpadeo() {
   }
   parpadeoActivo.el.style.backgroundColor =
     parpadeoActivo.colorOriginal;
-  parpadeoActivo = null;
+    parpadeoActivo = null;
 }
 // BOTON BLANCO RGB
 function crearPerfilColor() { // crear nuevo desde botón blanc
