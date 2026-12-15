@@ -4740,3 +4740,22 @@ linkIni2.addEventListener('mouseleave', () =>{
   }
   document.getElementById('linkList').style.display='none'
 })
+
+const imagenesPlanos = document.querySelectorAll('.imgs-Planos');
+const planosKaizen = document.querySelectorAll('.imgs-kaizen');
+
+function activarZoom(grupo) {
+  grupo.forEach(imagen => {
+    imagen.addEventListener('click', () => {
+      const ampliar = !imagen.classList.contains('ampliada');
+      imagen.classList.toggle('ampliada', ampliar);
+
+      grupo.forEach(otra => {
+        otra.style.display = ampliar && otra !== imagen ? 'none' : '';
+      });
+    });
+  });
+}
+
+activarZoom(imagenesPlanos);
+activarZoom(planosKaizen);

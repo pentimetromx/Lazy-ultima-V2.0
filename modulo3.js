@@ -10,7 +10,7 @@ document.addEventListener('keydown', function(event) {
         debugger
       break
       case 'H':
-
+        restablecerPaneles()
       break   
       case 'X':
       /* eliminarClaveLocalStorage('empleadosRegistrados') */
@@ -378,9 +378,10 @@ function girarElemento(esquina) {
     animarRectangulos()
   }, 2000);
 }
+
 let btnRegistro = document.querySelector("#boton-registro")
 btnRegistro.addEventListener('click',()=>{
-var elementosExcluidos = ['simulador','interfaz-perfiles','boton-perfiles','boton-reseteo','spn-blur-1','spn-blur-2','spn-blur-3','spn-blur-4','spn-blur-5','spn-blur-6','spn-blur-7','spn-blur-8'] 
+  var elementosExcluidos = ['simulador','interfaz-perfiles','boton-perfiles','boton-reseteo','spn-blur-1','spn-blur-2','spn-blur-3','spn-blur-4','spn-blur-5','spn-blur-6','spn-blur-7','spn-blur-8'] 
   for (var i = 0; i < allContenedores.length; i++) {
     var elemento = document.getElementById(allContenedores[i])  
     if (elemento) {
@@ -393,14 +394,12 @@ var elementosExcluidos = ['simulador','interfaz-perfiles','boton-perfiles','boto
 let buttsSelectores = document.querySelectorAll('.section')
 let zonasRegistro = document.querySelectorAll('.indexado')
 buttsSelectores.forEach(boton =>{
-  resetearElementos()
+  /* resetearElementos() */
   let botonUno = buttsSelectores[0]
   let botonDos = buttsSelectores[1]
   let botonTres = buttsSelectores[2]
-  let botonCuatro = buttsSelectores[3]
+  let botonCuatro = buttsSelectores[3]  
   botonUno.addEventListener('click',()=>{
-    resetearElementos()    
-    document.querySelector('#segunda-pantalla').style.display='flex'
     zonasRegistro.forEach(zona =>{
       if(zona === zonasRegistro[1]){
         zona.style.display='flex'
@@ -408,6 +407,7 @@ buttsSelectores.forEach(boton =>{
         zona.style.display='none'
       }
     })
+
   })
   botonDos.addEventListener('click',()=>{
     resetearElementos()    
@@ -459,79 +459,25 @@ const pliego = document.getElementById('pliego');
 let anguloX = 0;
 let posLeft = 50;
 let direccionA = 1;
-document.getElementById('guia-4').addEventListener('mouseup', () => {
-  // Obtener la transformación actual del elemento
-  const computedStyle = window.getComputedStyle(pliego);
-  const matrix = computedStyle.transform;
-  // Verificar si hay una transformación aplicada
-  let anguloActual = 0;
-  if (matrix !== 'none') {
-    // Extraer el valor de la matriz de transformación y convertir a grados
-    const values = matrix.split('(')[1].split(')')[0].split(',');
-    const a = parseFloat(values[0]);
-    const b = parseFloat(values[1]);
-    anguloActual = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-  }
-  // Sumar o restar el ángulo basado en la dirección
-  let anguloX = anguloActual + direccionA;
-  // Aplicar la nueva rotación al elemento
-  pliego.style.transform = `rotateZ(${anguloX}deg)`;
-  // Actualizar el texto de conteo
-  document.getElementById('conteo-sup').textContent = `${anguloX}º`;
-  document.getElementById('conteo-inf').textContent = ``;
-});
-document.getElementById('guia-1').addEventListener('mouseup', () => {
-  const computedStyle = window.getComputedStyle(pliego);
-  const matrix = computedStyle.transform;
-  let anguloActual = 0;
-  if (matrix !== 'none') {
-    const values = matrix.split('(')[1].split(')')[0].split(',');
-    const a = parseFloat(values[0]);
-    const b = parseFloat(values[1]);
-    anguloActual = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-  }
-  let anguloX = anguloActual - direccionA;
-  pliego.style.transform = `rotateZ(${anguloX}deg)`;
-  document.getElementById('conteo-sup').textContent = `${anguloX}º`;
-  document.getElementById('conteo-inf').textContent = ``;
-});
 let direccion = 1;
-document.getElementById('guia-6').addEventListener('mouseup', () => {
-  const computedStyle = window.getComputedStyle(pliego);
-  const matrix = computedStyle.transform;
-  let anguloActual = 0;
-  if (matrix !== 'none') {
-    const values = matrix.split('(')[1].split(')')[0].split(',');
-    const a = parseFloat(values[0]);
-    const b = parseFloat(values[1]);
-    anguloActual = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-  }
-  let anguloX = anguloActual - direccion;
-  pliego.style.transform = `rotateZ(${anguloX}deg)`;
-  document.getElementById('conteo-inf').textContent = `${anguloX}º`;
-  document.getElementById('conteo-sup').textContent = ``;
-});
-document.getElementById('guia-3').addEventListener('mouseup', () => {
-  // Obtener la transformación actual del elemento
-  const computedStyle = window.getComputedStyle(pliego);
-  const matrix = computedStyle.transform;
-  // Verificar si hay una transformación aplicada
-  let anguloActual = 0;
-  if (matrix !== 'none') {
-    // Extraer el valor de la matriz de transformación y convertir a grados
-    const values = matrix.split('(')[1].split(')')[0].split(',');
-    const a = parseFloat(values[0]);
-    const b = parseFloat(values[1]);
-    anguloActual = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-  }
-  // Sumar o restar el ángulo basado en la dirección
-  let anguloX = anguloActual + direccion;
-  // Aplicar la nueva rotación al elemento
-  pliego.style.transform = `rotateZ(${anguloX}deg)`;
-  // Actualizar el texto de conteo
-  document.getElementById('conteo-inf').textContent = `${anguloX}º`;
-  document.getElementById('conteo-sup').textContent = ``;
-});
+let angulo = 180; // el mismo valor inicial que tiene #pliego en tu CSS
+function inclinar(paso, idConteo) {
+  angulo += paso;
+  pliego.style.transform = `rotateZ(${angulo}deg)`;
+  document.getElementById('conteo-sup').textContent = '';
+  document.getElementById('conteo-inf').textContent = '';
+  document.getElementById(idConteo).textContent = `${angulo}º`;
+}
+function alSoltar(idBoton, obtenerPaso, idConteo) {
+  document.getElementById(idBoton).addEventListener('mouseup', () => {
+    inclinar(obtenerPaso(), idConteo);
+  });
+}
+alSoltar('guia-4', () => Number(direccionA), 'conteo-sup');
+alSoltar('guia-1', () => -Number(direccionA), 'conteo-sup');
+alSoltar('guia-3', () => Number(direccion), 'conteo-inf');
+alSoltar('guia-6', () => -Number(direccion), 'conteo-inf');
+
 let direccionLeft = -1;
 document.getElementById('guia-2').addEventListener('click', () => {
   const computedStyle = window.getComputedStyle(pliego);
@@ -611,6 +557,7 @@ function resetRegistros() {
   pliego.style.left = '';
   pliego.style.zIndex = '';
   pliego.style.transform = '';
+  angulo = 180  
   document.getElementById('conteo-escuadra').textContent = ``
   document.getElementById('conteo-sup').textContent = ``
   document.getElementById('conteo-inf').textContent = ``;
@@ -628,6 +575,7 @@ botonera.forEach(element => {
     element.style.backgroundColor = 'rgb(0,200,255)'; // Color naranja
   });
 });
+
 // Incrementar la posición en Z solo cuando se haga clic en 'interfaz-perfiles'
 interfazColor.addEventListener('click', (e) => {
   e.stopPropagation();   
@@ -4527,7 +4475,10 @@ btnSalir.addEventListener('click', ()=>{
   }else{
     calculadora.classList.remove('move-calculadora-up-ingreso')
     calculadora.classList.remove('move-calculadora-up')
+    calculadora.classList.remove('move-calculadora-down')
+    calculadora.classList.remove('move-calculadora-up-kaizen')
     calculadora.classList.add('move-calculadora')
+    document.querySelector("#fichas-tecnicas > div.controller-fichas > button:nth-child(2)").focus()
     actualizarEstiloThirdJob()
   }
 })      
@@ -5750,7 +5701,7 @@ function mostrarElemento(selectores) {
     }
   }, intervalo);
 }
-document.querySelectorAll('.section').forEach((btn, index) => {
+/* document.querySelectorAll('.section').forEach((btn, index) => {
   btn.addEventListener('mouseover', () => {
     let buttBlur = document.querySelectorAll('.btn-sections')[index]
     if (buttBlur) {
@@ -5765,7 +5716,7 @@ document.querySelectorAll('.section').forEach((btn, index) => {
       btn.style.border = ''
     }
   })
-})
+}) */
 // mueve botones mezcladores DA COLOR NARANJA Y COLOR A PANTALLAS RGB Y CMYK
 let values = { C: 0, M: 0, Y: 0, K: 0, A: 0, R: 0, G: 0, B: 0, W:0 };
 let red = 0, green = 0, blue = 0; 

@@ -856,6 +856,7 @@ function rodillosKaizen(idButton,vidElem) {
       if (contadorClicks === 1) {
         miBot.innerText = 'ANTES';
         miBot.style.backgroundColor = 'red' 
+        miBot.style.color = 'white' 
         let elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conteneMantaut','conti-boton-kaizen','conti-boton-planos','toyota-kaizen-antes']
         for (let i = 0; i < allContenedores.length; i++) { 
           let elemento = document.getElementById(allContenedores[i])  
@@ -869,6 +870,7 @@ function rodillosKaizen(idButton,vidElem) {
       } else if (contadorClicks === 2) {
           miBot.innerText = 'DESPUES';
           miBot.style.backgroundColor = 'green' 
+          miBot.style.color = 'white' 
           let elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conteneMantaut','conti-boton-kaizen','conti-boton-planos','kaizenCont','vidElem']  
           for (let i = 0; i < allContenedores.length; i++) { 
             let elemento = document.getElementById(allContenedores[i])  
@@ -941,7 +943,12 @@ function rodillosKaizen(idButton,vidElem) {
           elto.style.display = 'flex'
         }
       }
-      contplanosKaizen.style.display = 'flex'
+      contplanosKaizen.style.display = 'flex';
+      [...imagenesPlanos, ...planosKaizen].forEach(imagen => {
+        imagen.classList.remove('ampliada');
+        imagen.style.display = '';
+      });
+         
     break;  
     case 'btn14':
       elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','materiales-kaizen','conteneMantaut','conti-boton-kaizen','conti-boton-planos']  
@@ -960,7 +967,11 @@ function rodillosKaizen(idButton,vidElem) {
           element.style.display = 'inline-block'
         }
       })
-      contMateriales.style.display = 'flex'
+      contMateriales.style.display = 'flex';
+      [...imagenesPlanos, ...planosKaizen].forEach(imagen => {
+        imagen.classList.remove('ampliada');
+        imagen.style.display = '';
+      });      
     break;  
     case 'btn15':
       elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conteneMantaut','conti-boton-planos','conti-boton-kaizen']  
@@ -2186,7 +2197,8 @@ searchForm.addEventListener('submit', function (e) {
       container1.style.display = 'flex'           
     break;
     default:
-      alert("No se encontró ninguna coincidencia para la búsqueda: " + searchTerm)  
+      /* alert("No se encontró ninguna coincidencia para la búsqueda: " + searchTerm) */  
+      saltarAlerta('No se encontró ninguna coincidencia para la búsqueda', 'busqueda')
     break;
   }
 })

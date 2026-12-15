@@ -2539,12 +2539,14 @@
       </div>
     </div>
     <div id="simulador"> 
+
       <div id="butts-simulador" data-display="grid" class="sections">
-        <div class="section">Section 1</div>
-        <div class="section">Section 2</div> 
-        <div class="section">Section 4</div>
-        <div class="section">Section 5</div>
-      </div>  
+        <button type="button" class="section">Panel</button>
+        <button type="button" class="section">Registro</button>
+        <button type="button" class="section">Inspeccion</button>
+        <button type="button" class="section">Ajustes</button>
+      </div>
+      
       <div class="digital-clock" id="clock">  
         00:00:00
       </div>       
@@ -2567,28 +2569,28 @@
           <button id="opcion4" class="opcion-empleado"></button>
           <button id="opcion5" class="opcion-empleado"></button>
           <button id="opcion6" class="opcion-empleado"></button>
-          <div id="cuadros">
+          <div class="cuadrante">
             <div class="cuadros"></div>
             <div class="cuadros"></div>
             <div class="cuadros"></div>
-            <div class="cuadros" style="background-color: rgb(0,0,20);"></div>
+            <div class="cuadros accionador"></div>
           </div>
-          <div id="cuadros">
-            <div class="cuadros" style="background-color: rgb(0,0,20);"></div>
+          <div class="cuadrante">
+            <div class="cuadros accionador"></div>
             <div class="cuadros"></div>
-            <div class="cuadros"></div>
-            <div class="cuadros"></div>
-          </div>
-          <div id="cuadros">
-            <div class="cuadros"></div>
-            <div class="cuadros" style="background-color: rgb(0,0,20);"></div>
             <div class="cuadros"></div>
             <div class="cuadros"></div>
           </div>
-          <div id="cuadros">
+          <div class="cuadrante">
+            <div class="cuadros"></div>
+            <div class="cuadros accionador"></div>
             <div class="cuadros"></div>
             <div class="cuadros"></div>
-            <div class="cuadros" style="background-color: rgb(0,0,20);"></div>
+          </div>
+          <div class="cuadrante">
+            <div class="cuadros"></div>
+            <div class="cuadros"></div>
+            <div class="cuadros accionador"></div>
             <div class="cuadros"></div>
           </div>
         </div>        
@@ -2671,10 +2673,12 @@
       </div>
       <div id="interfaz-registro" class="indexado">
         <div id="pantalla-registro">
+
           <div id="butts-alternador">
             <button id="alterna1" class="alternador">Registro</button>
             <button id="alterna2" class="alternador">Guias de arrastre</button>   
           </div>
+
           <div id="sub-registros">
             <span class="conteo-grados" id="conteo-sup"></span>
             <div id="guia-1" class="botones-registro"> </div>
@@ -2685,13 +2689,13 @@
             <div id="guia-6" class="botones-registro"> </div>
             <span class="conteo-grados" id="conteo-inf"></span>
             <div id="ventana-registros">
-              <div id="pliego"></div>
+              <div id="pliego">MUESTRA</div>
             </div>
           </div>    
           <div id="guias-auxiliares">
             <div id="guia-7" class="botones-registro"> </div>
             <div id="guia-8" class="botones-registro"> </div>
-            <div id="muestra-guia"><div id="muestra-guias" onclick="resetRegistros()"></div></div>
+            <div id="muestra-guia" onclick="resetRegistros()"><div id="muestra-guias"></div></div>
             <span id="conteo-escuadra" class="conteo-grados"></span>
             <span id="reset-escuadra" class="conteo-grados">Reset</span>
           </div>
@@ -3378,13 +3382,9 @@
         </div>
       </div>
     </nav>
-    <div id="contenedor-botonera">
-      <!-- button class="btn-torre secuenciales">Torre 1</button>
-      <button class="btn-torre secuenciales">Torre 2</button>
-      <button class="btn-torre secuenciales">Torre 3</button>
-      <button class="btn-torre secuenciales">Torre 4</button>
-      <button class="btn-torre secuenciales">Torre 5</button> -->
-    </div>    
+
+    <div id="contenedor-botonera"></div>  
+
     <div id="abuelo-grafica4">
       <div id="padre-grafica4" class="hijo-graficos">
         <canvas id="MiGrafica10"></canvas> 
@@ -3827,7 +3827,7 @@
   </div>   
 
     <div id="alerta-fondo">
-      <div id="alerta" class="contenido-alerta role="alertdialog">
+      <div id="alerta" class="contenido-alerta">
         <p id="alerta-texto"></p>
         <div class="alerta-pie">
           <button id="aceptar-evento" class="aceptar-evento">Aceptar</button>
@@ -4019,8 +4019,9 @@
         <button id="searchBtn"></button>
       </div>       
     </div>
+
     <div id="panel-listado" class="panel-datos">
-      <button id="btn-ver-listado" type="button">Registro empleados</button>
+      <button id="btn-ver-listado" class=" " type="button">Registro empleados</button>
       <p id="listado-total"></p>
       <div id="contenedor-tabla">
         <div class="barra-kaizen">

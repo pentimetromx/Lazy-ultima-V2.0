@@ -198,4 +198,5 @@ agregar la clase "input-especial" al input en el HTML :
 
 ESTOY TRABAJANDO CON LA ALERTA QUE SE USA GENERALMENTE , HAY PROBLEMAS CON EL BOTON CANCELAR 
 
-estoy mejorando lo del boton salir de calculadora y el manejo en los focos del ENTER
+
+INTERFAZ DE REGISTRO SE DISPARA LA MUESTRA CON DOS DE LAS FLECHAS

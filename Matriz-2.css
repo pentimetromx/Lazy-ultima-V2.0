@@ -115,25 +115,21 @@ img[src=""] {
   background-color: rgb(0,0,255);
   color: rgb(255,255,0);
 }
-#water-background{
+#water-background {
   position: absolute;
   display: flex;
   top: 25vh;
   left: 17vw;
-  width: 37vw;
+  width: 54vw;
   height: 60vh;
-  background-color: rgba(173, 216, 230, 0.5); 
-  background: linear-gradient(
-    to bottom,
-    rgba(173, 216, 230, 0.5),
-    rgba(144, 238, 144, 0.3)
-  );  
+  background:#707070;
   backdrop-filter: blur(3px);
   border-radius: 10px;
   border-radius: 10px;
-  z-index:44;
+  z-index: 44;
   display: none;
 }
+
 #water-background label{
   position: relative;
   display: flex;
@@ -152,7 +148,7 @@ img[src=""] {
   left: 14%;
   height: 89%;
   width: 85.5%;
-  border-radius: 7px 0 0 7px;
+  border-radius: 7px;
 }
 #sub-pantalla{
   position: relative;
@@ -183,7 +179,7 @@ img[src=""] {
   margin-bottom: 5px;
   border-radius: 5px;
 }
-#cuadros {
+.cuadrante {
   padding:1px;
   display: grid;
   height:25%;
@@ -198,6 +194,13 @@ img[src=""] {
   height:100%;
   background-color:rgb(125,125,125);
 }
+.accionador{
+  background-color: #001;
+}
+.accionador:hover{
+  background: linear-gradient(180deg, #2a8aa8, #17607f);
+  cursor: pointer;
+}
 .sections {
   position: absolute;
   display: grid;
@@ -207,7 +210,7 @@ img[src=""] {
   width: 6vw;
   height: 50vh;
   grid-template-rows: repeat(7 ,1fr);
-  gap: 16px;
+  gap: 2px;
   cursor: pointer;
   z-index: 44;
 }
@@ -216,21 +219,37 @@ img[src=""] {
   display: flex;
   justify-content: center;
   align-items: center;
-  transform: skewX(-8deg);
-  font-size: 0.9em;
-  border-radius: 7px;
-  color:rgba(1,1,1,0.9);
-  background-color: rgba(200,200,200,0.7);
-  border: 1px solid rgba(120,120,120,0.6);
+  font-size: 0.8em;
+  color: #e6f4fa;
   text-align: center;
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0px 0px 5px rgba(30, 24, 24, 0.3);
-  box-shadow:
-    inset 2px 2px 4px rgba(255,255,255,0.6),
-    inset -2px -2px 4px rgba(0,0,0,0.25),
-    2px 2px 6px rgba(0,0,0,0.3);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  background-image: linear-gradient(rgb(31, 101, 133), rgb(19, 72, 98));
+  background-position: 0% 0%;
+  background-size: auto;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  background-origin: padding-box;
+  background-clip: border-box;
+  border: 1px solid rgba(100, 190, 215, 0.4);
+  text-shadow: rgba(0, 0, 0, 0.3) 0px 1px 2px;
+  box-shadow: rgba(40, 170, 200, 0.2) 0px 0px 10px, rgba(255, 255, 255, 0.2) 0px 1px 0px inset;
+  overflow: hidden;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+}
+.section:hover{
+  transform:scale(0.95);
+  background: linear-gradient(180deg, #1B6F85, #125366);
+  border-color: #3FD0E0;
+  color: #FFFFFF;
+  box-shadow: inset 4px 0 0 #5CE1F0, 0 0 12px rgba(63, 208, 224, 0.35);
+}
+.section:focus,
+.section:active {
+  transform:scale(0.95);
+  background: linear-gradient(180deg, #1B6F85, #125366);
+  border-color: #3FD0E0;
+  color: #FFFFFF;
+  box-shadow: inset 4px 0 0 #5CE1F0, 0 0 12px rgba(63, 208, 224, 0.35);
 }
 #segunda-pantalla{
   position:absolute;
@@ -240,7 +259,7 @@ img[src=""] {
   width: 47vw;
   height: 67vh;
   border-radius: 20px 20px 0 0;
-  background-color: rgb(0,0,60);
+  background-color:#12263a;
   z-index: 47;
   display: none;
 }
@@ -270,6 +289,7 @@ img[src=""] {
   top: 2%;
   width: 76%;
   height: 8%;
+  border-radius: 7px;
   background-color: rgba(76, 148, 200, 0.556);
   border-top: 1px solid lightgray;
 }
@@ -883,17 +903,20 @@ img[src=""] {
 .rectangulo:hover{
   background-color: aqua;
 }
-#interfaz-registro{
-  position:absolute;
+#interfaz-registro {
+  position: absolute;
   display: flex;
   top: 25vh;
   left: 17vw;
   width: 47vw;
   height: 67vh;
   border-radius: 20px 20px 0 0;
-  background-color: rgb(0,0,60);
   z-index: 47;
   display: none;
+  background: #12263a;
+  color: #dbeafe;
+  border: 1px solid #3e4a63;
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 #pantalla-guias, #pantalla-registro {
   position: absolute;
@@ -915,16 +938,10 @@ img[src=""] {
   height: 11%;
 }
 .alternador {
-  flex: 1;
-  transform: skewX(-8deg);
-  background-color: #e8e8e6;
   border: 0.5px solid #c4c4c0;
   border-radius: 3px;
   cursor: pointer;
   font-size: 0.5em;
-  color: #666663;
-  transition: all 0.15s ease;
-  box-shadow: 0 4px 0 #a0a09e, 0 5px 3px rgba(0,0,0,0.2);
   position: relative;
   top: 0;
   overflow: hidden;
@@ -932,17 +949,26 @@ img[src=""] {
   text-overflow: ellipsis;
   min-width: 0;
   padding: 0 2px;
+  background: transparent;
+  color: #f0f6ff;
+  border-color: #6f8fd8;
 }
 .alternador:hover{
-  top: 4px;
-  background-color: #1e3aff;
+  transform: scale(0.95);
   color: #e8e8e6;   
+  background: linear-gradient(180deg, #1B6F85, #125366);
+  border-color: #3FD0E0;
+    box-shadow: inset 4px 0 0 #5CE1F0, 0 0 12px rgba(63, 208, 224, 0.35);
 }
-.alternador.activo{
-  top: 4px;
-  background-color: #1e3aff;
+.alternador:active {
+  transform: scale(0.95);
+}
+.alternador.activo {
   color: #e8e8e6;
-  transform: skewX(-8deg) scaleY(0.97);
+  background: linear-gradient(180deg, #1B6F85, #125366);
+  border-color: #3FD0E0;
+  transform: scale(0.9);
+  box-shadow: inset 4px 0 0 #5CE1F0, 0 0 12px rgba(63, 208, 224, 0.35);
 }
 #sub-registros{
   position: absolute;
@@ -956,6 +982,52 @@ img[src=""] {
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4), 
               -2px -2px 5px rgba(255, 255, 255, 0.7);
 }
+
+#guia-1,
+#guia-2,
+#guia-3 {
+  left: 2%;
+  width: 17%;
+  height: 18%;
+  background-image: url(./assets/punta_flecha.png);
+  background-size: 70% 60%;
+  background-repeat: no-repeat;
+  background-position: 1px 8px;
+}
+#guia-1 { top: 2%; }
+#guia-2 { top: 41%; }
+#guia-3 { top: 80%; }
+#guia-4,
+#guia-5,
+#guia-6 {
+  left: 80%;
+  width: 17%;
+  height: 18%;
+  background-image: url(./assets/punta_flecha_II.png);
+  background-size: 70% 60%;
+  background-repeat: no-repeat;
+  background-position: 1px 8px;
+}
+#guia-4 { top: 2%; }
+#guia-5 { top: 41%; }
+#guia-6 { top: 80%; }
+#guia-7,
+#guia-8 {
+  width: 80%;
+  height: 22%;
+  background-size: 65% 65%;
+  background-position: 35% 35%;
+  background-repeat: no-repeat;
+}
+#guia-7 {
+  top: 5%;
+  background-image: url("./assets/punta arriba.png");
+}
+#guia-8 {
+  top: 33%;
+  background-image: url("./assets/punta abajo.png");
+}
+
 .botones-registro{
   position: absolute;
   display: flex;
@@ -973,67 +1045,7 @@ img[src=""] {
   border-right: 2px solid rgba(100, 100, 100, 0.5);
   border-bottom: 2px solid rgba(100, 100, 100, 0.5);
 }
-#guia-1{
-  top: 2%;
-  left: 2%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
-#guia-2{
-  top: 41%;
-  left:2%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
-#guia-3{
-  top: 80%;
-  left:2%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
-#guia-4{
-  top: 2%;
-  left:80%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha_II.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
-#guia-5{
-  top: 41%;
-  left:80%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha_II.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
-#guia-6{
-  top: 80%;
-  left:80%;
-  width: 17%;
-  height: 18%;
-  background-image: url(./assets/punta_flecha_II.png);
-  background-size:70% 60%;
-  background-repeat: no-repeat;
-  background-position:1px 8px;
-}
- #ventana-registros {
+#ventana-registros {
   position: absolute;
   display: flex;
   border-radius: 4px;
@@ -1041,7 +1053,7 @@ img[src=""] {
   height: 80%;
   top: 10%;
   left: 23.5%;
-  background-color: rgb(125,125,125);
+  background-color: #12263a;
   justify-content: center;
   align-items: center;
 }
@@ -1052,7 +1064,7 @@ img[src=""] {
   left: 50%;
   width: 2px;
   height: 100%;
-  background-color: transparent;
+  background-color: white;
   border-left: 2px dotted black;
 }
 #guias-auxiliares{
@@ -1085,27 +1097,13 @@ img[src=""] {
 #conteo-inf{
   top: 93%;
 }
-#guia-7{
-  top:5%;
-  width:80%;
-  height:22%;
-  background-image: url(./assets/punta\ arriba.png);
-  background-size:65% 65%;
-  background-position: 35% 35%;
-}
-#guia-8{
-  top:33%;
-  width:80%;
-  height:22%;
-  background-image: url(./assets/punta\ abajo.png);
-  background-size:65% 65%;
-  background-position: 35% 35%;
-}
+
 #muestra-guia {
   position: absolute;
   display: flex;
+  cursor: pointer;
   border-radius: 3px;
-  top:80%;
+  top:77%;
   left:25%;
   width: 45%;
   height: 20%;
@@ -1117,7 +1115,6 @@ img[src=""] {
   position: absolute;
   display: flex;
   border-radius: 2px;
-  cursor: pointer;
   top:15%;
   left:25%;
   width:50%;
@@ -1133,24 +1130,30 @@ img[src=""] {
   width:15%;
   height:10%;
 }
-#reset-escuadra{
+#reset-escuadra {
   position: absolute;
   display: flex;
-  top:71%;
-  left:25%;
-  width:15%;
-  height:10%;
+  top: 67%;
+  left: 16%;
+  width: 19%;
+  height: 10%;
 }
 #pliego {
   position: absolute;
   display: flex;
+  justify-content: center;
+  align-items: center;
   top: 10%;
   left: 50%;
   width: 45%;
   height: 80%;
   background-color:white;
+  color: black;
   transform-style: preserve-3d;
   transition: transform 0.5s ease;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 2px; 
 }
 #blur-interfaz-perfiles{
   position:absolute;
@@ -1450,17 +1453,18 @@ img[src=""] {
   justify-self: center;
 }
 #conte-butts-calculadora {
-  margin-left: 60%;
-  margin-bottom: 26%;
-  width: 16%;
-  height: 143%;
+  position: absolute;
+  margin-left: 52%;
+  top: 74.4%;
+  width: 12%;
+  height: 14%;
   background: #555;
   align-self: center;
   justify-self: center;
   background-image: url("./assets/salir aplicacion.png");
-  background-size: 87% 87%;
+  background-size: 86% 64%;
   background-repeat: no-repeat;
-  background-position: 9px 4px;
+  background-position: 9px 10px;
   cursor: pointer;
 }
 .digito{
@@ -1528,7 +1532,6 @@ img[src=""] {
   background-position:2px 2px;
   cursor: pointer;
 }
-
 .butts-calculadora{
   background-color: rgba(180,180,180,1);
   width: 100%;
@@ -3236,7 +3239,6 @@ width: 70%;
   cursor: pointer;
   border-radius: 9px;
   font-size: 0.8rem;
-
   background: linear-gradient(180deg, #1f6585, #134862);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(100, 190, 215, 0.4);
@@ -4503,12 +4505,10 @@ top: 44%;
   display: none;
   transition: left 0.6s ease, top 0.6s ease;
 }
-
 #contenedor-botonera.posicion-alta {
   transform: translate(87vw, 0vh);
   transition: transform 0.6s ease;
 }
-
 #contenedor-botonera > .nav-tab-btn > .nav-tab-icon {
   position: relative;
   display: flex;
@@ -4551,8 +4551,9 @@ top: 44%;
   top: 0;
   height: 100%;
   width: 3px;
-  background: red;
+  box-shadow: inset 4px 0 0 #5CE1F0, 0 0 12px rgba(63, 208, 224, 0.35);
 }
+
 .nav-tab-icon {
   font-size: 26px;
   line-height: 1;
@@ -5776,7 +5777,7 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: background 0.2s ease, box-shadow 0.25s, transform 0.15s ease;
 }
 .controller button:hover {
-  transform: translateY(-2px);
+  transform: scale(0.95);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 .controller button:active {
@@ -6320,14 +6321,14 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   position: absolute;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  top: 16vh;
+  top: 14vh;
   left: 14vw;
   width: 44vw;
-  height: 71vh;
+  height: 76vh;
   background: #0b1220;
   box-shadow: 0 0 28px rgba(59, 102, 217, 0.22);
   border: 0.5px solid rgba(100, 140, 255, 0.25);
-  border-radius: 12px;
+  border-radius: 20px;
   z-index: 2500;
   overflow: hidden;
   display: none;
@@ -6380,8 +6381,8 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
 .opcion-empleado {
   width: 100%;
   padding: 6px 10px;
-  border-radius: 8px;
-  border: 0.5px solid rgba(100, 140, 255, 0.35);
+  border-radius: 2px;
+  border: 0.5px solid black;
   background: rgba(255, 255, 255, 0.12);
 }
 .lista-propuestas {
@@ -6621,13 +6622,9 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   font-family: Arial, sans-serif;
   font-size: 14px;
 }
-#panel-colores {
-    top: 35vh !important;
-}
-#panel-kaizen {
-  left: 2vw;
-  top: 25vh !important;
-}
+#panel-listado { top: 15vh; }
+#panel-kaizen  { top: 25vh; }
+#panel-colores { top: 35vh; }
 #panel-colores .barra-kaizen {
   flex-wrap: wrap;
 }
@@ -6719,7 +6716,7 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 #btn-ver-colores:hover,
 #btn-ver-kaizen:hover,
-#btn-ver-listado:hover { background: #3b66d9; }
+#btn-ver-listado:hover { background: #3b66d9;transform: scale(0.95); }
 #colores-total,
 #listado-total-kaizen,
 #listado-total { margin: 10px 0 6px; color: rgb(0,207,227);font-size: 0.8em; display: none;}
@@ -6749,7 +6746,13 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   font-size: 0.7em;
   white-space: nowrap;  
 }
-#tabla-listado tbody tr:hover { background: #343a41; }
+#listado-colores li:hover,
+#tabla-listado-kaizen  tbody tr:hover,
+#tabla-listado tbody tr:hover {
+  background: #343a41;
+  color: rgb(0,207,227);
+}
+
 #contenedor-tabla { display: none; }
 #buscar-kaizen,
 #buscar-color,
@@ -11294,7 +11297,7 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   margin-top: -20vh;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
-  opacity: 0;
+  /* opacity: 0; */
   pointer-events: none;
   transition: opacity 0.3s ease;
   z-index: 10000;
@@ -11317,7 +11320,6 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transform: translate(-50%, calc(-100% - 60px));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 #alerta-fondo.visible #alerta {
   transform: translate(-50%, calc(var(--desp, 50vh) - 50%));
 }
@@ -11326,6 +11328,7 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   padding: 18px 24px;
   color: #555;
   font-size: 1.1rem;
+  text-align: center;
 }
 .alerta-pie {
   display: flex;
