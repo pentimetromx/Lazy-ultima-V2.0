@@ -78,7 +78,6 @@ const padreNuevaInterfaz = document.querySelector('#padre-rrhh-marco')
 const botonesPerfilColor = document.querySelectorAll('.butt-perfiles')
 const buscadorLista = document.getElementById('buscar-color-lista');
 const botoneraFlotante = document.getElementById('contenedor-botonera');
-
 let padreImgsDistribuidor = document.getElementById("contene-images")  
 let contImgsEntintador = document.getElementById("images-entintador")
 let positionDisplayIII = document.getElementById('positionDisplay_3')
@@ -104,13 +103,11 @@ const padreDos = document.getElementById('contenedor_padre_2')
 const padreTres = document.getElementById('contenedor_padre_3') 
 let cortinaBloqueo = document.querySelector('#cortina-bloqueo')
 let cortinaKaizen = document.querySelector('#overlay-kaizen')
-
 const botonesFicha = document.querySelectorAll('.fichas-butts')
 let contibotsDistriVI = document.getElementById('contenedor-8')
 let contiVidSmed = document.getElementById('conti-video-smed')
 let contImageneSmed = document.getElementById('imgsIsopropil') 
 let buttRepuestI = document.getElementById('butt-repuestos-I')
-/* let linkMaster = document.getElementById('link-master') */
 let linkAuxiliarMaster = document.getElementById('links-aux-master')
 let documentoActivador = document.querySelector("#input-documento")
 let conteBancada = document.getElementById('bancada-torre-II')
@@ -306,7 +303,6 @@ const elementoPadre = document.getElementById('cont-titulo');
 const listaFotos = document.getElementById('listaFotos');
 const bloqueador = document.querySelector('.bloqueador')
 const pantallaKaizen = document.querySelector('#pantalla-kaizen')
-/*********************************************************************************** */
 class Empleado {
   constructor(nombre, documento, area, cargo, equipo, fecha, imagen,identificados, corregidos, tipoA, tipoB,kaizen, adas, adt, lup) {
     this.nombre = nombre;
@@ -538,7 +534,6 @@ const ICONOGRAFIA = {
   tinta:    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wifi-pen preview-icon"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M5 12.859a10 10 0 0 1 10.5-2.222"/><path d="M8.5 16.429a5 5 0 0 1 3-1.406"/></svg>',
   trinquete: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-margin-horizontal preview-icon"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M21 3v18"/><path d="M3 3v18"/></svg>',
 };
-/*********************************************************************************** */
 idsArray.push("cont-titulo") 
 idsArrayEliminados.push('cont-titulo')
 const IDSARRAYCICODELIA = ['first_half','cortina','second_half','nicho_spans','wall_street_II','equalizer','padre','patern']
@@ -1141,13 +1136,15 @@ document.addEventListener("DOMContentLoaded", () => {
     let interfazPerfiles = document.getElementById('perfiles-entintado')
     interfazPerfiles.classList.remove('move-perfiles-entintado')
     desactivarClick(['.butt-perfiles', '.cabeza', '.mod-tinta']); 
-    let elementosExcluidos = ['simulador','interfaz-perfiles','perfiles-entintado','boton-perfiles','boton-reseteo','spn-blur-1','spn-blur-2','spn-blur-3','spn-blur-4','spn-blur-5','spn-blur-6','spn-blur-7','spn-blur-8']
+    let elementosExcluidos = ['simulador','interfaz-perfiles','perfiles-entintado','boton-perfiles','boton-reseteo','spn-blur-1','spn-blur-2','spn-blur-3','spn-blur-4','spn-blur-5','spn-blur-6','spn-blur-7','spn-blur-8','job-files','unit-job-track']
     for (let i = 0; i < allContenedores.length; i++) {
       let elemento = document.getElementById(allContenedores[i])  
       if (elemento) {
         elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none'  
       }
     }
+     conteJobTrack.classList.remove('move-job-track');
+     conteJobTrack.classList.add('move-job-trackII');
     const elementos = document.querySelectorAll('.div-gral, .div-agua');
     elementos.forEach(elemento => {
       elemento.style.color = 'transparent'
@@ -1564,7 +1561,6 @@ function changeButtonStyles(elementId, imgCont) {
     'bateria-entintado-II': () => {
       baseMostrar(['buscador','search-form','contenedor-7','links-inicialesI','links-iniciales','video-entintado','videoElement1-II','bateria-entintado-II']);
       reproducirVideo('videoElement1-II');
-      /* document.querySelectorAll('.boton-f').forEach((btn,i)=> setTimeout(() => btn.style.display='flex', i*10)); */
       if (screenWidth < 500) {
         ejecutarVideoConOcultamiento('videoElement1-II');
         contibotsDistri.classList.remove('move-up');

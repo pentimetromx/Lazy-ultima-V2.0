@@ -62,7 +62,6 @@ let navActiveItem = null; // índice global en configIndex
 const navTabsStrip      = document.getElementById('navTabsStrip');
 const navCatTitle       = document.getElementById('navCatTitle');
 const navSecondaryItems = document.getElementById('navSecondaryItems');
-
 function buildGlobalIndex() {
   const idx = [];
   NAV_CATEGORIES.forEach(cat => cat.items.forEach(item => idx.push(item)));
@@ -90,7 +89,6 @@ document.querySelectorAll('.btn-torre').forEach(btn => {
     btn.classList.add('activo');
   });
 });
-
 function alternarImagenes() {
   const imgUno = document.getElementById("image-uno");
   const imgDos = document.getElementById("image-tres");
@@ -1727,7 +1725,6 @@ function ingresoEmpleadoMA(idElement){
     console.log(idsArray);
   }  
 }
-/*********************************************************************************************************************************************** */
 const soloNumerosInputs = [
   document.getElementById('numDoc1'),          
   document.getElementById('numDoc1-ma'),
@@ -1830,7 +1827,6 @@ function permitirSoloNumeros(e) {
 soloNumerosInputs.forEach(input => {
   if (input) input.addEventListener('focusin', permitirSoloNumeros);
 });
-/*********************************************************************************************************************************************** */
 const simuladorGraf = document.getElementById('simulador');
 const restablecerEstilos = el => {
   const nodo = typeof el === 'string'
@@ -1914,7 +1910,6 @@ inputsColorGeneral.forEach(input => {
     e.target.value = soloNumeros(e.target.value);
     const arriba = calculadora.classList.contains('move-calculadora-up');
     const abajo = calculadora.classList.contains('move-calculadora-down');
-
     if (!esDesktop && !abriendoCalc && (!arriba || abajo)) {
       abriendoCalc = true;
       ubicaCalculadoraSegunContexto();
@@ -2122,7 +2117,6 @@ listaFotos.addEventListener('mouseleave', () => {
   document.querySelector('.almacen-fotos').classList.add('oculto')
   blurOverlay.style.display='none'
 });
-/**************************************************************************************************************** */ 
 document.querySelector('#borrarBoton').addEventListener('click', () =>{
     elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','padre-rrhh-marco','rr-hh']  
     for (let i = 0; i < allContenedores.length; i++) { 
@@ -2143,7 +2137,6 @@ document.querySelector('#borrarBoton').addEventListener('click', () =>{
   }, 300);
 })
 const wrapper = document.querySelector('#calculadora');
-/******************************************************************************************************************** */
 const contenedoresLineas = document.querySelectorAll('#contenedor-indicador');
 function waitUntilFull(contenedor, blockout, anchoTotal, timeout = 2000) {
   // Espera hasta que blockout.offsetWidth sea ~ anchoTotal (tolerancia 1px)
@@ -2380,7 +2373,6 @@ function   cargarEmpleadoMA() {
 document.querySelector('#lbl-ingreso-ma').addEventListener('click', infoEmpleadoPorSector('mantAutonomo'));
 document.querySelector('#lbl-ingreso').addEventListener('click', infoEmpleadoPorSector('recursoHumano'));
 function infoEmpleadoPorSector(infoSector) {
-
   return function () {
     switch (infoSector) {
       case 'mantAutonomo': {
@@ -3022,7 +3014,6 @@ function decisionesEstrategicas(){
   }
   activarPantallaCompleta()
 }
-/******************************************************************************************************************************************************* */
 //CONTROLA DESAPARICION NO DESEADA DE LISTAS DESPLEGABLES                            
 const listaIzquierda = document.querySelectorAll('#linkListI li');
 const subListaRRHH = document.querySelectorAll('#links-auxiliar li')
@@ -3058,7 +3049,6 @@ linksAuxiliar.addEventListener('mouseleave', (e) => {
     linksAuxiliar.style.display = 'none';
   }, 350);
 });
-/******************************************************************************************************************************************************* */
 const listaDerecha = document.querySelectorAll('#linkList > li');
 const listarDos = document.querySelectorAll('#links-color > li');
 const linksRegistro = document.getElementById('links-registro');
@@ -3294,7 +3284,6 @@ function mostrarMaster(elementId){
   if(!esDesktop) documentoActivador.readOnly = true;
   setTimeout(() => {
     document.querySelector('#carta-exterior > .ident-empleado > input').value=''    
-    /* document.querySelector('#carta-exterior > .ident-empleado > input').focus() */   
   }, 500);
   if (!idsArray.includes(elementId)) {
     idsArray.push(elementId);
@@ -3315,8 +3304,9 @@ documentoActivador.addEventListener('click',()=>{
 const mostrarRegistro = document.querySelector('#links-registro > li:nth-child(2)')
 mostrarRegistro.addEventListener('click', () =>{
   mostrarElementos(['butts-simulador','simulador','search-form','buscador','links-inicialesI','links-iniciales'])
+  mostrarBotonesEscalonados("#butts-simulador", ".section", 150, "grid")
 })
-//*********************************************************************************************************************** */
+/
 function aplicarColoresInputs() {
   document.querySelectorAll('select[data-colorable]').forEach(select => {
     if (select.value === '') {
@@ -3390,7 +3380,6 @@ function obtenerEstadoLeds() {
   });
   return estado;
 }
-//*********************************************************************************************************************** */
 const estadoIndicadores = {};
 function actualizarEstadoIndicadores() {
   INDICADORES.forEach((id) => {
@@ -3436,7 +3425,6 @@ function aplicarNormalizacionDeColores() {
     }
   });
 }
-//*********************************************************************************************************************** */
 const MOVE_CLASSES = [
   'move-kaizen',
   'move-kaizen-1',
@@ -3501,7 +3489,6 @@ imgsKaizen.addEventListener('click', (e) => {
     restablecerClick(['.cell']);  
   }, 2500);
 });
-//*********************************************************************************************************************** */
 function aplicarEstilo(elemento, estilos) {
   if (!elemento) return;
   Object.assign(elemento.style, {
@@ -3621,7 +3608,6 @@ function avanzarFoco() {
     const siguienteInput = document.getElementById(ordenInputsRGB[indiceFoco]);
     if (!siguienteInput) return; // ← protección obligatoria
     siguienteInput.focus();
-    /* siguienteInput.value=0 */
     parpadearElemento(siguienteInput.id,150,2500);
   } 
   if (formularioNuevoIngreso.style.display === 'block') {
@@ -3985,7 +3971,6 @@ document.addEventListener('blur', (e) => {
   if (!e.target.matches('.panel-color > input')) return;
   normalizarInput(e.target);
 }, true);
-/* ***************************************************************************************************************************************** */
 //Bloque para aplicar clase que agranda imagen en primer click , segundo click normaliza tamaño
 function activarGrid(grid){
   grid.addEventListener('click', (e)=>{
@@ -4008,7 +3993,6 @@ activarGrid(document.getElementById('grilla-teñido-hijo'));
 activarGrid(document.getElementById('grilla-entintado'));
 activarGrid(document.getElementById('grilla-corta-entintado')); 
 activarGrid(document.getElementById('grilla-frena'));
-/* ***************************************************************************************************************************************** */
 let activeInput = null;
 // ── Fuera de mostrarListaClientes, solo una vez ──────────────
 listaClientes.addEventListener('pointerdown', (e) => {
@@ -4151,7 +4135,6 @@ function configurarInput(input) {
       break;
   }
 }
-/* ***************************************************************************************************************************************** */
 document.querySelector('#registro-baja').addEventListener('click', () => {
   const inputsIngresoEmpl = formularioNuevoIngreso.querySelectorAll('input, select');
   const existeVacio = [...inputsIngresoEmpl].some(input => input.value.trim() === '');
@@ -4283,7 +4266,6 @@ function mostrarInterfazIngreso(elementId){
     console.log(idsArray);
   }   
 }
-/* **********************************************************************************************************************/
 function bloquearEdicion(){
   bloqueador.style.display='flex'
 }
@@ -4466,7 +4448,6 @@ function cargarFichaTecnica(kaizen) {
   if (selectImagenKaizen) {
     selectImagenKaizen.value = kaizen.imagen || '';
   }
-  /* setSelectValue('documento-kaizen', kaizen.documento); */
   setSelectValue('lider', kaizen.lider);
   setSelectValue('empleado', kaizen.empleado);
   setSelectValue('participante1', kaizen.participante1);
@@ -4557,7 +4538,6 @@ btnVolverKaizen.addEventListener('click',()=>{
   }
   desaparecerElemento('kaizen-buscador');
 })
-/******************************************************************************************************************************************* */
 function scrollToTopById(id) {
   const element = document.getElementById(id);
   if (!element) return;
@@ -4569,7 +4549,6 @@ document.querySelector('#btn-abandonar').addEventListener('click', () => {
   cortina.classList.remove('overlayBaja')
   cortina.style.display='none'
 });
-
 //BOTON ROJO DAR DE BAJA
 document.querySelector('#btn-confirmar-baja').addEventListener('click', () => {
   let valor = documentoEmplEliminar.value
@@ -4581,7 +4560,6 @@ document.querySelector('#btn-confirmar-baja').addEventListener('click', () => {
   }
   saltarAlerta('Esta accion elimina definitivamente el empleado en BD','confirmaBaja')
 });
-
 // BOTON MOSTRAR EN INTERFAZ BONITA
 document.querySelector("#btn-mostrar-baja").addEventListener('click', () => {
   traerEmpleadoaEliminar()
@@ -4832,7 +4810,6 @@ const accionesAceptar = {
   },  
   baja: () => {
     documentoEmplEliminar.focus()
-    document.querySelector('#padre-evento').style.display='none'
   },
   docuMaster: () => {
     document.querySelector('#carta-exterior > .ident-empleado > input').focus()   
@@ -4873,7 +4850,6 @@ const accionesAceptar = {
       console.log('Registro actualizado:', actuales);
       saltarAlerta('Empleado eliminado en BD', 'baja') 
     }, 1000);
-    
   },   
 };
 const accionesCancelar = {
@@ -4935,34 +4911,24 @@ const SIN_CANCELAR = new Set([
   'exitoRegistro', 'fichaTecnica', 'listadoClientes', 'baja', 'eliminarEmpl',
   'docuMaster', 'perfilDeColor', 'fichasTecnicas', 'perfilesColor','colorNuevo','busqueda'
 ]);
-
 function saltarAlerta(texto, padre) {
   const modal = document.querySelector('#alerta-fondo');
   const mensaje = document.querySelector('#alerta-texto');
   const aceptar = document.querySelector('#aceptar-evento');
   const cancelar = document.querySelector('#denegar-evento');
-  const el = document.querySelector('#padre-evento > div');
-
-  if (el) el.removeAttribute('style');
-  mostrarElemento('#padre-evento');
-  //mostrarElemento('.contenido-alerta');
-
   cancelar.style.display = '';
   aceptar.style.color = '';
   cancelar.style.color = '';
   modal.style.backgroundColor = '';
-
   // Limpia handlers anteriores
   aceptar.onmouseenter =
   aceptar.onmouseleave =
   cancelar.onmouseenter =
   cancelar.onmouseleave = null;
-
   // Restablece el texto (por si la alerta anterior quedó en rojo)
   mensaje.textContent = texto;
   mensaje.style.color = '';
   mensaje.style.fontWeight = '';
-
   // Hover del botón Aceptar: resalta el texto y lo restaura al salir
   aceptar.onmouseenter = () => {
     if(alertaGlobal === 'confirmaBaja' || alertaGlobal === 'reseteo' ){
@@ -4975,26 +4941,15 @@ function saltarAlerta(texto, padre) {
     mensaje.style.color = '';
     mensaje.style.fontWeight = '';
   };
-
   modal.style.display = 'flex';
   alertaGlobal = padre;
   const desplazamiento = desplazamientoAlerta[padre] ?? desplazamientoAlerta.default;
   aceptar.focus();
-
   modal.classList.toggle('reseteo', alertaGlobal === 'reseteo');
-
   if (SIN_CANCELAR.has(alertaGlobal)) cancelar.style.display = 'none';
-
   if (alertaGlobal === 'fichasTecnicas') {
     alternarColor(btnAdministrador, '', 10000);
   }
-
-  if (alertaGlobal === 'perfilesColor') {
-    const caja = document.querySelector('#padre-evento > div');
-    caja.style.left = '32%';
-    caja.style.marginTop = '0%';
-  }
-
   const cerrar = () => {
     accionesCancelar[padre]?.();
     aceptar.onclick = null;
@@ -5003,10 +4958,7 @@ function saltarAlerta(texto, padre) {
     aceptar.onmouseleave = null;
     alertaFondo.classList.remove('visible');
     modal.style.display = 'none';     
-    //ocultarElemento('.contenido-alerta');
-    ocultarElemento('#padre-evento');
   };
-
   aceptar.onclick = () => {
     const resultado = accionesAceptar[padre]?.();
     if (resultado?.siguienteAlerta) {
@@ -5017,10 +4969,8 @@ function saltarAlerta(texto, padre) {
     cerrar();
   };
   cancelar.onclick = cerrar;
-
   mostrarAlerta('', desplazamiento);
 }
-
 function limpiarFormulario() {
   const inputs = [
     'numDoc', 'numDoc1', 'numDoc2', 
@@ -5066,10 +5016,7 @@ document.querySelector('#borrarBoton2').addEventListener('click', () => {
     documentoEmplEliminar.setAttribute('inputmode', 'none');
     documentoEmplEliminar.setAttribute('readonly', true);
   }  
-
-  
 });
-
 documentoEmplEliminar.addEventListener('touchstart', (e) => {
   e.preventDefault();
   calculadoraSimulador = true;
@@ -5226,7 +5173,6 @@ inputsMA.forEach(el => {
     }
   }); */  
 });
-
 document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',()=>{
   activarPantallaCompleta()
   var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI']; 
@@ -5247,7 +5193,6 @@ document.querySelector("#linkList > li:nth-child(8)").addEventListener('click',(
   }, 300);
   botoneraFlotante.classList.remove('posicion-alta')    
 })
-
 let panelAbierto = false;
 document.querySelector("#contenedor-global .but-job").addEventListener('click', () => {
     const hayMesActivo = document.getElementById('titulo-mes').textContent.trim() !== '';
@@ -5293,7 +5238,6 @@ document.querySelector("#contenedor-global .but-job").addEventListener('click', 
   panelAbierto = true;
 });
 cortinaKaizen.addEventListener('click',()=>{
-  /* if(fichasTecnicas.style.zIndex === '2110')return */
   if(!buscadorAbierto){
     console.log(buscadorAbierto)
     saltarAlerta('Ejecutar como administrador','fichasTecnicas')
@@ -5554,15 +5498,19 @@ interfazToggle.addEventListener('click', () => {
 const buscadorBD = document.getElementById('buscar-nombre');
 buscadorBD.addEventListener('focusin', () => { if (!esDesktop) showKeyboard(-15); });
 buscadorBD.addEventListener('blur',    () => { if (!esDesktop) hideKeyboard(); });
-
+['#buscar-nombre', '#buscar-kaizen', '#buscar-color'].forEach(selector => {
+  const campo = document.querySelector(selector);
+  if (!campo) return;
+  campo.addEventListener('input', () => {
+    // conserva solo letras (con tildes y ñ) y espacios
+    campo.value = campo.value.replace(/[^\p{L}\s]/gu, '');
+  });
+});
 let zActual = 10;
 function traerAlFrente(panel) {
   zActual += 1;
   panel.style.zIndex = zActual;
 }
-
-
-
 const PANELES_CFG = [
   {
     panel: '#panel-listado', boton: '#btn-ver-listado', texto: 'Registro empleados',
@@ -5594,9 +5542,6 @@ function restablecerPaneles() {
   });
   hideKeyboard();
 }
-
-
-
 linkMaster.addEventListener('mouseenter', () => {
   linkAuxiliarMaster.style.display = 'block';
 });
@@ -6029,14 +5974,12 @@ buscadorDetalles.addEventListener('focusin', () => {
       buscadorLista.value = '';
       filtrar();
       hideKeyboard(9)
-      /* listaColores.style.display='none' */
     }
   });
 })();
 buscadorLista.addEventListener('focusin',() =>{
   if(!esDesktop) showKeyboard(-5)
 });
-
 function cerrarListaColores() {
   if (document.activeElement === buscadorLista) return;
   if (inputBuscar && inputBuscar.style.display !== 'none' && document.activeElement === inputBuscar) return;
@@ -6135,10 +6078,8 @@ crearOpcionesNumericas('numDoc4-ma');
 crearOpcionesNumericas('numDoc7-ma');
 crearOpcionesNumericas('numDoc6-ma');
 crearOpcionesNumericas('numDoc8-ma');
-
 const alertaFondo = document.getElementById('alerta-fondo');
 const alertaTexto = document.getElementById('mensaje-alerta');
-
 function mostrarAlerta(mensaje, desplazamiento = '50vh') {
   if (mensaje) alertaTexto.textContent = mensaje;
   document.getElementById('alerta').style.setProperty('--desp', desplazamiento);
@@ -6148,7 +6089,6 @@ function cerrarAlerta() {
   alertaFondo.classList.remove('visible');    // vuelve a salir por arriba
 }
 document.getElementById('aceptar-evento').addEventListener('click', cerrarAlerta)
-
 let parpadeoId = null;
 let finId = null;
 let elementos = [];
@@ -6159,13 +6099,11 @@ function resaltar(selector, {
   filtro = el => el.value.trim() === ''
 } = {}) {
   if (parpadeoId) return;
-
   elementos = [...document.querySelectorAll(selector)].filter(filtro);
   elementos.forEach(el => {
     el.dataset.colorOriginal = el.style.backgroundColor;
     el.style.transition = 'none';
   });
-
   let encendido = false;
   parpadeoId = setInterval(() => {
     encendido = !encendido;
@@ -6173,33 +6111,41 @@ function resaltar(selector, {
       el.style.backgroundColor = encendido ? color : el.dataset.colorOriginal;
     });
   }, intervalo);
-
   finId = setTimeout(restablecer, duracion);
 }
 function restablecer() {
   clearInterval(parpadeoId);
   clearTimeout(finId);
   parpadeoId = null;
-
   elementos.forEach(el => {
     el.style.backgroundColor = el.dataset.colorOriginal;
     delete el.dataset.colorOriginal;
   });
   elementos = [];
 }
-
 const alerta = document.querySelector('#alerta');
 const texto = document.querySelector('#alerta-texto');
-
 alerta.addEventListener('mouseleave', () => {
   texto.style.color = '';
   texto.style.fontWeight = '';
   texto.style.fontSize = '';
   alerta.style.width=''  
 });
+function mostrarBotonesEscalonados(contenedor, botones, retraso = 100, display = 'flex') {
+  if (typeof contenedor === 'string') contenedor = document.querySelector(contenedor);
+  if (typeof botones === 'string') botones = contenedor.querySelectorAll(botones);
+  if (!contenedor || !botones) return;
 
-/* ************************************************************************************************************************* */
+  botones.forEach(b => {
+    b.classList.remove('visible');
+    b.removeAttribute('style');
+  });
+  contenedor.style.display = display;   // ← ahora usa el parámetro
 
+  botones.forEach((boton, i) => {
+    setTimeout(() => boton.classList.add('visible'), retraso * (i + 1));
+  });
+}
 document.querySelector("#borrarBoton3").addEventListener('click', (e)=>{
   activarPantallaCompleta()
    var elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera']; 
@@ -6243,37 +6189,29 @@ document.querySelector('#borrarasBoton').addEventListener('click', ()=>{
   }
   container1.style.display = 'grid'
 })
-
 document.addEventListener('DOMContentLoaded', () => {
   let corrediza = false;      // true mientras se está moviendo
   let aLaDerecha = false;     // true cuando quedó detenido a la derecha
-
   const menu = document.querySelector('#formulario-cuenta');
   const el = document.getElementById('grupo-sheeter');
-
   if (!menu || !el) {
     console.error('menu:', menu, 'el:', el);
     return;
   }
-
   const IZQUIERDA = 5;
   const DERECHA = 20.6;
-
   function mover(destino, paso = 1.5) {
     if (corrediza) return;
     corrediza = true;
-
     let left = (parseFloat(getComputedStyle(el).left) / window.innerWidth) * 100;
     if (isNaN(left)) left = IZQUIERDA;
     const direccion = destino > left ? 1 : -1;
-
     function animar() {
       left += paso * direccion;
       if ((direccion === 1 && left >= destino) || (direccion === -1 && left <= destino)) {
         left = destino;
       }
       el.style.left = left + 'vw';
-
       if (left !== destino) {
         requestAnimationFrame(animar);
       } else {
@@ -6283,10 +6221,8 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('corrediza  :', corrediza)
       }
     }
-
     requestAnimationFrame(animar);
   }
-
   // salir del menú: el elemento va a la derecha
   menu.addEventListener('mouseleave', (e) => {
   const rect = menu.getBoundingClientRect();
@@ -6294,18 +6230,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!aLaDerecha) mover(IZQUIERDA);
     }
   });
-
   // entrar al menú: el elemento va a la izquierda
   menu.addEventListener('mouseenter', () => {
     if (!aLaDerecha) mover(DERECHA);
   });
-
   // entrar al elemento móvil, ya detenido a la derecha: regresa a la izquierda
   el.addEventListener('mouseenter', () => {
     console.log(aLaDerecha , corrediza);
     if (aLaDerecha && !corrediza) mover(IZQUIERDA);
   });
-
   function renderSidebar() {
     const cat = NAV_CATEGORIES[navActiveCat];
     navCatTitle.textContent = cat.label.toUpperCase();
@@ -6348,7 +6281,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navSecondaryItems.appendChild(btn);
     });
   }  
-
   function renderTabs() {
     navTabsStrip.innerHTML = '';
     NAV_CATEGORIES.forEach((cat, i) => {
@@ -6370,11 +6302,9 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => btn.classList.add('visible'), i * 100);
     });
   }
-
   const ICONOS = {
      torre: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M21 3v18"/><path d="M3 3v18"/></svg>',
   };  
-
   const TORRES = [
     { label: 'Torre 1', icon: ICONOS.torre },
     { label: 'Torre 2', icon: ICONOS.torre },
@@ -6382,30 +6312,24 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Torre 4', icon: ICONOS.torre },
     { label: 'Torre 5', icon: ICONOS.torre },
   ];
-
   function renderBotonera() {
     const cont = document.getElementById('contenedor-botonera');
     cont.innerHTML = '';
-
     TORRES.forEach((t, i) => {
       const btn = document.createElement('button');
       btn.className = 'nav-tab-btn secuenciales';
       btn.innerHTML = `
         <span class="nav-tab-icon">${t.icon}</span>
         <span class="nav-tab-label">${t.label}</span>`;
-
       btn.addEventListener('click', () => {
         cont.querySelectorAll('.nav-tab-btn').forEach((b, j) => {
           b.classList.toggle('activo', j === i);
-          /* b.style.color='orange' */
         });
-
         if (i === 0) {
           desactivarClicsPorUnTiempo(1000);
           const nav = document.getElementById('formulario-cuenta');
           const estaVisible = nav.style.display === 'flex';
           const elementosExcluidos = ['buscador','search-form','links-iniciales','links-inicialesI','contenedor-botonera','grupo-sheeter'];
-
           for (let k = 0; k < allContenedores.length; k++) {
             const elemento = document.getElementById(allContenedores[k]);
             if (elemento) {
@@ -6420,7 +6344,6 @@ document.addEventListener('DOMContentLoaded', () => {
           botoneraFlotante.classList.add('posicion-alta');    // ahora sí se desplaza          
         }
       });
-
       cont.appendChild(btn);
       setTimeout(() => btn.classList.add('visible'), i * 100);
     });

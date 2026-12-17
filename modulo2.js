@@ -143,8 +143,7 @@ function deslizaContenedor(identificador, idButton) {
     case 'conti-boton-kaizen':
       setDisplay(['buscador', 'search-form', 'links-inicialesI', 'links-iniciales', 'conteneMantaut', 'conti-boton']);
       activarLayout();
-      hideButtonsKaizenRetraso();
-      showButtonsKaizenRetraso()
+      mostrarBotonesEscalonados('#conti-boton-kaizen', '.butt-mautonomo-kaizen', 150);
       actualizarIdsArray(identificador);
       break;
     default:
@@ -569,7 +568,6 @@ function updateCarlosII() {
   chart12II.data.datasets[0].data = nuevosDatosV
   chart12II.update()  
 }
-/******************************************************************************************************************************************************** */
 let dinamicaActiva = false;
 let timeoutsDinamica = [];
 function updateDinamico() {
@@ -651,7 +649,6 @@ function detenerDinamica() {
   timeoutsDinamica.length = 0;
   restablecerClick(['.desactivar']);
 }
-/******************************************************************************************************************************************************** */
 function actualizarDatosII() {
   if (intervaloActualizarII) {
     clearInterval(intervaloActualizarII);
@@ -779,6 +776,19 @@ function ocultarIndicaciones(idIndicador) {
   linkListI.style.display = "none";  
   linkList.style.display = "none";
 }
+function mostrarBotonesPlanos() {
+  const contenedor = document.getElementById('conti-boton-planos');
+  const botones = contenedor.querySelectorAll('.butt-mautonomo-planos');
+  // reinicia: quita clases y estilos en línea
+  botones.forEach(b => {
+    b.classList.remove('visible');
+    b.removeAttribute('style');
+  });
+  contenedor.style.display = 'flex';
+  botones.forEach((boton, i) => {
+    setTimeout(() => boton.classList.add('visible'), 100 * (i + 1));
+  });
+}
 function rodillosKaizen(idButton,vidElem) {
   let buttsTerceros = document.getElementsByClassName('butt-mautonomo-planos') 
   let casoEstudio = document.getElementById('casos-kaizen')
@@ -850,9 +860,11 @@ function rodillosKaizen(idButton,vidElem) {
     case 'btn12':
       let miBot = document.getElementById('btn12')
       let videoKaizen = document.getElementById('vidElem')
-      let contBotKaizen = document.getElementById('conti-boton-kaizen')            
+      let contBotKaizen = document.getElementById('conti-boton-kaizen')
+      let contBotPlanos = document.getElementById('conti-boton-planos')            
       contadorClicks++;
       console.log(contadorClicks)
+       mostrarBotonesPlanos()
       if (contadorClicks === 1) {
         miBot.innerText = 'ANTES';
         miBot.style.backgroundColor = 'red' 
@@ -864,7 +876,7 @@ function rodillosKaizen(idButton,vidElem) {
             elemento.style.display = elementosExcluidos.includes(allContenedores[i]) ? 'flex' : 'none'
           }
         } 
-          aparecerElemento("toyota-kaizen-antes", "flex")
+        aparecerElemento("toyota-kaizen-antes", "flex")
         container1.style.display='grid'
         contiButtRepuest.style.display='flex'
       } else if (contadorClicks === 2) {
@@ -902,7 +914,9 @@ function rodillosKaizen(idButton,vidElem) {
           contadorClicks = 0;
           if (screenWidth < 500){
             contBotKaizen.removeAttribute('style')
+            contBotPlanos.removeAttribute('style')
             document.getElementById('conti-boton-kaizen').style.display='flex'
+            document.getElementById('conti-boton-planos').style.display='flex'
           }
         }
         /* for (let i = 0; i < buttsTerceros.length; i++) {
@@ -948,7 +962,6 @@ function rodillosKaizen(idButton,vidElem) {
         imagen.classList.remove('ampliada');
         imagen.style.display = '';
       });
-         
     break;  
     case 'btn14':
       elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','materiales-kaizen','conteneMantaut','conti-boton-kaizen','conti-boton-planos']  
@@ -1080,47 +1093,6 @@ function mostrarBotonConRetardo(index) {
         mostrarBotonConRetardo(index + 1)
     }, 350)
   }
-}
-function showButtonsKaizenRetraso() {
-  let contiButtsKaizen = document.getElementById('conti-boton-kaizen')
-  contiButtsKaizen.style.display = 'flex'
-  function mostrarConRetraso(i) {
-    if (i < arrayButtsKaizen.length) {
-      let botonId = arrayButtsKaizen[i]
-      let boton = document.getElementById(botonId)
-      if (boton) {
-        boton.style.display = 'inline-block'
-        boton.color = ''
-        boton.style.backgroundColor = ''
-        setTimeout(function() {
-          mostrarConRetraso(i + 1)
-        }, 150) // 150 milisegundos de retraso entre botones
-      }
-    }
-  }
-  mostrarConRetraso(0) // Comienza desde el primer botón
-}
-function hideButtonsKaizenRetraso() {
-  let contiButtsKaizen = document.getElementById('conti-boton-kaizen')
-  contiButtsKaizen.style.display = 'flex'
-  function mostrarConRetraso(i) {
-    if (i < arrayButtsKaizen.length) {
-      let botonId = arrayButtsKaizen[i]
-      let boton = document.getElementById(botonId)
-      if (boton) {
-        boton.style.display = 'none'
-        boton.style.color = ''
-        boton.style.backgroundColor = ''
-          if(boton.id === 'btn12'){
-            boton.textContent = 'IMPLEMENTADOS';        
-          }
-        setTimeout(function() {
-          mostrarConRetraso(i + 1)
-        }, 17) 
-      }
-    }
-  }
-  mostrarConRetraso(0) // Comienza desde el primer botón
 }
 function showButtonsPlanosRetraso() {
   let contiButtsPlanos = document.getElementById('conti-boton-planos')
@@ -2112,6 +2084,7 @@ searchInput.addEventListener('click' , () =>{
 searchForm.addEventListener('submit', function (e) {
   e.preventDefault()
   const searchTerm = searchInput.value.toLowerCase()
+  activarPantallaCompleta()
   // ... Tu código de manejo de búsqueda actual ...
   switch (searchTerm) {
     case 'autonomo':
@@ -2196,8 +2169,22 @@ searchForm.addEventListener('submit', function (e) {
       resultadosMA() 
       container1.style.display = 'flex'           
     break;
+    case 'color':
+      abrirDensitometria('densitometria')
+    break
+    case 'simulador':
+      document.querySelector('#calculadora').style.display='none'
+      restablecerClick(['.butt-perfiles']);
+      iniciarAnimaciones();
+      if (!idsArray.includes('simulador')) {
+        idsArray.push('simulador');
+        console.log(idsArray);
+      }      
+    break
+    case 'kaizen' :
+      deslizaContenedor('conti-boton-kaizen','kaizen')
+    break
     default:
-      /* alert("No se encontró ninguna coincidencia para la búsqueda: " + searchTerm) */  
       saltarAlerta('No se encontró ninguna coincidencia para la búsqueda', 'busqueda')
     break;
   }

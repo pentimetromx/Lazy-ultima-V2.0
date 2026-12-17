@@ -230,14 +230,12 @@ function muestraHumedad(){
   pict[i].style.display = 'block'
   }
 }
-
 async function applyImageEffects(selector) {
   const imageElements = document.querySelectorAll(selector);
   if (imageElements.length === 0) {
     console.warn('No images found for selector:', selector);
     return;
   }
-
   // 1. Reset instantáneo, sin transición
   imageElements.forEach((img, index) => {
     img.style.transition = 'none';
@@ -245,23 +243,18 @@ async function applyImageEffects(selector) {
     img.style.zIndex = imageElements.length - index;
     img.style.transform = 'translateY(0)';
   });
-
   // 2. Forzar al navegador a aplicar el reset antes de continuar
   void imageElements[0].offsetHeight;
-
   // 3. Activar la transición
   imageElements.forEach(img => {
     img.style.transition = 'transform 0.7s';
   });
-
   // 4. Animar en cascada
   for (let i = 1; i < imageElements.length; i++) {
     await delay(100);
     imageElements[i].style.transform = `translateY(${i * 110}%)`;
   }
 }
-
-
 // Helper para delay
 function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -3318,7 +3311,6 @@ function LubricaDesbobinador(idButt) {
   var arrayLabels = ['labl1', 'labl2', 'labl3']
   var contFreno = document.getElementById('freno')
   var arrayIdButtsCheck = ['lub-diario', 'lub-semanal', 'lub-mensual']   
-
   for (var i = 0; i < arrayIdButtsCheck.length; i++) {
     var button = arrayIdButtsCheck[i]
     if (button) {
@@ -3330,7 +3322,6 @@ function LubricaDesbobinador(idButt) {
       document.getElementById(label).style.color = '#22b8cf'
     }
   }) 
-
   switch (idButt) {
     case 'btn1':
       var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','pantalla-inicial','desbobinadorId','lubricacion','conti-boton-desb']  
@@ -4134,7 +4125,6 @@ function lubricaDiario(butId,labelId){
         if (elemento) {
           elemento.style.display ='grid'
         }
-
       }
       document.getElementById('frec-lubrica').style.display ='flex'  
       manejarTransicion('child-move', 'lubricantes', 'marco-lubricantes',1200);
@@ -4664,7 +4654,9 @@ document.getElementById('titleContainerI').addEventListener(eventoEntradaI, () =
     padreLinks.style.display = 'block';
     linkListI.style.display = 'block';
     padre.style.display = 'block';
-  }
+/*     document.querySelector("#textToColorI > span").style.color= 'rgb(0,255,255)'
+    document.querySelector("#textToColorI > span").style.transform = 'translateY(12px)';
+ */  }
 });
 const eventoEntrada = esDesktop ? 'mouseenter' : 'touchstart';
 document.getElementById('titleContainer').addEventListener(eventoEntrada, () => {
@@ -4721,6 +4713,7 @@ linkIni1.addEventListener('mouseleave', () =>{
       }
     }
     linkListI.style.display='none'
+    document.querySelector("#textToColorI > span").removeAttribute('style')
 })
 linkList.addEventListener('mouseleave', () =>{
   for (var i = 0; i < allContenedores.length; i++) { 
@@ -4740,22 +4733,18 @@ linkIni2.addEventListener('mouseleave', () =>{
   }
   document.getElementById('linkList').style.display='none'
 })
-
 const imagenesPlanos = document.querySelectorAll('.imgs-Planos');
 const planosKaizen = document.querySelectorAll('.imgs-kaizen');
-
 function activarZoom(grupo) {
   grupo.forEach(imagen => {
     imagen.addEventListener('click', () => {
       const ampliar = !imagen.classList.contains('ampliada');
       imagen.classList.toggle('ampliada', ampliar);
-
       grupo.forEach(otra => {
         otra.style.display = ampliar && otra !== imagen ? 'none' : '';
       });
     });
   });
 }
-
 activarZoom(imagenesPlanos);
 activarZoom(planosKaizen);

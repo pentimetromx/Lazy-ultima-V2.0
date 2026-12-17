@@ -3,17 +3,16 @@ document.addEventListener('keydown', function(event) {
     switch (event.key) {  
       case 'Ñ':
         setTimeout(() => {
-
         }, 200);
       break
       case 'Z':
         debugger
       break
       case 'H':
-        restablecerPaneles()
+        document.querySelector("#formulario-perfiles").classList.remove('mover-izquierda')
+        restablecerClick(['.butt-perfiles', '.estilo-1','.digit','.digito']);
       break   
       case 'X':
-      /* eliminarClaveLocalStorage('empleadosRegistrados') */
       break                
     }
   }
@@ -378,7 +377,6 @@ function girarElemento(esquina) {
     animarRectangulos()
   }, 2000);
 }
-
 let btnRegistro = document.querySelector("#boton-registro")
 btnRegistro.addEventListener('click',()=>{
   var elementosExcluidos = ['simulador','interfaz-perfiles','boton-perfiles','boton-reseteo','spn-blur-1','spn-blur-2','spn-blur-3','spn-blur-4','spn-blur-5','spn-blur-6','spn-blur-7','spn-blur-8'] 
@@ -389,12 +387,11 @@ btnRegistro.addEventListener('click',()=>{
     }
   }
   container1.style.display = 'none'
-  document.querySelector("#butts-simulador").style.display='grid'
+  mostrarBotonesEscalonados("#butts-simulador", ".section", 150, "grid")
 })
 let buttsSelectores = document.querySelectorAll('.section')
 let zonasRegistro = document.querySelectorAll('.indexado')
 buttsSelectores.forEach(boton =>{
-  /* resetearElementos() */
   let botonUno = buttsSelectores[0]
   let botonDos = buttsSelectores[1]
   let botonTres = buttsSelectores[2]
@@ -407,7 +404,6 @@ buttsSelectores.forEach(boton =>{
         zona.style.display='none'
       }
     })
-
   })
   botonDos.addEventListener('click',()=>{
     resetearElementos()    
@@ -477,7 +473,6 @@ alSoltar('guia-4', () => Number(direccionA), 'conteo-sup');
 alSoltar('guia-1', () => -Number(direccionA), 'conteo-sup');
 alSoltar('guia-3', () => Number(direccion), 'conteo-inf');
 alSoltar('guia-6', () => -Number(direccion), 'conteo-inf');
-
 let direccionLeft = -1;
 document.getElementById('guia-2').addEventListener('click', () => {
   const computedStyle = window.getComputedStyle(pliego);
@@ -575,7 +570,6 @@ botonera.forEach(element => {
     element.style.backgroundColor = 'rgb(0,200,255)'; // Color naranja
   });
 });
-
 // Incrementar la posición en Z solo cuando se haga clic en 'interfaz-perfiles'
 interfazColor.addEventListener('click', (e) => {
   e.stopPropagation();   
@@ -2701,7 +2695,6 @@ document.getElementById('butt-control-tinta').addEventListener('click', () =>{
   contPerfilIndividual.classList.remove('move-perfil-individual')
   const displayAjusteFino = document.getElementById('inerfaz-ajuste-fino'); 
   nombreCliente.style.display='flex'
-  /* nombreCliente.style.top='5vh' */
   if (!primerClickRealizado) {
     displayAjusteFino.style.display = 'flex';
     displayAjusteFino.style.top = '33vh'
@@ -2729,6 +2722,7 @@ document.getElementById('butt-job-track').addEventListener('click', () =>{
     }
   }
   container1.style.display = 'none'
+  conteJobTrack.classList.remove('move-job-trackII') 
   desactivarClick(['.butt-perfiles'])
   restablecerClick(['.estilo-1', '.butt-revierte'])
   document.getElementById('boton-reseteo').style.pointerEvents = 'auto';
@@ -2738,7 +2732,7 @@ document.getElementById('butt-job-track').addEventListener('click', () =>{
   });  
   setTimeout(() => {
     conteJobTrack.classList.add('move-job-track') 
-      actualizarEstiloThirdJob()
+    actualizarEstiloThirdJob()
   }, 100);
 })
 document.getElementById('conte-img').addEventListener('click', () =>{
@@ -4048,7 +4042,6 @@ function guardarCambiosGeneralesEnAlmacen() {
     console.error('Error al guardar almacenObjetos en localStorage:', error);  
   }
 }
-
 function crearBotonResta(color, linea1, linea2, linea3) {
   const contenedorPrincipal = document.getElementById('columna-30');
   const botonesResta = [];
@@ -4442,7 +4435,6 @@ function alternarColor(el1, el2, espera) {
     detenerAlternarColor(el1, el2);
   }, espera);
 }
-
 function detenerAlternarColor(...elementos) {
   elementos.forEach(el => {
     if (!intervalosColor.has(el)) return;
@@ -4646,7 +4638,6 @@ digitos.forEach((elemento) => {
   if (!lastFocusedInput) return;
   escribiendoCalc = true;
   setTimeout(() => { escribiendoCalc = false; }, 150);
-
   const input = lastFocusedInput;
   if (elemento.dataset.action === 'backspace') {
     const value = input.value ?? '';
@@ -4669,7 +4660,6 @@ digitos.forEach((elemento) => {
 }
   });
 });
-
 alertaTres.addEventListener('click', ()=> {
   restablecerClick(['.butt-perfiles', '.estilo-1']);
 })
@@ -4811,27 +4801,22 @@ if (esDesktop) {
 }
 if (!esDesktop) {
   inputPerfil.setAttribute('readonly', true);
-
   botonBorrar.addEventListener('touchstart', (e) => {
     e.preventDefault();
     escribiendoCalc = true; 
-
     document.querySelectorAll('.number').forEach(el => {
       el.textContent = '';
     });
     const target = lastFocusedInput;
     if (!target) return;
-
     deleteLastCharacter(target);
     limpiarBase();
-
     deleteTimeout = setTimeout(() => {
       deleteInterval = setInterval(() => {
         deleteLastCharacter(target);
       }, DELETE_REPEAT_RATE);
     }, DELETE_INITIAL_DELAY);
   });
-
   const soltarBorrar = () => {
     stopDeleting();
     setTimeout(() => { escribiendoCalc = false; }, 150);   // pequeño margen tras soltar
@@ -4841,10 +4826,12 @@ if (!esDesktop) {
 }
 document.querySelector('#abandonar-perfiles').addEventListener('click', () => {
   alertaMSG.style.display = 'none';
-  conteJobTrack.style.display = 'none';
+  conteJobTrack.classList.remove('move-job-track') 
   document.querySelectorAll('.contenedor-edicion').forEach(el => el.remove());
-  document.querySelector('#contenedor-registro').style.display = 'none';
+  /* document.querySelector('#contenedor-registro').style.display = 'none'; */
+  conteJobTrack.classList.remove('move-job-track');
   calculadora.classList.add('move-calculadora');
+  document.querySelector("#contenedor-registro").style.display='none'
   document.querySelectorAll('.butt-perfiles, .btn-respaldo').forEach(elemento => {
     elemento.style.display = 'block';
   });
@@ -4856,7 +4843,6 @@ document.querySelector('#abandonar-perfiles').addEventListener('click', () => {
     animarSecuenciaPerfiles();
   }, 200);
 });
-
 // ENTER DE LA CALCULADORA
 btnEntrar.addEventListener('click', () => {  
   console.log('CALCULADORA SIMULADOR : ', calculadoraSimulador)
@@ -4893,7 +4879,6 @@ btnEntrar.addEventListener('click', () => {
     if(!esDesktop)avanzarFoco();
   }
 });
-
 function estilizarThirdJob() {
   const displays = document.querySelectorAll('.cantidad-display');
   // Si todos están vacíos, no hace nada
@@ -5154,7 +5139,6 @@ listaClientes.addEventListener('mouseleave', () => {
 const jobs = document.querySelectorAll('.jobs');
 const almacenColoresJSON = localStorage.getItem('coloresRegistrados')
 const colores = JSON.parse(almacenColoresJSON) || [];
-
 function mostrarNombresDeObjetos() {
   flagAplicacion = true;
   if(interfazColor.style.display==='flex'){
@@ -5450,11 +5434,9 @@ function eliminarPerfil(nombre) {
   });
   return true;
 }
-
 function editarObjeto(nombreObjeto) {
   // Evita contenedores duplicados u huérfanos
   document.querySelectorAll('.contenedor-edicion').forEach(el => el.remove());
-
   const spanAviso = document.querySelector('#span-nombre');
   // Input con el nombre actual
   const inputNuevoNombre = document.createElement('input');
@@ -5492,10 +5474,8 @@ function editarObjeto(nombreObjeto) {
     transform: 'translate(-50%, -50%)',
     zIndex: '9900'
   });
-
   // Enfocar una vez el input ya está en el DOM
   if (!esDesktop) setTimeout(() => inputNuevoNombre.focus(), 100);
-
   // Guardar
   botonConfirmar.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -5532,7 +5512,6 @@ function editarObjeto(nombreObjeto) {
     alertaSiete.style.display = 'grid';
     alertaSiete.style.zIndex = 5000;
   });
-
   // Salir
   botonSalir.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -5552,7 +5531,6 @@ function editarObjeto(nombreObjeto) {
     objetoGlobal = '';
   });
 }
-
 function ordenarListaClientes() {
   const elementos = Array.from(listaClientes.children);
   elementos.sort((a, b) => {
@@ -5572,7 +5550,8 @@ function ocultarConsultas(){
   let alertas = document.querySelectorAll('.cerrar')
   let menu = document.querySelector('#menu-contextual')
   let alerta = document.querySelector('#alerta-siete')
-  ocultarElemento('#formulario-perfiles, .files-job, .listado-clientes, .consola-ir')
+  document.querySelector("#formulario-perfiles").classList.remove('mover-izquierda')
+  restablecerClick(['.butt-perfiles', '.estilo-1','.digit','.digito']);
   botonesPerfilColor.forEach(elemento => {
     elemento.style.display = 'block';
   }) 
@@ -5658,7 +5637,7 @@ function moverFormulario() {
     formulario.classList.add('mover-izquierda');
   }, 50);
 }
-function ocultarElemento(selectores) {
+/* function ocultarElemento(selectores) {
   const formularios = document.querySelectorAll(selectores); // Selecciona los elementos basados en el parámetro
   if (formularios.length === 0) return; // Si no hay elementos, salir
   let opacidad = 1;
@@ -5678,8 +5657,8 @@ function ocultarElemento(selectores) {
       });
     }
   }, intervalo);
-}
-function mostrarElemento(selectores) {
+} */
+/* function mostrarElemento(selectores) {
   const elementos = document.querySelectorAll(selectores); // Selecciona los elementos basados en el parámetro
   if (elementos.length === 0) return; // Si no hay elementos, salir
   elementos.forEach(elemento => {
@@ -5700,7 +5679,7 @@ function mostrarElemento(selectores) {
       elementos.forEach(elemento => elemento.style.opacity = '1'); // Asegura que quede en 1 al final
     }
   }, intervalo);
-}
+} */
 /* document.querySelectorAll('.section').forEach((btn, index) => {
   btn.addEventListener('mouseover', () => {
     let buttBlur = document.querySelectorAll('.btn-sections')[index]
@@ -6035,9 +6014,7 @@ function animarSecuenciaPerfiles() {
   }
   cambiarColor(); // Inicia la secuencia
 }
-
 const COLOR_RESPALDO = 'linear-gradient(180deg, #14233a, #0f1a2b)'
-
 function colorearRespaldos() {
   const frentes   = botonesPerfilColor;
   frentes.forEach(el => {
@@ -6046,8 +6023,6 @@ function colorearRespaldos() {
   });
   let i = 0;
 }
-
-
 // arrastre PADRES mezcladores
 function initDrag(elemento) {
   let isDragging = false;
@@ -6363,7 +6338,6 @@ function crearPerfilColor() { // crear nuevo desde botón blanc
   const tercerImputCMYK  = document.querySelector('#input-y');
   const cuartoImputCMYK  = document.querySelector('#input-k');
   const quintoImputCMYK  = document.querySelector('#input-a');
-
   // Capturar nombre del perfil
   let inputNombre = document.getElementById('nombre-Perfil').value.trim();
   if (!inputNombre) {
@@ -6371,37 +6345,29 @@ function crearPerfilColor() { // crear nuevo desde botón blanc
     saltarAlerta('Por favor, ingrese un nombre válido', 'vacioRgb');
     return;
   }
-
   // Determinar prefijo según contenedor visible
   const esRGB  = mezcladorColorRGB && mezcladorColorRGB.style.display === 'grid';
   const esCMYK = mezcladorColor && mezcladorColor.style.display === 'grid';
-
   let prefijo = '';
   if (esRGB) prefijo = 'RGB - ';
   else if (esCMYK) prefijo = 'CMYK - ';
-
   // Evitar duplicar prefijo
   if (prefijo && !inputNombre.startsWith(prefijo)) {
     inputNombre = prefijo + inputNombre;
   }
-
   // Capitalizar al final
   inputNombre = capitalizarTexto(inputNombre);
-
   // Sincronizar con el estado actual de localStorage antes de validar
   almacenObjetos = JSON.parse(localStorage.getItem('coloresRegistrados')) || {};
-
   // Validar si el perfil ya existe
   if (almacenObjetos[inputNombre]) {
     saltarAlerta('Ya existe un perfil con este nombre', 'perfilDeColor');
     return;
   }
-
   // Crear nueva instancia y almacenarla
   const nuevoObjeto = new objetoColores();
   almacenObjetos[inputNombre] = nuevoObjeto;
   objetoGlobal = inputNombre;
-
   // Asignar valores según el contenedor activo
   if (esRGB) {
     nuevoObjeto.RGBA.R = parseInt(primerImputRGB.value, 10) || 0;
@@ -6427,7 +6393,6 @@ function crearPerfilColor() { // crear nuevo desde botón blanc
   // Refrescar estado
   traerAlmacenObjetos();
 }
-
 function colorRenderizado(){
   if(mezcladorColorRGB.style.display = 'grid'){
     mezcladorColor.style.display = 'none'
@@ -6580,7 +6545,6 @@ creaNombre.addEventListener('click', () => {
   });
   limpiarColoresDeFondo();
   desactivarClick(['.butt-perfiles', '.estilo-1']);
-
   if (Object.keys(leerColores()).length !== 0) {
     mostrarNombresDeObjetos();
   }
@@ -6725,9 +6689,7 @@ function borrrrrrrrrrrarrrrrrrrrrrrrrrrrrrr(){
 }
 function animarBotonesTorre() {
   const botones = document.querySelectorAll('.secuenciales');
-  
   document.querySelector('#contenedor-botonera').style.display='flex'
-
   const total = botones.length;
   botones.forEach((btn, index) => {
     setTimeout(() => {
@@ -6759,7 +6721,6 @@ function animarBotonesTorre() {
     }, index * 20);
   });
 }
-
 function colapsarPanelesBasesDatos() {
   document.querySelectorAll('.panel-datos').forEach(panel => {
     panel.classList.remove('expandido');
@@ -6771,6 +6732,5 @@ function colapsarPanelesBasesDatos() {
     '#contenedor-tabla, #contenedor-tabla-kaizen, #contenedor-colores, ' +
     '#listado-total, #listado-total-kaizen, #colores-total'
   ).forEach(el => el.style.display = 'none');
-
   mostrarTodosPaneles();
 }
