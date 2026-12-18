@@ -532,43 +532,6 @@
         <li onclick="cerrarPilares()">Salir</li>
       </ul>
     </div> 
-    <!-- <div id="barras-inicio" class="contenedor-barras-inicio">
-      <div class="barra-vertical-inicio">
-        <div class="horiz-13-1"></div>
-        <div class="horiz-13-2"></div>
-        <div class="horiz-13-3"></div>
-        <div class="horiz-13-4"></div>
-        <div class="horiz-13-5"></div>
-      </div>
-      <div class="barra-vertical-inicio">
-        <div class="horiz-12-1"></div>
-        <div class="horiz-12-2"></div>
-        <div class="horiz-12-3"></div>
-        <div class="horiz-12-4"></div>
-        <div class="horiz-12-5"></div>
-      </div>
-      <div class="barra-vertical-inicio">
-        <div class="horiz-11-1"></div>
-        <div class="horiz-11-2"></div>
-        <div class="horiz-11-3"></div>
-        <div class="horiz-11-4"></div>
-        <div class="horiz-11-5"></div>
-      </div>
-      <div class="barra-vertical-inicio">
-        <div class="horiz-10-1"></div>
-        <div class="horiz-10-2"></div>
-        <div class="horiz-10-3"></div>
-        <div class="horiz-10-4"></div>
-        <div class="horiz-10-5"></div>
-      </div>
-      <div class="barra-vertical-inicio">
-        <div class="horiz-9-1"></div>
-        <div class="horiz-9-2"></div>
-        <div class="horiz-9-3"></div>
-        <div class="horiz-9-4"></div>
-        <div class="horiz-9-5"></div>
-      </div>
-    </div> --> 
     <div id="pantalla-inicial">
       <div  id="desbobinadorId" class="torre">
         <div  id="cont-Verticales1">
@@ -652,32 +615,6 @@
         </div>
       </div> 
     </div>
-    <!-- <div id="barras-contenedor" class="contenedor-barras">      
-      <div class="barra-vertical barra-vertical-6">
-        <div class="horiz-6-1"></div>
-        <div class="horiz-6-2"></div>
-        <div class="horiz-6-3"></div>
-        <div class="horiz-6-4"></div>
-        <div class="horiz-6-5"></div>
-        <div class="horiz-6-6"></div>
-      </div>
-      <div class="barra-vertical barra-vertical-5">
-        <div class="horiz-5-1"></div>
-        <div class="horiz-5-2"></div>
-        <div class="horiz-5-3"></div>
-        <div class="horiz-5-4"></div>
-        <div class="horiz-5-5"></div>
-      </div>
-      <div class="barra-vertical barra-vertical-2">
-        <div class="horiz-2-1"></div>
-        <div class="horiz-2-2"></div>
-      </div>
-      <div class="barra-vertical barra-vertical-3">
-        <div class="horiz-3-1"></div>
-        <div class="horiz-3-2"></div>
-        <div class="horiz-3-3"></div>
-      </div>
-    </div> -->
     <div id="container01" class="ocultos" data-display="grid">
       <button id="bot-atras" class="entrada-empleado" onclick="irContenedorAnterior('contPortPlaca')"></button>
       <button id="bot-inicial" class="entrada-empleado" onclick="abrirInterfaz()">Panel Inicio</button>
@@ -1004,6 +941,7 @@
           <div class="aceite-lub"><span class="labl-class">ACEITE</span></div>
           <div class="aceite-lub"><span class="labl-class">GRASA</span></div>
         </div>
+
         <div id="padre-lubricante" class="contenedor-lubri">
           <div class="lazy lubricante">
             <video class="lazy" id="lubri-vid" autoplay loop muted playsinline>
@@ -1081,28 +1019,33 @@
         <span class="labl-class labl-lub" style="display: none;">Viscosidad 80 - 120</span>
       </div>
     </div>
-    <div id="inicio" class="genesis ventana">
-      <div id="bis-abuelo" class="grand-father">
-      <div id="padre-lubrica" class="contenedor-padre">
-        <div class="item"><img data-src="./assets/rodamiento mandos.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento de Esferas de Una Hilera</span></div>
-        <div class="item"><img data-src="./assets/rodamiento mandos 2.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento de Esferas Sellado</span></div>
-        <div class="item"><img data-src="./assets/rodamiento mandos 3.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento Hibrido de Esferas</span></div>
-        <div class="item"><img data-src="./assets/rodamiento mandos 4.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento de Esferas Radial</span></div>
-        <div class="item"><img data-src="./assets/rodamiento conico mandos 2.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento Cónico de Alta Velocidad</span></div>
-        <div class="item"><img data-src="./assets/rodamiento conico mandos.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento Cónico de Una Hilera</span></div>
-        <div class="item"><img data-src="./assets/rodamiento conico mandos 1.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento Cónico de Una Hilera</span></div>
-        <div class="item"><img data-src="./assets/rodamiento conico mandos 3.jpg" class="item-child lazy" alt="rodamiento"></div>
-        <div class="item"><span class="labl-lub">Rodamiento Cónico de Precisión</span></div>
-      </div>
-      </div>
+
+    <div id="padre-lubrica" class="contenedor-padre">
+      <div class="item"><img data-src="./assets/rodamiento mandos.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento de Esferas de Una Hilera</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento mandos 2.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento de Esferas Sellado</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento mandos 3.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento Hibrido de Esferas</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento mandos 4.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento de Esferas Radial</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento conico mandos 2.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento Cónico de Alta Velocidad</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento conico mandos.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento Cónico de Una Hilera</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento conico mandos 1.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento Cónico de Una Hilera</span></div>
+
+      <div class="item"><img data-src="./assets/rodamiento conico mandos 3.jpg" class="item-child lazy" alt="rodamiento"></div>
+      <div class="item item-texto"><span class="labl-lub">Rodamiento Cónico de Precisión</span></div>
     </div>
+    
     <div id="marco-teñido"></div> 
     <div id="marco-freno"></div>
     <div id="freno">
@@ -3489,7 +3432,6 @@
         </div>
       </div>    
     </div>
-    <!-- MANTENIMIENTO AUTONOMO -->
     <div id="padre-ingresos-ma" class="special-border"> 
       <div id="ingresos-sistema-ma">
         <div class="encabezado">
@@ -3823,7 +3765,6 @@
       <div id="virtual-keyboard"></div>
       <button id="close-keyboard-btn">Cerrar teclado</button>
     </div>
-    <!-- NUEVO INGRESO -->
     <div id="padre-formulario-empleado" class="special-border">
       <form id="formulario-empleado" class="form-empleado">
         <h2>Registro Empleados</h2>
@@ -4061,24 +4002,6 @@
       </div>
     </div> 
    <!-- ************************************************************************************************************************************************** -->
-    <!-- <div class="interfaz-movil">
-      <div class="menu-movil">
-        <div class="iconos">
-          <div class="item">🏠</div>
-          <div class="item">💰</div>
-          <div class="item">💳</div>
-          <div class="item">👆</div>
-          <div class="item">⚙️</div>
-        </div>
-        <div class="opciones">
-          <div class="item">Inicio</div>
-          <div class="item">Productos</div>
-          <div class="item">Transacciones</div>
-          <div class="item">Solicitud de productos</div>
-          <div class="item">Ajustes</div>
-        </div>
-      </div>
-    </div> -->
     <div id="overlay-cortina" class="overlay"></div>
     <div id="overlay-general" class="overlay"></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>

@@ -2147,7 +2147,7 @@ width:447px ;
 .auxiliar-registro li:hover,
 .iridescent-element li:hover {
   background: #2c3e57;
-  color: #ffffff;
+  color:#22b8cf;
   box-shadow: inset 3px 0 0 #22b8cf; 
   padding-left:19px;  
 }
@@ -3092,8 +3092,7 @@ inset 0 1px 0 rgba(255, 255, 255, 0.2);
   display: none;
 }
 .img-freno,
-.item-grilla,
-.item-child {
+.item-grilla{
   width: 100%;
   height: 100%;
   object-fit:cover;
@@ -6014,8 +6013,7 @@ input.numero:focus {
   width: 100vw;
   display:block;
 }
-#lubricantes,
-#inicio{
+#lubricantes{
   display:none;
 }
 .conte-lubrica {
@@ -6070,16 +6068,6 @@ input.numero:focus {
   cursor: pointer;
   display: none;
 }
-.genesis{
-  position:absolute;
-  display:flex;
-  top:25vh;
-  left: 33vw;
-  width: 50vw;
-  height: 50vh;
-  background-color: black;
-  border-radius: 20px;
-}
 .contraseña{
   position:absolute;
   display: flex;
@@ -6121,16 +6109,6 @@ input.numero:focus {
   border-radius:50%;
 }
 .abuelo-lub,
-.grand-father{
-  position: absolute;
-  display: flex;
-  background-color: rgb(0,0,17);
-  border-radius: 20px;
-  left:0;
-  top:0;
-  width:100%;
-  height:100%;
-}
 .grand-father-III,
 .grand-father-I{
   position: absolute;
@@ -6167,19 +6145,46 @@ input.numero:focus {
   box-sizing: border-box;
   border-radius: 11px;
 }
-.contenedor-padre{ 
+#padre-lubrica {
   position: absolute;
+  top: 28vh;
+  left: 43vw;
   display: grid;
-  top:1%;
-  left:1%;
-  width: 99%;
-  height:98%;
-  display: grid;
-  grid-template-columns: 17% 30% 17% 33%;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: 51vw;
+  height: 50vh;
   box-sizing: border-box;
-  border-radius: 11px;
+  padding: 8px;
+  z-index: 9999;
+  background: linear-gradient(180deg, #1f3546, #162836);
+  border: 1px solid rgba(100, 190, 215, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 0 14px rgba(40, 170, 200, 0.2);
+  gap: 12px 16px;
+  padding: 12px;
+}
+#padre-lubrica .item {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#padre-lubrica .item-texto {
+  position: relative;
+  left: -2vw;
+}
+#padre-lubrica .item-child {
+  width: 88%;
+  height: 107%;
+  object-fit: fill;
+  border-radius: 12px;
+}
+#padre-lubrica .labl-lub {
+  font-size: 0.9vw;
+  color: #cfe3ee;
 }
 .grilla-dureza-hijo{
   position: absolute;
@@ -6226,8 +6231,7 @@ input.numero:focus {
 .move_vid_pre{
   transform: translateX(27vh);    
 }
-.lubricante,
-.item{
+.lubricante{
   display: flex;
   width: 100%;
   justify-content: center;
@@ -6285,11 +6289,6 @@ input.numero:focus {
 }
 .labl-text{
   font-size: 1.3vw;
-}
-.contenedor-padre .labl-lub {
-  position: relative;
-  display: grid;
-  margin-top: -3vh;
 }
 .hidden{
   display: none;

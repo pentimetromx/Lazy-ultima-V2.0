@@ -3360,7 +3360,7 @@ function LubricaDesbobinador(idButt) {
       }
     break; 
     case 'btn3':
-    var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial']  
+    var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','pantalla-inicial']  
       for (var i = 0; i < allContenedores.length; i++) { 
         var elemento = document.getElementById(allContenedores[i])  
         if (elemento) {
@@ -3373,7 +3373,7 @@ function LubricaDesbobinador(idButt) {
       alternarButtsFreno(idButt)
     break;
     case 'btn4':
-      var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial']  
+      var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','pantalla-inicial']  
       for (var i = 0; i < allContenedores.length; i++) { 
         var elemento = document.getElementById(allContenedores[i])  
         if (elemento) {
@@ -3386,7 +3386,7 @@ function LubricaDesbobinador(idButt) {
       alternarButtsFreno(idButt)
     break; 
     case 'btn5':
-      var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial']  
+      var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','pantalla-inicial']  
       for (var i = 0; i < allContenedores.length; i++) { 
         var elemento = document.getElementById(allContenedores[i])  
         if (elemento) {
@@ -3400,7 +3400,7 @@ function LubricaDesbobinador(idButt) {
     break;
     case 'btn60':
       var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','abuelo-grilla','freno','cont-arriba-freno',
-        'conti-boton-freno','desbobinadorId','padre-lubrica','pantalla-inicial','abuelo-grilla-freno']  
+        'conti-boton-freno','desbobinadorId','pantalla-inicial','abuelo-grilla-freno']  
       for (var i = 0; i < allContenedores.length; i++) { 
         var elemento = document.getElementById(allContenedores[i])  
         if (elemento) {
@@ -4109,7 +4109,7 @@ function lubricaDiario(butId,labelId){
       document.getElementById(button).style.backgroundColor= '#22b8cf'
     }
   }
-  var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','padre-lubrica','pantalla-inicial','frec-lubrica']  
+  var elementosExcluidos = ['buscador','search-form','links-inicialesI','links-iniciales','conti-boton-desb','desbobinadorId','lubricacion','pantalla-inicial','frec-lubrica']  
   var elementosGrid =['lubricantes','abuelo-lubrica','padre-lubricante']
   for (var i = 0; i < allContenedores.length; i++) { 
     var elemento = document.getElementById(allContenedores[i])  
